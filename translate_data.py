@@ -663,14 +663,19 @@ if os.path.exists(synced_json_path):
         with open(synced_json_path, "r", encoding="utf-8") as f:
             synced_items = json.load(f)
             for item in synced_items:
-                synced_posts_list.append({
+                post_entry = {
                     "id": item["id"],
                     "category": item["category"],
                     "image": item["image"],
                     "image_mobile": item["image"].replace("images/", "images/mobile/"),
                     "link": item["link"],
                     "description": item["description"]
-                })
+                }
+                if item.get("media_type"):
+                    post_entry["media_type"] = item["media_type"]
+                if item.get("video"):
+                    post_entry["video"] = item["video"]
+                synced_posts_list.append(post_entry)
             # Helper to convert shortcode in post ID to numeric media ID
             def get_media_id(post):
                 shortcode = post["id"].replace("sync_", "")

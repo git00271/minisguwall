@@ -53,6 +53,11 @@ jobs:
           if ls images/mobile/sync_*.webp 1> /dev/null 2>&1; then
             git add images/mobile/sync_*.webp
           fi
+
+          # Stage synced MP4 video files
+          if ls videos/sync_*.mp4 1> /dev/null 2>&1; then
+            git add videos/sync_*.mp4
+          fi
           
           # Check if there are any changes staged
           if ! git diff --cached --quiet; then

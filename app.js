@@ -144,7 +144,81 @@ document.addEventListener("DOMContentLoaded", () => {
     return "ear"; // Default category
   }
 
+  let galleryVideoObserver = null;
+
+  function playCardVideo(card) {
+    const video = card.querySelector(".gallery-card-video");
+    if (!video) return;
+    if (!video.getAttribute("src") && video.dataset.src) {
+      video.src = video.dataset.src;
+    }
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(() => {
+        card.classList.add("is-playing");
+      }).catch(() => {
+        card.classList.remove("is-playing");
+      });
+    }
+  }
+
+  function pauseCardVideo(card) {
+    const video = card.querySelector(".gallery-card-video");
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+    }
+    card.classList.remove("is-playing");
+  }
+
+  function syncMobileActiveVideo() {
+    if (!isMobileView()) return;
+    const items = getVisibleItems();
+    items.forEach((item, idx) => {
+      if (!item.classList.contains("gallery-item--video")) return;
+      if (idx === swiperCurrentIndex) {
+        playCardVideo(item);
+      } else {
+        pauseCardVideo(item);
+      }
+    });
+  }
+
+  function setupGalleryVideoAutoplay() {
+    if (galleryVideoObserver) {
+      galleryVideoObserver.disconnect();
+      galleryVideoObserver = null;
+    }
+
+    const videoCards = galleryGrid.querySelectorAll(".gallery-item--video");
+    if (videoCards.length === 0) return;
+
+    if (isMobileView()) {
+      syncMobileActiveVideo();
+      return;
+    }
+
+    if ("IntersectionObserver" in window) {
+      galleryVideoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            playCardVideo(entry.target);
+          } else {
+            pauseCardVideo(entry.target);
+          }
+        });
+      }, { threshold: 0.45 });
+
+      videoCards.forEach(card => galleryVideoObserver.observe(card));
+    }
+  }
+
   function renderGallery(filter = "all") {
+    if (galleryVideoObserver) {
+      galleryVideoObserver.disconnect();
+      galleryVideoObserver = null;
+    }
     galleryGrid.innerHTML = "";
     
     const filtered = INSTAGRAM_POSTS.filter(post => {
@@ -164,13 +238,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filtered.forEach(post => {
       const category = getCategory(post);
+      const isVideo = Boolean(post.video);
       const card = document.createElement("div");
-      card.className = "gallery-item";
+      card.className = isVideo ? "gallery-item gallery-item--video" : "gallery-item";
       card.setAttribute("data-id", post.id);
       card.setAttribute("data-category", category);
 
       const viewText = TRANSLATIONS[currentLanguage]?.gallery_view_more || "자세히 보기";
       const activeDesc = typeof post.description === "string" ? post.description : (post.description[currentLanguage] || post.description["ko"] || "");
+
+      const videoMarkup = isVideo ? `
+          <video class="gallery-card-video" data-src="${post.video}" poster="${post.image}" muted loop playsinline webkit-playsinline preload="none"></video>
+          <div class="gallery-video-badge"><i class="fa-solid fa-play"></i><span>VIDEO</span></div>
+          <button type="button" class="gallery-play-btn" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
+      ` : "";
 
       card.innerHTML = `
         <div class="gallery-img-wrapper">
@@ -178,6 +259,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <source media="(max-width: 768px)" srcset="${post.image_mobile || post.image}">
             <img src="${post.image}" alt="Minis Piercing Post" loading="lazy" decoding="async">
           </picture>
+          ${videoMarkup}
         </div>
         <div class="gallery-overlay">
           <p class="gallery-desc-preview">${activeDesc}</p>
@@ -190,12 +272,27 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
+      if (isVideo) {
+        const playBtn = card.querySelector(".gallery-play-btn");
+        if (playBtn) {
+          playBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!card.classList.contains("is-playing")) {
+              playCardVideo(card);
+            } else {
+              openModal(post);
+            }
+          });
+        }
+      }
+
       card.addEventListener("click", () => openModal(post));
       galleryGrid.appendChild(card);
     });
 
     // Update mobile swiper after rendering
     updateMobileSwiper();
+    setupGalleryVideoAutoplay();
   }
 
   // ---- Mobile Swiper Logic ----
@@ -246,6 +343,8 @@ document.addEventListener("DOMContentLoaded", () => {
         swiperDots.appendChild(dot);
       });
     }
+
+    syncMobileActiveVideo();
   }
 
   function scrollToIndex(index) {
@@ -297,6 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Recalculate on resize
   window.addEventListener("resize", () => {
     updateSwiperUI();
+    setupGalleryVideoAutoplay();
   });
   // ---- End Mobile Swiper Logic ----
 
@@ -313,11 +413,39 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Modal Control Logic
   function openModal(post) {
     const modalImg = document.getElementById("modal-img");
+    const modalVideo = document.getElementById("modal-video");
     const modalDesc = document.getElementById("modal-desc");
     const modalInstaLink = document.getElementById("modal-insta-link");
 
-    modalImg.src = post.image;
-    modalImg.alt = "Minis Piercing Review Work";
+    if (post.video && modalVideo) {
+      modalImg.style.display = "none";
+      modalVideo.style.display = "block";
+      modalVideo.poster = post.image || "";
+      modalVideo.src = post.video;
+      modalVideo.currentTime = 0;
+
+      const bgmEl = document.getElementById("bgm-audio");
+      const bgmIsPlaying = bgmEl && !bgmEl.paused;
+      modalVideo.muted = bgmIsPlaying;
+
+      const playPromise = modalVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          modalVideo.muted = true;
+          modalVideo.play().catch(() => {});
+        });
+      }
+    } else {
+      if (modalVideo) {
+        modalVideo.pause();
+        modalVideo.removeAttribute("src");
+        modalVideo.load();
+        modalVideo.style.display = "none";
+      }
+      modalImg.style.display = "block";
+      modalImg.src = post.image;
+      modalImg.alt = "Minis Piercing Review Work";
+    }
     
     // Dynamic Hashtag Highlighting
     const activeDesc = typeof post.description === "string" ? post.description : (post.description[currentLanguage] || post.description["ko"] || "");
@@ -333,6 +461,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeModal() {
+    const modalVideo = document.getElementById("modal-video");
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.load();
+      modalVideo.style.display = "none";
+    }
     modalOverlay.style.display = "none";
     document.body.style.overflow = "";
   }

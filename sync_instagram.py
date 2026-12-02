@@ -5,6 +5,7 @@ import sys
 import subprocess
 import base64
 import uuid
+import shutil
 from PIL import Image
 from io import BytesIO
 from bs4 import BeautifulSoup
@@ -95,6 +96,58 @@ def translate_caption(text):
             
     return translations
 
+def download_and_optimize_video(video_url, shortcode, headers):
+    if not video_url:
+        return None
+    videos_dir = "videos"
+    os.makedirs(videos_dir, exist_ok=True)
+    out_path = os.path.join(videos_dir, f"sync_{shortcode}.mp4")
+    tmp_path = os.path.join(videos_dir, f"sync_{shortcode}.tmp.mp4")
+
+    try:
+        vid_res = requests.get(video_url, headers=headers, stream=True, timeout=60)
+        if vid_res.status_code != 200:
+            print(f"Failed to download video from {video_url}. Status code: {vid_res.status_code}")
+            return None
+        with open(tmp_path, "wb") as f:
+            for chunk in vid_res.iter_content(chunk_size=1024 * 256):
+                if chunk:
+                    f.write(chunk)
+
+        if shutil.which("ffmpeg"):
+            cmd = [
+                "ffmpeg", "-y", "-i", tmp_path,
+                "-vf", "scale='min(720,iw)':-2",
+                "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
+                "-crf", "28", "-preset", "fast",
+                "-movflags", "+faststart",
+                "-c:a", "aac", "-b:a", "96k",
+                out_path
+            ]
+            result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if result.returncode == 0 and os.path.exists(out_path):
+                os.remove(tmp_path)
+                size_mb = os.path.getsize(out_path) / (1024 * 1024)
+                print(f"Downloaded and compressed video to {out_path} ({size_mb:.2f} MB)")
+                return f"videos/sync_{shortcode}.mp4"
+            else:
+                print(f"Warning: ffmpeg compression failed for {shortcode}, using raw mp4.")
+                os.replace(tmp_path, out_path)
+                return f"videos/sync_{shortcode}.mp4"
+        else:
+            os.replace(tmp_path, out_path)
+            size_mb = os.path.getsize(out_path) / (1024 * 1024)
+            print(f"Downloaded raw video to {out_path} ({size_mb:.2f} MB)")
+            return f"videos/sync_{shortcode}.mp4"
+    except Exception as e:
+        print(f"Error downloading video for {shortcode}: {e}")
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        return None
+
 def main():
     synced_json_path = os.path.join("images", "instagram_synced.json")
     
@@ -152,7 +205,7 @@ def main():
     if token:
         try:
             print("Fetching posts from Meta Graph API...")
-            graph_url = f'https://graph.facebook.com/v19.0/me?fields=instagram_business_account{{media{{id,caption,media_type,media_url,permalink,thumbnail_url,timestamp}}}}&access_token={token}'
+            graph_url = f'https://graph.facebook.com/v19.0/me?fields=instagram_business_account{{media.limit(50){{id,caption,media_type,media_url,permalink,thumbnail_url,timestamp}}}}&access_token={token}'
             graph_res = requests.get(graph_url, timeout=20)
             if graph_res.status_code == 200:
                 media_list = graph_res.json().get('instagram_business_account', {}).get('media', {}).get('data', [])
@@ -163,8 +216,11 @@ def main():
                     if not shortcode:
                         continue
                     
-                    if item.get("media_type") == "VIDEO":
+                    media_type = item.get("media_type", "IMAGE")
+                    video_url = None
+                    if media_type == "VIDEO":
                         img_url = item.get("thumbnail_url") or item.get("media_url")
+                        video_url = item.get("media_url")
                     else:
                         img_url = item.get("media_url") or item.get("thumbnail_url")
                     if not img_url:
@@ -176,7 +232,9 @@ def main():
                     parsed_items.append({
                         "shortcode": shortcode,
                         "media_id": media_id,
+                        "media_type": media_type,
                         "img_url": img_url,
+                        "video_url": video_url,
                         "caption": caption
                     })
                 success_api = True
@@ -294,7 +352,7 @@ def main():
         except Exception as e:
             print(f"Error calling fallback API: {e}")
         
-    synced_ids = {post["id"] for post in synced_posts}
+    synced_by_id = {post["id"]: post for post in synced_posts}
     
     # Pre-define current timestamp for new posts
     from datetime import datetime, timezone, timedelta
@@ -302,6 +360,7 @@ def main():
     current_time_str = datetime.now(kst).strftime("%Y-%m-%dT%H:%M:%S%z")
 
     new_posts_added = 0
+    videos_backfilled = 0
 
     # Process items in chronological order (oldest first) so they append in correct order in database
     headers = {
@@ -312,9 +371,21 @@ def main():
         shortcode = item["shortcode"]
         post_id = f"sync_{shortcode}"
         permalink = f"https://www.instagram.com/p/{shortcode}/"
+        media_type = item.get("media_type", "IMAGE")
+        video_url = item.get("video_url")
         
-        # Check if already synced or exists in curated posts
-        if post_id in synced_ids:
+        # Check if already synced — backfill video if missing
+        if post_id in synced_by_id:
+            existing_post = synced_by_id[post_id]
+            if media_type == "VIDEO" and video_url:
+                existing_vid = existing_post.get("video")
+                if not existing_vid or not os.path.exists(existing_vid):
+                    print(f"Backfilling video for existing post {post_id}...")
+                    vid_path = download_and_optimize_video(video_url, shortcode, headers)
+                    if vid_path:
+                        existing_post["media_type"] = "VIDEO"
+                        existing_post["video"] = vid_path
+                        videos_backfilled += 1
             continue
         if shortcode and shortcode in curated_shortcodes:
             print(f"Skipping post {post_id} (shortcode {shortcode}) as it is already in curated posts.")
@@ -343,6 +414,11 @@ def main():
         except Exception as e:
             print(f"Error processing image for post {post_id}: {e}")
             continue
+
+        # Download video if VIDEO post
+        video_path = None
+        if media_type == "VIDEO" and video_url:
+            video_path = download_and_optimize_video(video_url, shortcode, headers)
             
         # Classify category
         caption = item.get("caption")
@@ -363,11 +439,15 @@ def main():
             "description": translations,
             "timestamp": current_time_str
         }
+        if video_path:
+            new_post["media_type"] = "VIDEO"
+            new_post["video"] = video_path
         synced_posts.append(new_post)
+        synced_by_id[post_id] = new_post
         new_posts_added += 1
         
-    if new_posts_added > 0:
-        print(f"Added {new_posts_added} new posts to synced database.")
+    if new_posts_added > 0 or videos_backfilled > 0:
+        print(f"Added {new_posts_added} new posts and backfilled {videos_backfilled} videos to synced database.")
         with open(synced_json_path, "w", encoding="utf-8") as f:
             json.dump(synced_posts, f, ensure_ascii=False, indent=2)
             
@@ -375,7 +455,7 @@ def main():
         print("Running translate_data.py to rebuild posts_data.js...")
         subprocess.run(["python", "translate_data.py"], check=True)
     else:
-        print("No new posts found to sync.")
+        print("No new posts or videos found to sync.")
 
 if __name__ == "__main__":
     main()
