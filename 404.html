@@ -21,6 +21,9 @@
       if (pLower === '/face-piercing') { window.location.replace('/face-piercing.html'); return; }
       if (pLower === '/aftercare') { window.location.replace('/aftercare.html'); return; }
       if (pLower === '/price') { window.location.replace('/price.html'); return; }
+      if (pLower === '/en' || pLower === '/en-incheon-piercing') { window.location.replace('/en-incheon-piercing.html'); return; }
+      if (pLower === '/ru' || pLower === '/ru-incheon-piercing') { window.location.replace('/ru-incheon-piercing.html'); return; }
+      if (pLower === '/qr') { window.location.replace('/qr.html'); return; }
       // Strict path validation to prevent open redirect / path traversal
       if ((pLower.startsWith('/media/') || pLower.startsWith('/manual_images/')) &&
           !p.includes('..') && !p.startsWith('//') && !/[\\@\s\u0000-\u001F]/.test(p) &&

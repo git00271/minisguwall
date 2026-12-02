@@ -587,6 +587,403 @@ def render_seo_page(page, synced_posts, today_iso):
 """
 
 
+def build_intl_seo_pages(synced_posts, today_iso):
+    intl_configs = [
+        {
+            "filename": "en-incheon-piercing.html",
+            "path": "/en-incheon-piercing.html",
+            "lang": "en",
+            "title": "Minis Piercing Guwol | Best Piercing Shop in Incheon (Ear Curation, Belly, Lip, Septum)",
+            "description": "Minis Piercing Guwol in Incheon Guwol-dong Rodeo (near Songdo & Incheon Airport). Single-use sterile needles, 14K gold & titanium ear curation, helix, conch, tragus, industrial, navel & lip piercing. Walk-ins welcome daily 11:00-22:00.",
+            "keywords": "Incheon piercing, Guwol-dong piercing, Songdo piercing, piercing shop Korea, ear curation Incheon, belly piercing Incheon, septum piercing Incheon, 14K gold piercing Korea, Minis Piercing Guwol",
+            "badge": "INCHEON PREMIER PIERCING STUDIO",
+            "h1": "Minis Piercing Guwol — Incheon Piercing &amp; Ear Curation",
+            "intro": "Looking for a clean, foreigner-friendly piercing shop in <strong>Incheon (Guwol-dong Rodeo, easy access from Songdo, Bupyeong &amp; Incheon Airport)</strong>? <strong>Minis Piercing Guwol</strong> uses 100% single-use sterile needles, UV-C + medical alcohol sterilization, and hypoallergenic <strong>14K Gold, Titanium &amp; 316L Surgical Steel</strong>. Open daily 11:00–22:00, walk-ins welcome!",
+            "cta_home": "Full Portfolio &amp; 24/7 AI Chat",
+            "cta_call": "Call 0507-1339-5187",
+            "services_title": "Popular Piercing Services &amp; Healing Guide",
+            "services": [
+                ("Ear Piercing &amp; Curation", "Lobe, Helix, Inner Conch, Flat, Tragus, Rook, Industrial", "4 weeks – 4 months", "Custom ear styling matched to your anatomy"),
+                ("Body Piercing", "Navel (Belly), Micro Dermal, Collarbone, Surface", "2 – 6 months", "Precision depth &amp; angle to prevent rejection"),
+                ("Face &amp; Lip Piercing", "Septum, Nostril, Ashley, Medusa, Dahlia, Eyebrow", "6 – 8 weeks", "Sweet-spot septum &amp; custom swelling-safe labrets"),
+                ("Jewelry Materials", "14K Gold, Implant-Grade Titanium, 316L Surgical Steel", "Allergy-Safe", "Downsizing &amp; jewelry swaps available in-store"),
+            ],
+            "portfolio_title": "Latest Real Piercing Work (@guwall.minis)",
+            "view_insta": "View on Instagram →",
+            "visit_title": "Visit Minis Piercing Guwol (Incheon)",
+            "addr_label": "Address",
+            "addr_val": "Room 111, 1F Hyomyeong Plaza, 10 Seongmal-ro, Namdong-gu, Incheon (Opposite Big Olive Young, Guwol-dong Rodeo)",
+            "hours_label": "Hours",
+            "hours_val": "Open Daily 11:00 – 22:00 (Walk-ins &amp; Same-day Piercing Welcome)",
+            "map_google": "Open in Google Maps",
+            "map_naver": "Open in Naver Map",
+        },
+        {
+            "filename": "ru-incheon-piercing.html",
+            "path": "/ru-incheon-piercing.html",
+            "lang": "ru",
+            "title": "Пирсинг в Инчхоне — Minis Piercing Guwol (Уши, Пупок, Губы, Септум, 14K Золото)",
+            "description": "Студия пирсинга Minis Piercing в Инчхоне (район Гувольдон Родео, рядом с Хамбак и Сондо). Одноразовые стерильные иглы, титан и золото 14K, прокол ушей, хряща, индастриал, пупка, губ и септума. Ежедневно 11:00–22:00.",
+            "keywords": "пирсинг Инчхон, пирсинг Корея, пирсинг Гувольдон, пирсинг Хамбак, прокол ушей Инчхон, пирсинг пупка Инчхон, пирсинг губы Инчхон, септум Инчхон, Minis Piercing",
+            "badge": "ПИРСИНГ В ИНЧХОНЕ • MINIS GUWOL",
+            "h1": "Профессиональный пирсинг в Инчхоне — Minis Piercing Guwol",
+            "intro": "Ищете стерильную и стильную студию пирсинга в <strong>Инчхоне (район Гувольдон Родео, удобно добираться из Хамбака, Сондо и Бупёна)</strong>? В <strong>Minis Piercing Guwol</strong> мы работаем исключительно <strong>одноразовыми стерильными иглами</strong>, используем УФ-стерилизацию и украшения из <strong>титана, золота 14K и хирургической стали 316L</strong>. Работаем ежедневно с 11:00 до 22:00!",
+            "cta_home": "Портфолио и 24/7 AI-чат",
+            "cta_call": "Позвонить 0507-1339-5187",
+            "services_title": "Популярные виды пирсинга и сроки заживления",
+            "services": [
+                ("Пирсинг ушей", "Мочка, Хеликс, Конч, Флэт, Трагус, Рук, Индастриал", "4 нед. – 4 мес.", "Индивидуальный подбор проколов и украшений"),
+                ("Пирсинг тела", "Пупок, Микродермал, Ключица, Сёрфейс", "2 – 6 мес.", "Точный угол и глубина для быстрого заживления"),
+                ("Пирсинг лица и губ", "Септум, Крыло носа, Эшли, Медуза, Далия, Бровь", "6 – 8 нед.", "Аккуратная разметка и замена длины штанги"),
+                ("Украшения", "Золото 14K, Титан, Хирургическая сталь 316L", "Гипоаллергенно", "Замена украшений и консультация по уходу"),
+            ],
+            "portfolio_title": "Свежие работы студии (@guwall.minis)",
+            "view_insta": "Смотреть в Instagram →",
+            "visit_title": "Как нас найти (Инчхон, Гувольдон)",
+            "addr_label": "Адрес",
+            "addr_val": "Incheon, Namdong-gu, Seongmal-ro 10, Hyomyeong Plaza 1F, 111 (напротив большого Olive Young, Guwol-dong Rodeo)",
+            "hours_label": "Часы работы",
+            "hours_val": "Ежедневно 11:00 – 22:00 (можно без предварительной записи)",
+            "map_google": "Открыть в Google Maps",
+            "map_naver": "Открыть в Naver Map",
+        },
+    ]
+
+    for cfg in intl_configs:
+        lang = cfg["lang"]
+        canonical = f"{SITE_URL}{cfg['path']}"
+        rows_html = "\n".join(
+            f"          <tr><td><strong>{c1}</strong></td><td>{c2}</td><td>{c3}</td><td>{c4}</td></tr>"
+            for c1, c2, c3, c4 in cfg["services"]
+        )
+        cards = []
+        for p in synced_posts[:9]:
+            img = html.escape(p.get("image", ""), quote=True)
+            link = html.escape(p.get("link", "https://www.instagram.com/guwall.minis/"), quote=True)
+            desc_obj = p.get("description", {})
+            txt = desc_obj.get(lang, desc_obj.get("en", desc_obj.get("ko", ""))) if isinstance(desc_obj, dict) else str(desc_obj)
+            snippet = html.escape(clean_caption_snippet(txt, 95))
+            alt = html.escape(clean_caption_snippet(txt, 60), quote=True)
+            badge = '<span class="seo-vid-badge"><i class="fa-solid fa-play"></i> VIDEO</span>' if p.get("video") else ""
+            cards.append(
+                f"""        <article class="seo-card">
+          <a href="{link}" target="_blank" rel="noopener noreferrer" class="seo-card-media">
+            <img src="{img}" alt="{alt}" loading="lazy" decoding="async">
+            {badge}
+          </a>
+          <div class="seo-card-body">
+            <p>{snippet}</p>
+            <a href="{link}" target="_blank" rel="noopener noreferrer" class="seo-card-link">{cfg['view_insta']}</a>
+          </div>
+        </article>"""
+            )
+        json_ld = {
+            "@context": "https://schema.org",
+            "@type": ["LocalBusiness", "BeautySalon"],
+            "name": "Minis Piercing Guwol",
+            "url": canonical,
+            "description": cfg["description"],
+            "telephone": "+82-507-1339-5187",
+            "priceRange": "₩₩",
+            "image": f"{SITE_URL}/images/post_13.webp",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "10 Seongmal-ro, Hyomyeong Plaza 1F #111, Guwol-dong",
+                "addressLocality": "Namdong-gu",
+                "addressRegion": "Incheon",
+                "postalCode": "21581",
+                "addressCountry": "KR",
+            },
+            "sameAs": ["https://www.instagram.com/guwall.minis/"],
+        }
+        page_html = f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="{CSP_META}">
+  <title>{html.escape(cfg['title'])}</title>
+  <meta name="description" content="{html.escape(cfg['description'], quote=True)}">
+  <meta name="keywords" content="{html.escape(cfg['keywords'], quote=True)}">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" hreflang="ko" href="{SITE_URL}/">
+  <link rel="alternate" hreflang="en" href="{SITE_URL}/en-incheon-piercing.html">
+  <link rel="alternate" hreflang="ru" href="{SITE_URL}/ru-incheon-piercing.html">
+  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/">
+  <meta name="google-site-verification" content="HJipTntAmk6uyXalRhxEqEDKy7qIDguujT1KbVTvGOA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{html.escape(cfg['title'], quote=True)}">
+  <meta property="og:description" content="{html.escape(cfg['description'], quote=True)}">
+  <meta property="og:image" content="{SITE_URL}/images/post_13.webp">
+  <meta property="og:url" content="{canonical}">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="app_icon_1024.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="{FA_SRI}" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script type="application/ld+json">
+{json.dumps(json_ld, ensure_ascii=False, indent=2)}
+  </script>
+  <style>
+    :root {{ --bg:#070709; --surface:#111116; --glass:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.09); --pink:#ff2a7a; --purple:#9c27b0; --text:#f8fafc; --sub:#a1a1aa; }}
+    * {{ box-sizing:border-box; margin:0; padding:0; }}
+    body {{ background:var(--bg); color:var(--text); font-family:'Noto Sans','Outfit',sans-serif; line-height:1.7; }}
+    a {{ color:inherit; text-decoration:none; }}
+    .seo-header {{ position:sticky; top:0; z-index:50; background:rgba(7,7,9,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }}
+    .seo-header-inner {{ max-width:1120px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
+    .seo-logo {{ font-family:'Outfit',sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:0.08em; background:linear-gradient(135deg,#fff 0%,var(--pink) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }}
+    .seo-nav {{ list-style:none; display:flex; gap:10px; font-size:0.86rem; }}
+    .seo-nav a {{ color:var(--sub); padding:6px 12px; border-radius:18px; }}
+    .seo-nav a:hover, .seo-nav a.active {{ color:#fff; background:rgba(255,42,122,0.2); }}
+    .seo-main {{ max-width:1080px; margin:0 auto; padding:44px 20px 80px; }}
+    .seo-hero {{ background:linear-gradient(145deg,rgba(255,42,122,0.12),rgba(156,39,176,0.08)); border:1px solid rgba(255,42,122,0.25); border-radius:22px; padding:34px 26px; margin-bottom:40px; }}
+    .seo-badge {{ display:inline-block; font-family:'Outfit',sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.1em; color:var(--pink); margin-bottom:10px; }}
+    .seo-hero h1 {{ font-size:clamp(1.5rem,3.6vw,2.3rem); line-height:1.3; margin-bottom:14px; }}
+    .seo-hero p {{ color:#d4d4d8; margin-bottom:22px; }}
+    .seo-cta-row {{ display:flex; gap:12px; flex-wrap:wrap; }}
+    .seo-btn {{ display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:28px; font-weight:700; font-size:0.9rem; transition:0.2s; }}
+    .seo-btn-primary {{ background:linear-gradient(135deg,var(--pink),var(--purple)); color:#fff; box-shadow:0 6px 20px rgba(255,42,122,0.35); }}
+    .seo-btn-outline {{ background:var(--glass); border:1px solid var(--border); color:#fff; }}
+    .seo-section {{ margin-bottom:44px; }}
+    .seo-section h2 {{ font-size:1.4rem; margin-bottom:14px; }}
+    .seo-table-wrap {{ overflow-x:auto; border-radius:16px; border:1px solid var(--border); background:var(--surface); }}
+    table {{ width:100%; border-collapse:collapse; min-width:560px; }}
+    th, td {{ padding:14px 16px; text-align:left; border-bottom:1px solid var(--border); font-size:0.9rem; }}
+    th {{ background:rgba(255,42,122,0.08); color:#ff85b2; }}
+    .seo-portfolio-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }}
+    .seo-card {{ background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; }}
+    .seo-card-media {{ position:relative; display:block; aspect-ratio:1; background:#000; overflow:hidden; }}
+    .seo-card-media img {{ width:100%; height:100%; object-fit:cover; }}
+    .seo-vid-badge {{ position:absolute; top:10px; right:10px; background:rgba(0,0,0,0.72); color:#fff; font-size:0.7rem; font-weight:700; padding:4px 9px; border-radius:14px; }}
+    .seo-vid-badge i {{ color:var(--pink); margin-right:4px; }}
+    .seo-card-body {{ padding:14px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-between; }}
+    .seo-card-body p {{ font-size:0.84rem; color:var(--sub); }}
+    .seo-card-link {{ font-size:0.82rem; font-weight:700; color:var(--pink); }}
+    .seo-store-box {{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:26px; display:grid; gap:10px; }}
+    .seo-footer {{ border-top:1px solid var(--border); padding:26px 20px; text-align:center; color:var(--sub); font-size:0.84rem; }}
+  </style>
+</head>
+<body>
+  <header class="seo-header">
+    <div class="seo-header-inner">
+      <a href="/" class="seo-logo">MINIS GUWOL</a>
+      <ul class="seo-nav">
+        <li><a href="/">KO</a></li>
+        <li><a href="/en-incheon-piercing.html" class="{'active' if lang == 'en' else ''}">English</a></li>
+        <li><a href="/ru-incheon-piercing.html" class="{'active' if lang == 'ru' else ''}">Русский</a></li>
+        <li><a href="/qr.html">QR / Links</a></li>
+      </ul>
+    </div>
+  </header>
+  <main class="seo-main">
+    <section class="seo-hero">
+      <span class="seo-badge">{cfg['badge']}</span>
+      <h1>{cfg['h1']}</h1>
+      <p>{cfg['intro']}</p>
+      <div class="seo-cta-row">
+        <a href="/?openChat=1" class="seo-btn seo-btn-primary"><i class="fa-solid fa-comments"></i> {cfg['cta_home']}</a>
+        <a href="tel:0507-1339-5187" class="seo-btn seo-btn-outline"><i class="fa-solid fa-phone"></i> {cfg['cta_call']}</a>
+        <a href="https://www.instagram.com/guwall.minis/" target="_blank" rel="noopener noreferrer" class="seo-btn seo-btn-outline"><i class="fa-brands fa-instagram"></i> @guwall.minis</a>
+      </div>
+    </section>
+    <section class="seo-section">
+      <h2>{cfg['services_title']}</h2>
+      <div class="seo-table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Placements / Options</th><th>Healing</th><th>Highlights</th></tr></thead>
+          <tbody>
+{rows_html}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="seo-section">
+      <h2>{cfg['portfolio_title']}</h2>
+      <div class="seo-portfolio-grid">
+{chr(10).join(cards)}
+      </div>
+    </section>
+    <section class="seo-store-box">
+      <h2>{cfg['visit_title']}</h2>
+      <p><strong>{cfg['addr_label']}:</strong> {cfg['addr_val']}</p>
+      <p><strong>{cfg['hours_label']}:</strong> {cfg['hours_val']}</p>
+      <div class="seo-cta-row" style="margin-top:6px;">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Minis+Piercing+Guwol+Incheon" target="_blank" rel="noopener noreferrer" class="seo-btn seo-btn-outline">{cfg['map_google']}</a>
+        <a href="https://map.naver.com/v5/search/%EB%AF%B8%EB%8B%88%EC%8A%A4%20%ED%94%BC%EC%96%B4%EC%8B%B1%20%EA%B5%AC%EC%9B%94%EC%A0%90" target="_blank" rel="noopener noreferrer" class="seo-btn seo-btn-outline">{cfg['map_naver']}</a>
+      </div>
+    </section>
+  </main>
+  <footer class="seo-footer">
+    <p>&copy; 2026 Minis Piercing Guwol (Incheon, South Korea) | 0507-1339-5187 | <a href="/" style="color:var(--pink);">minisguwall.shop</a></p>
+  </footer>
+  <script>
+    (function() {{
+      if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+      try {{
+        fetch('https://161.33.208.191.sslip.io/api/analytics/visit', {{
+          method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ path: window.location.pathname || '/', referrer: document.referrer || '' }}),
+          keepalive: true
+        }}).catch(function() {{}});
+      }} catch (_) {{}}
+    }})();
+  </script>
+</body>
+</html>
+"""
+        with open(cfg["filename"], "w", encoding="utf-8") as f:
+            f.write(page_html)
+        print(f"Generated international SEO page: {cfg['filename']}")
+
+
+def build_qr_hub_page():
+    qr_html = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="{CSP_META}">
+  <title>미니스 피어싱 구월점 | 리뷰 · AI 관리법 상담 · 인스타 원터치 안내</title>
+  <meta name="description" content="미니스 피어싱 구월점 방문 고객님 전용 링크 허브. 네이버 영수증 사진 리뷰, 24시간 AI 관리법·가격 상담, 피어싱 사후관리 가이드, 인스타그램, 길찾기 바로가기.">
+  <link rel="canonical" href="{SITE_URL}/qr.html">
+  <meta name="google-site-verification" content="HJipTntAmk6uyXalRhxEqEDKy7qIDguujT1KbVTvGOA">
+  <meta name="naver-site-verification" content="654cbfb017556157a6eae7b5e61bb55433f16418">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="app_icon_1024.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="{FA_SRI}" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    :root {{ --bg:#070709; --surface:#121218; --border:rgba(255,255,255,0.1); --pink:#ff2a7a; --purple:#9c27b0; --text:#f8fafc; --sub:#a1a1aa; }}
+    * {{ box-sizing:border-box; margin:0; padding:0; }}
+    body {{
+      min-height:100vh; background:radial-gradient(circle at top, rgba(255,42,122,0.18), var(--bg) 52%);
+      color:var(--text); font-family:'Noto Sans KR','Outfit',sans-serif;
+      display:flex; justify-content:center; padding:32px 16px 48px; word-break:keep-all;
+    }}
+    .hub {{ width:100%; max-width:460px; display:flex; flex-direction:column; gap:14px; }}
+    .hub-head {{ text-align:center; padding:10px 8px 6px; }}
+    .hub-avatar {{
+      width:78px; height:78px; border-radius:50%; margin:0 auto 12px; object-fit:cover;
+      border:2px solid var(--pink); box-shadow:0 0 24px rgba(255,42,122,0.45);
+    }}
+    .hub-head h1 {{ font-size:1.35rem; font-weight:800; margin-bottom:4px; }}
+    .hub-head p {{ font-size:0.86rem; color:var(--sub); }}
+    .hub-tip {{
+      background:rgba(255,42,122,0.1); border:1px dashed rgba(255,42,122,0.45);
+      border-radius:14px; padding:12px 14px; font-size:0.82rem; color:#ffd1e3; text-align:center; line-height:1.5;
+    }}
+    .hub-btn {{
+      display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:16px;
+      background:var(--surface); border:1px solid var(--border); color:#fff; text-decoration:none;
+      transition:transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }}
+    .hub-btn:hover {{ transform:translateY(-2px); border-color:var(--pink); box-shadow:0 8px 24px rgba(255,42,122,0.22); }}
+    .hub-btn.primary {{ background:linear-gradient(135deg, var(--pink), var(--purple)); border:none; box-shadow:0 8px 26px rgba(255,42,122,0.38); }}
+    .hub-btn.naver {{ background:linear-gradient(135deg, #03c75a, #029f48); border:none; }}
+    .hub-icon {{ width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }}
+    .hub-txt {{ display:flex; flex-direction:column; gap:2px; }}
+    .hub-txt strong {{ font-size:0.95rem; }}
+    .hub-txt span {{ font-size:0.78rem; opacity:0.85; }}
+    .hub-lang {{ display:flex; justify-content:center; gap:10px; margin-top:6px; font-size:0.8rem; color:var(--sub); }}
+    .hub-lang a {{ padding:6px 12px; border-radius:16px; border:1px solid var(--border); color:#e4e4e7; text-decoration:none; }}
+    .hub-foot {{ text-align:center; font-size:0.76rem; color:var(--sub); margin-top:10px; line-height:1.6; }}
+  </style>
+</head>
+<body>
+  <main class="hub">
+    <div class="hub-head">
+      <img src="app_icon_1024.jpg" alt="미니스 피어싱 구월점" class="hub-avatar">
+      <h1>미니스 피어싱 구월점</h1>
+      <p>구월동 로데오거리 큰 올리브영 맞은편 · 매일 11:00 ~ 22:00</p>
+    </div>
+
+    <div class="hub-tip">
+      💎 시술 후 <strong>받으신 부위 이름(예: 이너컨츠·귓바퀴·배꼽) + 사진 2장</strong>으로<br>네이버 리뷰를 남겨주시면 매장에 정말 큰 힘이 됩니다!
+    </div>
+
+    <a href="https://map.naver.com/v5/search/%EB%AF%B8%EB%8B%88%EC%8A%A4%20%ED%94%BC%EC%96%B4%EC%8B%B1%20%EA%B5%AC%EC%9B%94%EC%A0%90" target="_blank" rel="noopener noreferrer" class="hub-btn naver">
+      <div class="hub-icon"><i class="fa-solid fa-star"></i></div>
+      <div class="hub-txt">
+        <strong>네이버 영수증 · 사진 리뷰 남기기</strong>
+        <span>네이버 플레이스 저장 &amp; 포토 리뷰 바로가기</span>
+      </div>
+    </a>
+
+    <a href="/?openChat=1" class="hub-btn primary">
+      <div class="hub-icon"><i class="fa-solid fa-robot"></i></div>
+      <div class="hub-txt">
+        <strong>24시간 AI 관리법 · 붓기 · 가격 상담</strong>
+        <span>시술 후 궁금한 점을 언제든 1초 만에 물어보세요</span>
+      </div>
+    </a>
+
+    <a href="/aftercare.html" class="hub-btn">
+      <div class="hub-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+      <div class="hub-txt">
+        <strong>피어싱 관리법 · 염증/살튀 예방 가이드</strong>
+        <span>샤워·드라이어 건조·교체 시기 핵심 수칙</span>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/guwall.minis/" target="_blank" rel="noopener noreferrer" class="hub-btn">
+      <div class="hub-icon"><i class="fa-brands fa-instagram"></i></div>
+      <div class="hub-txt">
+        <strong>인스타그램 @guwall.minis</strong>
+        <span>최신 귀테리어 릴스 · 시술 포트폴리오 보기</span>
+      </div>
+    </a>
+
+    <a href="/" class="hub-btn">
+      <div class="hub-icon"><i class="fa-solid fa-gem"></i></div>
+      <div class="hub-txt">
+        <strong>공식 홈페이지 &amp; 시술 가이드</strong>
+        <span>부위별 통증·회복기간 인터랙티브 귀맵</span>
+      </div>
+    </a>
+
+    <a href="tel:0507-1339-5187" class="hub-btn">
+      <div class="hub-icon"><i class="fa-solid fa-phone"></i></div>
+      <div class="hub-txt">
+        <strong>매장 전화 연결 (0507-1339-5187)</strong>
+        <span>인천 남동구 성말로 10 효명프라자 1층 111호</span>
+      </div>
+    </a>
+
+    <div class="hub-lang">
+      <a href="/en-incheon-piercing.html">🇺🇸 English</a>
+      <a href="/ru-incheon-piercing.html">🇷🇺 Русский</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Minis+Piercing+Guwol+Incheon" target="_blank" rel="noopener noreferrer">🗺️ Google Review</a>
+    </div>
+
+    <div class="hub-foot">
+      &copy; 2026 미니스 피어싱 구월점 · minisguwall.shop
+    </div>
+  </main>
+  <script>
+    (function() {{
+      if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+      try {{
+        fetch('https://161.33.208.191.sslip.io/api/analytics/visit', {{
+          method: 'POST', headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{ path: window.location.pathname || '/qr.html', referrer: document.referrer || '' }}),
+          keepalive: true
+        }}).catch(function() {{}});
+      }} catch (_) {{}}
+    }})();
+  </script>
+</body>
+</html>
+"""
+    with open("qr.html", "w", encoding="utf-8") as f:
+        f.write(qr_html)
+    print("Generated store counter QR link hub: qr.html")
+
+
 def build_sitemap(today_iso):
     urls = [
         {"loc": f"{SITE_URL}/", "changefreq": "daily", "priority": "1.0"},
@@ -595,6 +992,9 @@ def build_sitemap(today_iso):
         {"loc": f"{SITE_URL}/face-piercing.html", "changefreq": "weekly", "priority": "0.9"},
         {"loc": f"{SITE_URL}/aftercare.html", "changefreq": "monthly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/price.html", "changefreq": "weekly", "priority": "0.9"},
+        {"loc": f"{SITE_URL}/en-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/ru-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/qr.html", "changefreq": "monthly", "priority": "0.6"},
     ]
     entries = []
     for u in urls:
@@ -638,7 +1038,9 @@ def build_rss(synced_posts):
         pub_dt = parse_timestamp(p.get("timestamp"))
         pub_rfc = format_datetime(pub_dt)
         img_rel = p.get("image", "")
+        img_path_local = img_rel if (img_rel and os.path.exists(img_rel)) else os.path.join("images", "post_13.webp")
         img_url = f"{SITE_URL}/{img_rel}" if img_rel else f"{SITE_URL}/images/post_13.webp"
+        img_bytes = os.path.getsize(img_path_local) if os.path.exists(img_path_local) else 1
 
         items_xml.append(
             f"""    <item>
@@ -647,7 +1049,7 @@ def build_rss(synced_posts):
       <description>{desc}</description>
       <pubDate>{pub_rfc}</pubDate>
       <guid isPermaLink="true">{html.escape(item_link)}</guid>
-      <enclosure url="{html.escape(img_url)}" type="image/webp" length="0" />
+      <enclosure url="{html.escape(img_url)}" type="image/webp" length="{img_bytes}" />
     </item>"""
         )
 
@@ -680,6 +1082,8 @@ def build_all_seo():
             f.write(html_out)
         print(f"Generated SEO landing page: {page['filename']}")
 
+    build_intl_seo_pages(synced_posts, today_iso)
+    build_qr_hub_page()
     build_sitemap(today_iso)
     build_rss(synced_posts)
 

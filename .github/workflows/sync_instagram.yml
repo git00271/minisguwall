@@ -42,7 +42,7 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           
           # Stage the synced JSON database, compiled JS, and auto-generated SEO files
-          git add images/instagram_synced.json posts_data.js sitemap.xml rss.xml ear-piercing.html body-piercing.html face-piercing.html aftercare.html price.html
+          git add images/instagram_synced.json posts_data.js sitemap.xml rss.xml ear-piercing.html body-piercing.html face-piercing.html aftercare.html price.html en-incheon-piercing.html ru-incheon-piercing.html qr.html
           
           # Only stage WebP files that start with sync_ to avoid staging untracked temp files
           if ls images/sync_*.webp 1> /dev/null 2>&1; then

@@ -77,8 +77,8 @@ def classify_category(caption):
         return "ear"
     caption_lower = caption.lower()
     
-    body_keywords = ["배꼽", "바디", "쇄골", "더멀", "dermal", "belly", "navel", "collarbone", "대이비스", "플랫서페이스", "플렛서페이스", "서페이스", "surface", "손가락", "finger", "가슴", "chest", "목", "neck", "손목", "wrist"]
-    face_keywords = ["입술", "셉텀", "눈썹", "코피어싱", "보조개", "lip", "septum", "eyebrow", "nose", "dahlia", "medusa", "달리아", "메두사", "딩플", "셉텀피어싱", "눈썹피어싱", "코", "피어싱코", "입술피어싱", "피어싱입술", "보조개피어싱", "혀", "tongue", "혀피어싱", "딤플", "dimple"]
+    body_keywords = ["배꼽", "바디피어싱", "바디 피어싱", "쇄골", "더멀", "dermal", "belly", "navel", "collarbone", "대이비스", "플랫서페이스", "플렛서페이스", "서페이스", "surface", "손가락", "finger", "가슴피어싱", "chest", "목피어싱", "뒷목", "neck piercing", "손목", "wrist"]
+    face_keywords = ["입술", "셉텀", "눈썹", "코피어싱", "콧볼", "콧망울", "보조개", "lip piercing", "septum", "eyebrow", "nose piercing", "nostril", "dahlia", "medusa", "달리아", "메두사", "딩플", "셉텀피어싱", "눈썹피어싱", "피어싱코", "입술피어싱", "피어싱입술", "보조개피어싱", "혀피어싱", "tongue piercing", "딤플", "dimple"]
     
     if any(k in caption_lower for k in body_keywords):
         return "body"
@@ -246,7 +246,8 @@ def main():
                         "media_type": media_type,
                         "img_url": img_url,
                         "video_url": video_url,
-                        "caption": caption
+                        "caption": caption,
+                        "timestamp": item.get("timestamp")
                     })
                 success_api = True
             else:
@@ -451,14 +452,15 @@ def main():
         # Translate caption
         translations = translate_caption(caption)
         
-        # Append to synced database
+        # Append to synced database (preserve real Instagram publication timestamp when available)
+        pub_timestamp = item.get("timestamp") or current_time_str
         new_post = {
             "id": post_id,
             "category": category,
             "image": f"images/sync_{shortcode}.webp",
             "link": permalink,
             "description": translations,
-            "timestamp": current_time_str
+            "timestamp": pub_timestamp
         }
         if video_path:
             new_post["media_type"] = "VIDEO"

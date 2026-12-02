@@ -183,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let galleryVideoObserver = null;
+  let mobileGalleryVisible = false;
 
   function playCardVideo(card) {
     const video = card.querySelector(".gallery-card-video");
@@ -215,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const items = getVisibleItems();
     items.forEach((item, idx) => {
       if (!item.classList.contains("gallery-item--video")) return;
-      if (idx === swiperCurrentIndex) {
+      if (mobileGalleryVisible && idx === swiperCurrentIndex) {
         playCardVideo(item);
       } else {
         pauseCardVideo(item);
@@ -233,7 +234,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (videoCards.length === 0) return;
 
     if (isMobileView()) {
-      syncMobileActiveVideo();
+      if ("IntersectionObserver" in window) {
+        galleryVideoObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            mobileGalleryVisible = entry.isIntersecting;
+            syncMobileActiveVideo();
+          });
+        }, { threshold: 0.25 });
+        galleryVideoObserver.observe(galleryGrid);
+      } else {
+        mobileGalleryVisible = true;
+        syncMobileActiveVideo();
+      }
       return;
     }
 
@@ -775,19 +787,27 @@ document.addEventListener("DOMContentLoaded", () => {
     bgmToggleBtn.addEventListener("click", toggleAudio);
     bgmToggleBtn.addEventListener("touchend", toggleAudio, { passive: false });
 
-    // Auto-play on first scroll or interaction if not explicitly muted
+    // Auto-play on first valid user gesture if not explicitly muted
     const isExplicitlyMuted = localStorage.getItem("minis_bgm_play") === "false";
     if (!isExplicitlyMuted) {
-      const autoEvents = ["scroll", "touchstart", "touchmove", "pointerdown", "click", "keydown"];
+      const autoEvents = ["pointerdown", "touchstart", "click", "keydown"];
       const triggerAutoPlay = () => {
-        if (bgmAudio.paused) {
-          playAudio();
+        if (!bgmAudio.paused) {
+          autoEvents.forEach(evt => window.removeEventListener(evt, triggerAutoPlay));
+          return;
         }
-        autoEvents.forEach(evt => window.removeEventListener(evt, triggerAutoPlay));
+        bgmAudio.play()
+          .then(() => {
+            isPlaying = true;
+            bgmToggleBtn.classList.add("playing");
+            localStorage.setItem("minis_bgm_play", "true");
+            autoEvents.forEach(evt => window.removeEventListener(evt, triggerAutoPlay));
+          })
+          .catch(() => {});
       };
 
       autoEvents.forEach(evt => {
-        window.addEventListener(evt, triggerAutoPlay, { passive: true, once: true });
+        window.addEventListener(evt, triggerAutoPlay, { passive: true });
       });
     }
   }
@@ -960,6 +980,14 @@ window.showToast = function(message) {
     setTimeout(function() {
       if (!hasShownWelcome && fabNotif) fabNotif.style.display = 'block';
     }, 3000);
+
+    // Auto-open AI chat if redirected from QR Hub (?openChat=1)
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('openChat') === '1') {
+        setTimeout(function() { openChat(); }, 400);
+      }
+    } catch (_) {}
   }
 
   function toggleChat() { isOpen ? closeChat() : openChat(); }
