@@ -647,10 +647,101 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "map_google": "Открыть в Google Maps",
             "map_naver": "Открыть в Naver Map",
         },
+        {
+            "filename": "ja-incheon-piercing.html",
+            "path": "/ja-incheon-piercing.html",
+            "lang": "ja",
+            "title": "仁川・九月洞ピアッシング専門 — ミニスピアッシング九月店 (軟骨・へそ・口・14Kゴールド)",
+            "description": "韓国・仁川（インチョン）九月洞ロデオ通りのピアッシング専門店ミニスピアッシング九月店。使い捨て滅菌ニードル、14Kゴールド・チタン対応、ヘリックス・インナーコンク・トラガス・インダストリアル・へそ・口ピアス当日施術OK。毎日11:00〜22:00営業。",
+            "keywords": "仁川 ピアス, 韓国 ピアッシング, 九月洞 ピアス, 仁川空港 ピアス, 軟骨ピアス 韓国, ヘリックス, インナーコンク, へそピアス 韓国, ミニスピアッシング九月店",
+            "badge": "INCHEON PIERCING STUDIO • 日本語ガイド",
+            "h1": "仁川・九月洞ピアッシング＆カスタム耳コーデ専門 — ミニスピアッシング九月店",
+            "intro": "韓国・<strong>仁川（九月洞ロデオ通り／松島・仁川空港エリアからアクセス良好）</strong>で安心・衛生的なピアスショップをお探しですか？<strong>ミニスピアッシング九月店</strong>では、100%<strong>使い捨て滅菌ニードル</strong>とUV消毒、アレルギーに配慮した<strong>14Kゴールド・チタン・316Lサージカルスチール</strong>を取り揃えています。毎日11:00〜22:00、予約なし当日施術も歓迎です！",
+            "cta_home": "ポートフォリオ＆24時間AI相談",
+            "cta_call": "電話 0507-1339-5187",
+            "services_title": "人気ピアッシング部位＆ケア期間ガイド",
+            "services": [
+                ("耳ピアス＆カスタムコーデ", "耳たぶ・ヘリックス・インナーコンク・アウターコンク・トラガス・ルック・インダストリアル", "4週間〜4ヶ月", "耳の形・顔立ちに合わせた1:1角度デザイン"),
+                ("ボディピアス", "へそピアス・マイクロダーマル・鎖骨・サーフェイス", "2〜6ヶ月", "排除を防ぐ精密な深さと角度で安全に施術"),
+                ("フェイス＆リップ", "セプタム・鼻・アシュリー・メデューサ・ダリア・眉", "6〜8週間", "腫れを考慮したラブレット・スイートスポット施術"),
+                ("ジュエリー素材", "14Kゴールド・医療用チタン・316Lサージカル", "低アレルギー", "バーの長さ調整・ダウンサイズ交換対応"),
+            ],
+            "portfolio_title": "最新の施術ポートフォリオ (@guwall.minis)",
+            "view_insta": "Instagramで見る →",
+            "visit_title": "アクセス・店舗案内（仁川・九月洞）",
+            "addr_label": "住所",
+            "addr_val": "仁川広域市南東区城末路10 孝明プラザ1階 111号（九月洞ロデオ通り・大きいオリーブヤング向かい側）",
+            "hours_label": "営業時間",
+            "hours_val": "毎日 11:00 〜 22:00（年中無休・当日来店OK）",
+            "map_google": "Googleマップで見る",
+            "map_naver": "NAVERマップで見る",
+        },
+        {
+            "filename": "ar-incheon-piercing.html",
+            "path": "/ar-incheon-piercing.html",
+            "lang": "ar",
+            "dir": "rtl",
+            "title": "مينيس بيرسينغ إنتشون — صالون ثقب الأذن والجسم في كوريا (ذهب 14K وتيتانيوم معقم)",
+            "description": "صالون مينيس بيرسينغ غوول في إنتشون (كوريا الجنوبية). إبر معقمة للاستخدام الفردي، ذهب 14 قيراط وتيتانيوم طبي، تنسيق ثقب الأذن، السرة، الشفاه والأنف يومياً من 11:00 إلى 22:00.",
+            "keywords": "ثقب الأذن إنتشون, بيرسينغ كوريا, ثقب السرة كوريا, ثقب الغضروف, ذهب 14 قيراط, Minis Piercing Incheon",
+            "badge": "صالون ثقب معقم في إنتشون • كوريا",
+            "h1": "مينيس بيرسينغ غوول — ثقب الأذن والجسم الاحترافي في إنتشون",
+            "intro": "هل تبحث عن صالون ثقب نظيف وموثوق في <strong>إنتشون (شارع غوول دونغ روديو، قريب من سونغدو ومطار إنتشون)</strong>؟ في <strong>مينيس بيرسينغ غوول</strong> نستخدم <strong>إبراً معقمة للاستخدام مرة واحدة 100%</strong> مع تعقيم بالأشعة فوق البنفسجية ومجوهرات <strong>ذهب 14 قيراط وتيتانيوم وفولاذ جراحي</strong>. مفتوح يومياً 11:00 – 22:00.",
+            "cta_home": "معرض الأعمال والاستشارة الذكية 24/7",
+            "cta_call": "اتصل 0507-1339-5187",
+            "services_title": "خدمات الثقب الشائعة وفترات الشفاء",
+            "services": [
+                ("ثقب وتنسيق الأذن", "شحمة الأذن، هيليكس، كونش، تراغوس، روك، صناعي", "4 أسابيع – 4 أشهر", "تصميم مخصص يناسب شكل الأذن والوجه"),
+                ("ثقب الجسم", "ثقب السرة، مايكرو ديرمال، الترقوة", "2 – 6 أشهر", "عمق وزاوية دقيقة لضمان شفاء آمن"),
+                ("ثقب الوجه والشفاه", "سبتوم، الأنف، آشلي، ميدوسا، الحاجب", "6 – 8 أسابيع", "تحديد دقيق ومجوهرات مريحة للتورم"),
+                ("خامات المجوهرات", "ذهب 14 قيراط، تيتانيوم طبي، فولاذ 316L", "آمن للحساسية", "تبديل طول القضيب والمتابعة بعد الثقب"),
+            ],
+            "portfolio_title": "أحدث أعمالنا الحقيقية (@guwall.minis)",
+            "view_insta": "عرض على إنستغرام ←",
+            "visit_title": "موقع المتجر وساعات العمل (إنتشون)",
+            "addr_label": "العنوان",
+            "addr_val": "Incheon, Namdong-gu, Seongmal-ro 10, Hyomyeong Plaza 1F #111 (مقابل أوليف يونغ الكبير، غوول دونغ روديو)",
+            "hours_label": "ساعات العمل",
+            "hours_val": "يومياً 11:00 صباحاً – 10:00 مساءً (نرحب بالزيارة الفورية)",
+            "map_google": "افتح في خرائط جوجل",
+            "map_naver": "افتح في خرائط نيفر",
+        },
+        {
+            "filename": "zh-incheon-piercing.html",
+            "path": "/zh-incheon-piercing.html",
+            "lang": "zh-Hans",
+            "data_lang": "zh",
+            "title": "韩国仁川九月洞专业穿孔店 — Minis Piercing（耳饰搭配·肚脐·唇钉·14K金）",
+            "description": "韩国仁川九月洞罗德奥街 Minis Piercing 专业穿孔店（近松岛、仁川机场）。100%一次性无菌针头、UV消毒、14K纯金/钛金定制耳饰搭配、耳骨·工业对穿·肚脐·唇钉当天穿孔，每日11:00-22:00营业。",
+            "keywords": "仁川穿孔, 韩国打耳洞, 仁川打耳洞, 九月洞穿孔, 韩国耳饰搭配, 肚脐穿孔 仁川, 唇钉 仁川, 14K金穿孔, Minis Piercing",
+            "badge": "韩国仁川专业无菌穿孔工作室",
+            "h1": "韩国仁川九月洞专业穿孔 &amp; 定制耳饰搭配 — Minis Piercing",
+            "intro": "想在<strong>韩国仁川（九月洞罗德奥街，近松岛与仁川机场）</strong>找一家卫生又高级的穿孔店吗？<strong>Minis Piercing 九月店</strong>坚持100%使用<strong>一次性无菌穿孔针</strong>与UV紫外线消毒，提供防过敏<strong>14K纯金、医用钛金及316L医用钢</strong>饰品。每日11:00–22:00营业，支持当天到店穿孔！",
+            "cta_home": "查看作品集 &amp; 24小时AI咨询",
+            "cta_call": "电话 0507-1339-5187",
+            "services_title": "热门穿孔部位与恢复周期指南",
+            "services": [
+                ("耳部穿孔 &amp; 定制耳饰墙", "耳垂、耳轮、内耳廓、平坦区、耳屏、洛克、工业对穿", "4周 – 4个月", "根据耳骨轮廓与脸型1对1精准定位设计"),
+                ("身体穿孔", "肚脐穿孔、微表皮埋钉(Dermal)、锁骨穿孔", "2 – 6个月", "精准深度与角度，降低排异风险"),
+                ("面部与唇部穿孔", "鼻中隔(Septum)、鼻翼、Ashley/Medusa唇钉、眉钉", "6 – 8周", "贴合唇线与鼻部结构，支持消肿后换短杆"),
+                ("饰品材质", "14K纯金、医用钛金、316L医用钢", "防过敏材质", "提供杆长更换与术后专业护理指导"),
+            ],
+            "portfolio_title": "最新实拍穿孔作品 (@guwall.minis)",
+            "view_insta": "在 Instagram 查看原帖 →",
+            "visit_title": "门店地址与营业时间（韩国仁川）",
+            "addr_label": "门店地址",
+            "addr_val": "仁川广域市南洞区城末路10号 孝明广场1楼111室（九月洞罗德奥街 大型 Olive Young 对面）",
+            "hours_label": "营业时间",
+            "hours_val": "每日 11:00 – 22:00（全年无休，支持直接到店）",
+            "map_google": "在 Google 地图查看",
+            "map_naver": "在 Naver 地图查看",
+        },
     ]
 
     for cfg in intl_configs:
         lang = cfg["lang"]
+        data_lang = cfg.get("data_lang", lang)
+        dir_attr = ' dir="rtl"' if cfg.get("dir") == "rtl" else ""
         canonical = f"{SITE_URL}{cfg['path']}"
         rows_html = "\n".join(
             f"          <tr><td><strong>{c1}</strong></td><td>{c2}</td><td>{c3}</td><td>{c4}</td></tr>"
@@ -661,7 +752,7 @@ def build_intl_seo_pages(synced_posts, today_iso):
             img = html.escape(p.get("image", ""), quote=True)
             link = html.escape(p.get("link", "https://www.instagram.com/guwall.minis/"), quote=True)
             desc_obj = p.get("description", {})
-            txt = desc_obj.get(lang, desc_obj.get("en", desc_obj.get("ko", ""))) if isinstance(desc_obj, dict) else str(desc_obj)
+            txt = desc_obj.get(data_lang, desc_obj.get("en", desc_obj.get("ko", ""))) if isinstance(desc_obj, dict) else str(desc_obj)
             snippet = html.escape(clean_caption_snippet(txt, 95))
             alt = html.escape(clean_caption_snippet(txt, 60), quote=True)
             badge = '<span class="seo-vid-badge"><i class="fa-solid fa-play"></i> VIDEO</span>' if p.get("video") else ""
@@ -697,7 +788,7 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "sameAs": ["https://www.instagram.com/guwall.minis/"],
         }
         page_html = f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}"{dir_attr}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -709,7 +800,10 @@ def build_intl_seo_pages(synced_posts, today_iso):
   <link rel="canonical" href="{canonical}">
   <link rel="alternate" hreflang="ko" href="{SITE_URL}/">
   <link rel="alternate" hreflang="en" href="{SITE_URL}/en-incheon-piercing.html">
+  <link rel="alternate" hreflang="ja" href="{SITE_URL}/ja-incheon-piercing.html">
   <link rel="alternate" hreflang="ru" href="{SITE_URL}/ru-incheon-piercing.html">
+  <link rel="alternate" hreflang="ar" href="{SITE_URL}/ar-incheon-piercing.html">
+  <link rel="alternate" hreflang="zh-Hans" href="{SITE_URL}/zh-incheon-piercing.html">
   <link rel="alternate" hreflang="x-default" href="{SITE_URL}/">
   <meta name="google-site-verification" content="HJipTntAmk6uyXalRhxEqEDKy7qIDguujT1KbVTvGOA">
   <meta property="og:type" content="website">
@@ -771,9 +865,12 @@ def build_intl_seo_pages(synced_posts, today_iso):
       <a href="/" class="seo-logo">MINIS GUWOL</a>
       <ul class="seo-nav">
         <li><a href="/">KO</a></li>
-        <li><a href="/en-incheon-piercing.html" class="{'active' if lang == 'en' else ''}">English</a></li>
-        <li><a href="/ru-incheon-piercing.html" class="{'active' if lang == 'ru' else ''}">Русский</a></li>
-        <li><a href="/qr.html">QR / Links</a></li>
+        <li><a href="/en-incheon-piercing.html" class="{'active' if lang == 'en' else ''}">EN</a></li>
+        <li><a href="/ja-incheon-piercing.html" class="{'active' if lang == 'ja' else ''}">日本語</a></li>
+        <li><a href="/ru-incheon-piercing.html" class="{'active' if lang == 'ru' else ''}">RU</a></li>
+        <li><a href="/ar-incheon-piercing.html" class="{'active' if lang == 'ar' else ''}">العربية</a></li>
+        <li><a href="/zh-incheon-piercing.html" class="{'active' if lang == 'zh-Hans' else ''}">中文</a></li>
+        <li><a href="/qr.html">QR</a></li>
       </ul>
     </div>
   </header>
@@ -954,10 +1051,13 @@ def build_qr_hub_page():
       </div>
     </a>
 
-    <div class="hub-lang">
-      <a href="/en-incheon-piercing.html">🇺🇸 English</a>
-      <a href="/ru-incheon-piercing.html">🇷🇺 Русский</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Minis+Piercing+Guwol+Incheon" target="_blank" rel="noopener noreferrer">🗺️ Google Review</a>
+    <div class="hub-lang" style="flex-wrap:wrap;">
+      <a href="/en-incheon-piercing.html">🇺🇸 EN</a>
+      <a href="/ja-incheon-piercing.html">🇯🇵 日本語</a>
+      <a href="/ru-incheon-piercing.html">🇷🇺 RU</a>
+      <a href="/ar-incheon-piercing.html">🇸🇦 العربية</a>
+      <a href="/zh-incheon-piercing.html">🇨🇳 中文</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Minis+Piercing+Guwol+Incheon" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>
     </div>
 
     <div class="hub-foot">
@@ -993,7 +1093,10 @@ def build_sitemap(today_iso):
         {"loc": f"{SITE_URL}/aftercare.html", "changefreq": "monthly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/price.html", "changefreq": "weekly", "priority": "0.9"},
         {"loc": f"{SITE_URL}/en-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/ja-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/ru-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/ar-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
+        {"loc": f"{SITE_URL}/zh-incheon-piercing.html", "changefreq": "weekly", "priority": "0.8"},
         {"loc": f"{SITE_URL}/qr.html", "changefreq": "monthly", "priority": "0.6"},
     ]
     entries = []

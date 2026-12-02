@@ -52,6 +52,9 @@ const TRANSLATIONS = {
     ai_chat_send: "전송",
     ai_welcome_title: "미니스 AI 매니저예요!",
     ai_welcome_desc: "피어싱 가격은 물론, 위치 및 관리법까지 편하게 물어보세요 ✨",
+    ai_disclaimer: "🤖 본 채팅은 <strong>AI 자동 상담</strong>으로 실제 매장 가격·재고·시술 가능 여부와 다를 수 있습니다. 정확한 상담 및 예약은 인스타그램 DM으로 문의해 주세요.",
+    ai_dm_cta: "📩 인스타 DM으로 정확히 상담하기 (@guwall.minis)",
+    ai_error_msg: "앗, 잠시 연결이 원활하지 않아요 😅 정확한 상담은 인스타그램 DM(@guwall.minis)으로 문의해 주세요!",
     
     modal_btn_insta: "인스타그램에서 원본 게시글 보기",
     
@@ -178,6 +181,9 @@ const TRANSLATIONS = {
     ai_chat_send: "Send",
     ai_welcome_title: "Minis AI Manager Here!",
     ai_welcome_desc: "Feel free to ask about pricing, placement, or aftercare tips ✨",
+    ai_disclaimer: "🤖 This is an <strong>AI automated chat</strong> and answers may differ from actual in-store prices or availability. For accurate consultation &amp; booking, please contact us via Instagram DM.",
+    ai_dm_cta: "📩 Exact Consultation via Instagram DM (@guwall.minis)",
+    ai_error_msg: "Sorry, connection is temporarily unstable 😅 Please contact us via Instagram DM (@guwall.minis) for accurate consultation!",
     
     modal_btn_insta: "View Original Post on Instagram",
     
@@ -261,7 +267,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "予約 / 問合せ",
     
     hero_title: "自分だけのスタイルを探す、<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "仁川・九月洞（クウォルドン）ロデオ通りにあるピアッシング専門店、<strong>ミニスピピアッシング九월店</strong>です。フェイスラインや耳の形に最適化されたカスタムイヤーコーディネートと、100%衛生的な滅菌施術で、あなただけのスタイルを完成させます。",
+    hero_sub: "仁川・九月洞（クウォルドン）ロデオ通りにあるピアッシング専門店、<strong>ミニスピアッシング九月店</strong>です。フェイスラインや耳の形に最適化されたカスタムイヤーコーディネートと、100%衛生的な滅菌施術で、あなただけのスタイルを完成させます。",
     hero_btn_gallery: "インスタギャラリー",
     hero_btn_guide: "施術ガイド",
     hero_badge: "ミニス九月店リアルタイムコーデ",
@@ -304,6 +310,9 @@ const TRANSLATIONS = {
     ai_chat_send: "送信",
     ai_welcome_title: "ミニス AIマネージャーです！",
     ai_welcome_desc: "料金、位置、アフターケアまで何でもお気軽にお聞きください ✨",
+    ai_disclaimer: "🤖 本チャットは<strong>AI自動応答</strong>のため、実際の店舗料金・在庫・施術可否と異なる場合があります。正確なご相談・ご予約はInstagram DMよりお問い合わせください。",
+    ai_dm_cta: "📩 正確なご相談はInstagram DMへ (@guwall.minis)",
+    ai_error_msg: "接続が一時的に不安定です 😅 正確なご相談はInstagram DM(@guwall.minis)までお願いいたします！",
     
     modal_btn_insta: "Instagramで元の投稿を見る",
     
@@ -312,7 +321,7 @@ const TRANSLATIONS = {
     
     gallery_sub: "Instagram Showcase",
     gallery_title: "コーディネートギャラリー",
-    gallery_desc: "ミニスピピアッシング九月店の公式Instagramにアップロードされた、リアルタイムの施術事例とジュエリーコーディネートです。",
+    gallery_desc: "ミニスピアッシング九月店の公式Instagramにアップロードされた、リアルタイムの施術事例とジュエリーコーディネートです。",
     filter_all: "すべて表示",
     filter_ear: "耳ピアス",
     filter_face: "フェイス＆リップ",
@@ -321,7 +330,7 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "安全施術＆アフターケア",
-    safety_desc: "ミニスピピアッシング九月店は、最高水準의 衛生管理と安全管理基準を厳格に遵守しています。",
+    safety_desc: "ミニスピアッシング九月店は、最高水準の衛生管理と安全管理基準を厳格に遵守しています。",
     
     safety_card_title1: "使い捨ての施術針と器具の即時廃棄",
     safety_card_desc1: "使用する針は100%滅菌済みの使い捨て品で、お客様の目の前で開封し、使用後は直ちに医療廃棄物として廃棄します。",
@@ -341,7 +350,7 @@ const TRANSLATIONS = {
     location_desc: "九月洞ロデオ通りの広場に位置しており、いつでもお気軽にご来店・ご相談いただけます。",
     
     loc_title1: "店舗位置",
-    loc_desc1: "仁川広域市南東区城말로 10 孝明プラザ1階 111号（ロデオ通り / 大手ドラッグストア「オリーブヤング」向かい側）",
+    loc_desc1: "仁川広域市南東区城末路 10 孝明プラザ1階 111号（ロデオ通り / 大手ドラッグストア「オリーブヤング」向かい側）",
     loc_title2: "営業時間",
     loc_desc2: "毎日 11:00 〜 22:00（年中無休）",
     loc_title3: "お電話でのお問い合わせ",
@@ -354,7 +363,7 @@ const TRANSLATIONS = {
     btn_ai_chat: "🤖 AI問合せ",
     
     map_marker_text: "ミニスピアッシング",
-    map_header_title: "仁川広域市南東区城말로 10 (孝明プラザ1階 111号)",
+    map_header_title: "仁川広域市南東区城末路 10 (孝明プラザ1階 111号)",
     map_footer_warning: "ご来店前にマップで現在の店舗情報をご確認いただけます。",
     map_google: "Googleマップで見る",
     map_naver: "NAVERマップで見る",
@@ -372,11 +381,11 @@ const TRANSLATIONS = {
     poi_oliveyoung: "オリーブヤング",
     poi_school: "九月中学校",
     
-    modal_title: "ミニスピアッシング九월店",
+    modal_title: "ミニスピアッシング九月店",
     modal_btn_insta: "Instagramでオリジナル投稿を見る",
     footer_sub: "仁川・九月洞 ピアッシング＆イヤーコーディネート専門",
     footer_copy: "&copy; 2026 ミニスピアッシング九月店. All Rights Reserved. Designed for Premium Accessory & Piercing Boutique.",
-    footer_info: "電話: 0507-1339-5187 | 住所: 仁川広域市南東区城말로 10 1階 111号"
+    footer_info: "電話: 0507-1339-5187 | 住所: 仁川広域市南東区城末路 10 1階 111号"
   },
   ru: {
     nav_home: "Главная",
@@ -430,6 +439,9 @@ const TRANSLATIONS = {
     ai_chat_send: "Отправить",
     ai_welcome_title: "Я AI-менеджер Minis!",
     ai_welcome_desc: "Спрашивайте о ценах, уходе и расположении салона ✨",
+    ai_disclaimer: "🤖 Это <strong>автоматический ИИ-чат</strong> — ответы могут отличаться от фактических цен и наличия в студии. Для точной консультации и записи напишите нам в Instagram Direct.",
+    ai_dm_cta: "📩 Точная консультация в Instagram DM (@guwall.minis)",
+    ai_error_msg: "Временная ошибка соединения 😅 Для точной консультации напишите в Instagram DM (@guwall.minis)!",
     
     modal_btn_insta: "Посмотреть исходный пост в Instagram",
     
@@ -556,6 +568,9 @@ const TRANSLATIONS = {
     ai_chat_send: "إرسال",
     ai_welcome_title: "أنا مدير Minis الذكي!",
     ai_welcome_desc: "اسأل عن الأسعار والمواقع ونصائح العناية بكل راحة ✨",
+    ai_disclaimer: "🤖 هذه المحادثة عبارة عن <strong>رد آلي بالذكاء الاصطناعي</strong> وقد تختلف المعلومات عن الأسعار أو التوفر الفعلي في المتجر. للاستشارة الدقيقة والحجز، يرجى مراسلتنا عبر رسائل إنستغرام (DM).",
+    ai_dm_cta: "📩 استشارة دقيقة عبر إنستغرام DM (@guwall.minis)",
+    ai_error_msg: "عذراً، الاتصال غير مستقر حالياً 😅 للاستشارة الدقيقة يرجى مراسلتنا عبر إنستغرام DM (@guwall.minis)!",
     
     modal_btn_insta: "عرض المنشور الأصلي على إنستغرام",
     
@@ -682,6 +697,9 @@ const TRANSLATIONS = {
     ai_chat_send: "发送",
     ai_welcome_title: "我是 Minis AI 经理！",
     ai_welcome_desc: "欢迎随时咨询价格、部位及护理技巧 ✨",
+    ai_disclaimer: "🤖 本对话为 <strong>AI 自动回复</strong>，内容可能与门店实际价格、库存或可穿孔情况存在差异。如需准确咨询与预约，请通过 Instagram 私信 (DM) 联系我们。",
+    ai_dm_cta: "📩 前往 Instagram DM 获取准确咨询 (@guwall.minis)",
+    ai_error_msg: "网络连接暂时不稳定 😅 如需准确咨询，请通过 Instagram DM (@guwall.minis) 联系我们！",
     
     modal_btn_insta: "在 Instagram 查看原帖",
     
@@ -757,3 +775,4 @@ const TRANSLATIONS = {
     footer_info: "咨询电话: 0507-1339-5187 | 门店地址: 仁川广域市南东区城末路10 孝明广场1楼111号"
   }
 };
+window.TRANSLATIONS = TRANSLATIONS;

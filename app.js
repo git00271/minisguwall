@@ -59,7 +59,7 @@ const PIERCING_INFO = {
   industrial: {
     ko: { name: "사선 피어싱", name_en: "Industrial", healing: "3 ~ 4개월", pain: 4, desc: "귀 위쪽 두 군데의 구멍을 하나의 긴 바벨로 연결하는 유니크하고 압도적인 존재감의 시술입니다. 힙하고 스트릿한 무드를 극대화해주며 남들과 다른 독보적인 스타일을 원할 때 제격입니다.", tip: "두 구멍의 각도와 위치 선정이 완벽해야 귀 모양이 변형되지 않으므로 미니스 구월점의 전문적인 맞춤 시술이 필수입니다." },
     en: { name: "Industrial", name_en: "Industrial", healing: "3 ~ 4 months", pain: 4, desc: "A unique, bold procedure connecting two separate cartilage piercings with a single straight barbell. It maximizes street-style aesthetic and is perfect for expressing a distinct, rebellious vibe.", tip: "The angles and placement of both holes must align perfectly to prevent ear shape distortion. Professional curation at Minis Guwol is essential." },
-    ja: { name: "インダストリアル", name_en: "Industrial", healing: "3 〜 4ヶ月", pain: 4, desc: "耳の上部2箇所の軟骨に穴を開け、1本の長いストレートバーベルでつなぐ、圧倒的な存在感を放つ施術です。ストリート感のあるクールな雰囲気を極限まで高めてくれます。", tip: "2つの穴の角度と位置が完璧に揃っていないと耳의 변형의 원인이 되므로, ミニス九月店のプロによる正確な施術が不可欠です。" },
+    ja: { name: "インダストリアル", name_en: "Industrial", healing: "3 〜 4ヶ月", pain: 4, desc: "耳の上部2箇所の軟骨に穴を開け、1本の長いストレートバーベルでつなぐ、圧倒的な存在感を放つ施術です。ストリート感のあるクールな雰囲気を極限まで高めてくれます。", tip: "2つの穴の角度と位置が完璧に揃っていないと耳の変形の原因となるため、ミニス九月店のプロによる正確な施術が不可欠です。" },
     ru: { name: "Индастриал", name_en: "Industrial", healing: "3 ~ 4 месяца", pain: 4, desc: "Уникальный прокол, соединяющий два отверстия в хряще одной длинной прямой штангой. Придает образу дерзкий уличный стиль и подходит тем, кто ищет максимальное самовыражение.", tip: "Углы и расположение отверстий должны идеально совпадать, чтобы хрящ не деформировался. Доверяйте этот прокол только профессионалам Minis." },
     ar: { name: "الثقب الصناعي", name_en: "Industrial", healing: "3 ~ 4 أشهر", pain: 4, desc: "ثقب فريد وجريء يربط بين ثقبين منفصلين في الغضروف العلوي بواسطة قضيب معدني طويل مستقيم. يمنحك مظهراً عصرياً وجريئاً ومثالي للتعبير عن أسلوب متمرد ومميز.", tip: "يجب محاذاة زوايا الثقبين بدقة متناهية لمنع تشوه شكل الأذن. خبرة صالون مينيس غوول تضمن لك ذلك." },
     zh: { name: "工业对穿", name_en: "Industrial", healing: "3 ~ 4个月", pain: 4, desc: "用一根直长双头杠铃横跨并连接耳轮上方的两个对穿孔，视觉冲击力极强。能极大彰显街头风与个性，是追求独特张扬风格的最佳选择。", tip: "两个穿孔的角度和间距必须精准对称以防耳骨受力变形，此项目必须由Minis九月店专业技师精细操作。" }
@@ -83,7 +83,7 @@ const PIERCING_INFO = {
   rook: {
     ko: { name: "룩", name_en: "Rook", healing: "3 ~ 4개월", pain: 4, desc: "귀 안쪽 윗부분의 접힌 연골을 세로로 관통하는 난이도 높은 시술입니다. 미니 바나나 바벨이나 링 주얼리를 이용해 디테일하고 정교한 스타일링을 할 수 있어 매니아가 많은 세련된 부위입니다.", tip: "접혀 있는 좁은 틈새에 위치하므로 염증 예방을 위해 손으로 만지지 않는 것이 가장 중요합니다." },
     en: { name: "Rook", name_en: "Rook", healing: "3 ~ 4 months", pain: 4, desc: "A vertical cartilage piercing placed in the upper inner ear's fold. It allows for delicate and intricate styling with curved barbells or small rings, making it a favorite for piercing enthusiasts.", tip: "Located in a tight, folded gap. The absolute most important rule is not to touch or pick at it to prevent irritation and infection." },
-    ja: { name: "ルック", name_en: "Rook", healing: "3 〜 4ヶ月", pain: 4, desc: "耳の内側上部にある折り重なった軟骨を垂直に貫通する、難易度の高い施術です。ミニバナナバーベルや小さなリングを使用して、繊細でエッジ의 効いたコーディネートが楽しめます。", tip: "軟骨の狭い隙間に位置しているため、炎症を防ぐために手で触らないよう徹底することが重要です。" },
+    ja: { name: "ルック", name_en: "Rook", healing: "3 〜 4ヶ月", pain: 4, desc: "耳の内側上部にある折り重なった軟骨を垂直に貫通する、難易度の高い施術です。ミニバナナバーベルや小さなリングを使用して、繊細でエッジの効いたコーディネートが楽しめます。", tip: "軟骨の狭い隙間に位置しているため、炎症を防ぐために手で触らないよう徹底することが重要です。" },
     ru: { name: "Рук", name_en: "Rook", healing: "3 ~ 4 месяца", pain: 4, desc: "Вертикальный прокол складки хряща в верхней внутренней части уха. Позволяет создавать изящные акценты с помощью изогнутых штанг (бананов) или колечек. Любим ценителями необычного пирсинга.", tip: "Находится в узкой складке ушной раковины. Главное правило — не трогать прокол руками для предотвращения воспалений." },
     ar: { name: "الروك", name_en: "Rook", healing: "3 ~ 4 أشهر", pain: 4, desc: "ثقب عمودي صعب يمر عبر طية الغضروف الداخلي العلوي للأذن. يتيح تنسيقاً ناعماً ودقيقاً باستخدام قضبان منحنية (Barbell) أو حلقات صغيرة، مما يجعله مفضلاً لعشاق الثقوب المميزة.", tip: "بسبب موقعه الضيق في طيات الأذن، فإن القاعدة الأكثر أهمية هي عدم لمسه أو العبث به باليد لمنع التهيج والعدوى." },
     zh: { name: "洛克", name_en: "Rook", healing: "3 ~ 4个月", pain: 4, desc: "垂直穿过耳朵内侧上部折叠状软骨隆起的高难度项目。可选用精细的弧形弯针（Banana Barbell）或小细圈，充满精致的几何感，深受穿刺发烧友追捧。", tip: "因地处折叠紧凑的缝隙，日常护理最忌讳用手指去抠弄或频繁调整，避免诱发严重的耳骨炎。" }
@@ -633,6 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function setLanguage(lang) {
     currentLanguage = lang;
+    window.currentLang = lang;
     localStorage.setItem("minis_lang", lang);
     document.documentElement.lang = lang;
     
@@ -1044,7 +1045,10 @@ window.showToast = function(message) {
       removeTyping(typingEl);
       isLoading = false;
       sendBtn.disabled = false;
-      var chunks = (data.chunks && data.chunks.length) ? data.chunks : [data.reply || '잠시 후 다시 시도해 주세요!'];
+      var lang = window.currentLang || 'ko';
+      var tObj = (window.TRANSLATIONS && window.TRANSLATIONS[lang]) ? window.TRANSLATIONS[lang] : (window.TRANSLATIONS ? window.TRANSLATIONS.ko : {});
+      var fallbackErr = tObj.ai_error_msg || '앗, 잠시 연결이 원활하지 않아요 😅 정확한 상담은 인스타그램 DM(@guwall.minis)으로 문의해 주세요!';
+      var chunks = (data.chunks && data.chunks.length) ? data.chunks : [data.reply || fallbackErr];
       var cardUrls = data.card_image_urls || (data.card_image_url ? [data.card_image_url] : []);
       chunks.forEach(function(chunk, i) {
         setTimeout(function() {
@@ -1056,7 +1060,9 @@ window.showToast = function(message) {
       removeTyping(typingEl);
       isLoading = false;
       sendBtn.disabled = false;
-      appendMessage('ai', '앗, 잠시 연결이 원활하지 않아요 😅 잠시 후 다시 시도해 주세요!');
+      var lang = window.currentLang || 'ko';
+      var tObj = (window.TRANSLATIONS && window.TRANSLATIONS[lang]) ? window.TRANSLATIONS[lang] : (window.TRANSLATIONS ? window.TRANSLATIONS.ko : {});
+      appendMessage('ai', tObj.ai_error_msg || '앗, 잠시 연결이 원활하지 않아요 😅 정확한 상담은 인스타그램 DM(@guwall.minis)으로 문의해 주세요!');
     });
   }
 

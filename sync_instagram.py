@@ -7,10 +7,11 @@ import subprocess
 import base64
 import uuid
 import shutil
+import time
 from PIL import Image
 from io import BytesIO
 from bs4 import BeautifulSoup
-from deep_translator import GoogleTranslator
+from deep_translator import GoogleTranslator, MyMemoryTranslator
 
 # Reconfigure stdout to use UTF-8 to prevent encoding errors on Windows when printing emojis
 sys.stdout.reconfigure(encoding='utf-8')
@@ -86,23 +87,156 @@ def classify_category(caption):
         return "face"
     return "ear"
 
-def translate_caption(text):
-    translations = {"ko": text}
+MYMEMORY_LANG_MAP = {
+    "en": "en-US",
+    "ja": "ja-JP",
+    "ru": "ru-RU",
+    "ar": "ar-SA",
+    "zh": "zh-CN"
+}
+HANGUL_RE = re.compile(r"[가-힣]")
+
+def _get_gemini_api_key():
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    local_env = os.path.join("..", "AIChat", ".env")
+    if os.path.exists(local_env):
+        try:
+            with open(local_env, "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("GEMINI_API_KEY="):
+                        val = line.split("=", 1)[1].strip()
+                        if val:
+                            return val
+        except Exception:
+            pass
+    return ""
+
+def _translate_via_gemini(text, target_langs):
+    api_key = _get_gemini_api_key()
+    if not api_key or not text:
+        return {}
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    prompt = (
+        "Translate the following Korean piercing studio Instagram caption naturally into "
+        f"{', '.join(target_langs)}. Preserve emojis, line breaks, store hours/phone, and piercing terminology "
+        "(e.g., 귀테리어 -> Ear Curation, 인더스트리얼 -> Industrial, 귓바퀴 -> Helix, 이너컨츠 -> Inner Conch, 배꼽피어싱 -> Navel Piercing). "
+        "CRITICAL RULE: Do NOT leave ANY Korean Hangul characters (가-힣) anywhere in the output. "
+        "Fully translate or transliterate all Korean place names and hashtags into the target script "
+        "(구월동 -> en: Guwol-dong, ja: 九月洞, ru: Гувольдон, ar: غوول دونغ, zh: 九月洞). "
+        "Return ONLY valid JSON with keys " + json.dumps(target_langs) + ".\n\nCaption:\n" + text
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.15}
+    }
+    try:
+        res = requests.post(url, params={"key": api_key}, json=payload, timeout=30)
+        if res.status_code == 200:
+            raw = res.json()["candidates"][0]["content"]["parts"][0]["text"]
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                return {k: str(parsed[k]).strip() for k in target_langs if parsed.get(k)}
+    except Exception as e:
+        print(f" -> Gemini translation fallback triggered: {type(e).__name__}")
+    return {}
+
+def _split_long_segment(segment, max_len=420):
+    if len(segment) <= max_len:
+        return [segment]
+    parts = []
+    remaining = segment
+    while len(remaining) > max_len:
+        split_at = remaining.rfind(" ", 0, max_len)
+        if split_at <= 0:
+            split_at = max_len
+        parts.append(remaining[:split_at])
+        remaining = remaining[split_at:].lstrip(" ")
+    if remaining:
+        parts.append(remaining)
+    return parts
+
+def _translate_chunked_mymemory(text, lang_code):
+    target_mm = MYMEMORY_LANG_MAP[lang_code]
+    chunks = []
+    cur = ""
+    for line in text.splitlines(keepends=True):
+        for seg in _split_long_segment(line, 420):
+            if len(cur) + len(seg) > 420 and cur:
+                chunks.append(cur)
+                cur = seg
+            else:
+                cur += seg
+    if cur:
+        chunks.append(cur)
+    out = []
+    for ch in chunks:
+        if not ch.strip():
+            out.append(ch)
+            continue
+        res = MyMemoryTranslator(source="ko-KR", target=target_mm).translate(ch)
+        out.append(res or ch)
+        time.sleep(0.35)
+    return "".join(out)
+
+def _needs_translation(ko_text, translated_text):
+    if not ko_text or not HANGUL_RE.search(ko_text):
+        return False
+    if not translated_text or not translated_text.strip():
+        return True
+    if translated_text.strip() == ko_text.strip():
+        return True
+    # Also flag partial translations that leaked Korean Hangul syllables
+    return bool(HANGUL_RE.search(translated_text))
+
+def translate_caption(text, existing=None):
+    translations = dict(existing) if isinstance(existing, dict) else {}
+    translations["ko"] = text or ""
     if not text:
         for lang in LANG_MAP.keys():
             translations[lang] = ""
         return translations
 
-    print(f"Translating caption: {text[:30]}...")
-    for lang_code, translator_code in LANG_MAP.items():
+    missing_langs = [lang for lang in LANG_MAP.keys() if _needs_translation(text, translations.get(lang, ""))]
+    if not missing_langs:
+        return translations
+
+    print(f"Translating caption ({','.join(missing_langs)}): {text[:30]}...")
+
+    # Tier 1: Gemini JSON batch translation (1 call for all 5 languages, high quality)
+    gemini_out = _translate_via_gemini(text, missing_langs)
+    for lang_code, val in gemini_out.items():
+        if val and not _needs_translation(text, val):
+            translations[lang_code] = val
+            print(f" -> Translated to {lang_code} via Gemini.")
+
+    # Tier 2 & 3: Paced GoogleTranslator -> MyMemoryTranslator fallback for any remaining languages
+    remaining = [lang for lang in missing_langs if _needs_translation(text, translations.get(lang, ""))]
+    for lang_code in remaining:
+        translator_code = LANG_MAP[lang_code]
+        translated = ""
         try:
+            time.sleep(0.8)
             translated = GoogleTranslator(source='ko', target=translator_code).translate(text)
-            translations[lang_code] = translated
-            print(f" -> Translated to {lang_code} successfully.")
+            if translated and not _needs_translation(text, translated):
+                translations[lang_code] = translated
+                print(f" -> Translated to {lang_code} via GoogleTranslator.")
+                continue
         except Exception as e:
-            print(f" -> Failed to translate to {lang_code}: {e}")
-            translations[lang_code] = text  # fallback to Korean
-            
+            print(f" -> GoogleTranslator failed for {lang_code}: {type(e).__name__}")
+
+        try:
+            translated = _translate_chunked_mymemory(text, lang_code)
+            if translated and not _needs_translation(text, translated):
+                translations[lang_code] = translated
+                print(f" -> Translated to {lang_code} via MyMemoryTranslator.")
+                continue
+        except Exception as e:
+            print(f" -> MyMemoryTranslator failed for {lang_code}: {type(e).__name__}")
+
+        translations.setdefault(lang_code, text)
+
     return translations
 
 def download_and_optimize_video(video_url, shortcode, headers):
@@ -469,8 +603,20 @@ def main():
         synced_by_id[post_id] = new_post
         new_posts_added += 1
         
-    if new_posts_added > 0 or videos_backfilled > 0:
-        print(f"Added {new_posts_added} new posts and backfilled {videos_backfilled} videos to synced database.")
+    # Auto-backfill missing/fallback translations across all existing synced posts
+    translations_repaired = 0
+    for post in synced_posts:
+        desc = post.get("description")
+        if isinstance(desc, dict):
+            ko_text = desc.get("ko", "")
+            if any(_needs_translation(ko_text, desc.get(lang, "")) for lang in LANG_MAP.keys()):
+                updated_desc = translate_caption(ko_text, existing=desc)
+                if updated_desc != desc:
+                    post["description"] = updated_desc
+                    translations_repaired += 1
+
+    if new_posts_added > 0 or videos_backfilled > 0 or translations_repaired > 0:
+        print(f"Added {new_posts_added} new posts, backfilled {videos_backfilled} videos, repaired {translations_repaired} translations.")
         with open(synced_json_path, "w", encoding="utf-8") as f:
             json.dump(synced_posts, f, ensure_ascii=False, indent=2)
             
@@ -478,7 +624,7 @@ def main():
         print("Running translate_data.py to rebuild posts_data.js...")
         subprocess.run(["python", "translate_data.py"], check=True)
     else:
-        print("No new posts or videos found to sync.")
+        print("No new posts, videos, or missing translations found.")
 
 if __name__ == "__main__":
     main()
