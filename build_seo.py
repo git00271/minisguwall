@@ -861,7 +861,7 @@ def build_qr_hub_page():
     :root {{ --bg:#070709; --surface:#121218; --border:rgba(255,255,255,0.1); --pink:#ff2a7a; --purple:#9c27b0; --text:#f8fafc; --sub:#a1a1aa; }}
     * {{ box-sizing:border-box; margin:0; padding:0; }}
     body {{
-      min-height:100vh; background:radial-gradient(circle at top, rgba(255,42,122,0.18), var(--bg) 52%);
+      min-height:100vh; background:radial-gradient(circle at top, rgba(255,42,122,0.12), var(--bg) 48%);
       color:var(--text); font-family:'Noto Sans KR','Outfit',sans-serif;
       display:flex; justify-content:center; padding:32px 16px 48px; word-break:keep-all;
     }}
@@ -871,8 +871,8 @@ def build_qr_hub_page():
       width:78px; height:78px; border-radius:50%; margin:0 auto 12px; object-fit:cover;
       border:2px solid var(--pink); box-shadow:0 0 24px rgba(255,42,122,0.45);
     }}
-    .hub-head h1 {{ font-size:1.35rem; font-weight:800; margin-bottom:4px; }}
-    .hub-head p {{ font-size:0.86rem; color:var(--sub); }}
+    .hub-head h1 {{ font-size:1.35rem; font-weight:800; margin-bottom:6px; }}
+    .hub-head p {{ font-size:0.86rem; color:#e4e4e7; }}
     .hub-tip {{
       background:rgba(255,42,122,0.1); border:1px dashed rgba(255,42,122,0.45);
       border-radius:14px; padding:12px 14px; font-size:0.82rem; color:#ffd1e3; text-align:center; line-height:1.5;
