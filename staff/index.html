@@ -647,6 +647,219 @@
             border-color: rgba(239, 68, 68, 0.45);
             color: #fecaca;
         }
+        .logs-header-btn {
+            background: rgba(255, 215, 0, 0.14);
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            color: #fef08a;
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .logs-header-btn:hover {
+            background: rgba(255, 215, 0, 0.24);
+        }
+        #imageModal {
+            z-index: 12000;
+        }
+        /* ── AI 상담 대화 보관함 모달 ── */
+        .logs-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10500;
+            background: rgba(8, 3, 16, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex-direction: column;
+        }
+        .logs-modal.open {
+            display: flex;
+        }
+        .logs-panel {
+            width: 100%;
+            max-width: 860px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #120822;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .logs-top {
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(13, 6, 24, 0.95);
+        }
+        .logs-top h2 {
+            font-size: 1rem;
+            color: #fef08a;
+            font-weight: 700;
+        }
+        .logs-close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 10px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .logs-controls {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(22, 10, 41, 0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .logs-filter-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .logs-select, .logs-search-input {
+            background: rgba(13, 6, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #f3f4f6;
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+        .logs-search-input {
+            flex: 1;
+            min-width: 150px;
+        }
+        .logs-action-btn {
+            background: linear-gradient(135deg, #8256e6, #6b43cc);
+            border: none;
+            color: #fff;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .logs-channel-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .logs-channel-tabs::-webkit-scrollbar { display: none; }
+        .log-tab-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #cbd5e1;
+            border-radius: 16px;
+            padding: 5px 11px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .log-tab-btn.active {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+            color: #fef08a;
+            font-weight: 700;
+        }
+        .logs-meta-bar {
+            padding: 7px 14px;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .logs-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .conv-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .conv-card.escalated {
+            border-color: rgba(248, 113, 113, 0.55);
+            background: rgba(127, 29, 29, 0.18);
+        }
+        .conv-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 0.76rem;
+        }
+        .ch-badge {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.71rem;
+        }
+        .ch-WEB { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+        .ch-INSTAGRAM { background: rgba(244, 114, 182, 0.18); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.35); }
+        .ch-NAVER { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35); }
+        .ch-STAFF { background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); }
+        .esc-badge {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fecaca;
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .turn-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.22);
+        }
+        .turn-q {
+            font-size: 0.84rem;
+            color: #fff;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.48;
+        }
+        .turn-a {
+            font-size: 0.81rem;
+            color: #ddd6fe;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.5;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .turn-time {
+            font-size: 0.69rem;
+            color: #9ca3af;
+            text-align: right;
+        }
     </style>
 </head>
 <body class="staff-locked">
@@ -696,6 +909,9 @@
             </div>
         </div>
         <div class="header-actions">
+            <button type="button" class="logs-header-btn" id="openLogsHeaderBtn" title="손님 AI 문의 대화 내용 보기">
+                <i class="fa-solid fa-comments"></i> 상담내역
+            </button>
             <div class="status-badge">
                 <div class="pulse-dot"></div>
                 <span id="sessionBadgeText">인증됨</span>
@@ -720,6 +936,12 @@
             <span id="vs-toggle-hint" style="font-size:0.72rem; color:#c4b5fd; text-decoration:underline;">일별 상세 ▾</span>
         </div>
         <div id="vs-details-box" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.15); max-height:220px; overflow-y:auto;"></div>
+    </div>
+
+    <!-- 손님 AI 문의 채팅 보관함 요약 바 (클릭 시 전체 대화 열람) -->
+    <div id="chat-logs-bar" style="background: rgba(255, 215, 0, 0.08); border-bottom: 1px solid rgba(255, 215, 0, 0.18); padding: 8px 16px; font-size: 0.78rem; color: #fef08a; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+        <span>💬 <strong>손님 AI 문의 보관함</strong>: <span id="cl-summary-text">대화 기록 불러오는 중...</span></span>
+        <span style="font-size:0.73rem; font-weight:700; color:#ffd700; text-decoration:underline;">대화 내용 열기 ▸</span>
     </div>
 
     <!-- 빠른 질문 원터치 버튼 바 (인증 완료 후 서버에서 동적 로드) -->
@@ -778,6 +1000,44 @@
             </div>
         </div>
     </footer>
+
+    <!-- 손님 AI 문의 대화 보관함 모달 -->
+    <div class="logs-modal" id="chatLogsModal">
+        <div class="logs-panel">
+            <div class="logs-top">
+                <h2><i class="fa-solid fa-comments"></i> 손님 AI 문의 대화 보관함 (180일 보관)</h2>
+                <button type="button" class="logs-close-btn" id="closeLogsModalBtn">✕ 닫기</button>
+            </div>
+            <div class="logs-controls">
+                <div class="logs-filter-row">
+                    <select id="logDaysSelect" class="logs-select">
+                        <option value="7">최근 7일</option>
+                        <option value="30" selected>최근 30일</option>
+                        <option value="90">최근 90일</option>
+                        <option value="180">최근 180일(6개월)</option>
+                    </select>
+                    <select id="logViewModeSelect" class="logs-select">
+                        <option value="grouped" selected>👤 손님별 대화 묶음</option>
+                        <option value="timeline">🕒 시간순 낱개 보기</option>
+                    </select>
+                    <input type="text" id="logSearchInput" class="logs-search-input" placeholder="대화 검색 (예: 배꼽, 사선, 가격, 염증...)" maxlength="60" />
+                    <button type="button" class="logs-action-btn" id="refreshLogsBtn">
+                        <i class="fa-solid fa-rotate-right"></i> 조회
+                    </button>
+                </div>
+                <div class="logs-channel-tabs" id="logChannelTabs">
+                    <button type="button" class="log-tab-btn active" data-channel="customer">전체 손님 문의</button>
+                    <button type="button" class="log-tab-btn" data-channel="web">🌐 홈페이지 AI채팅</button>
+                    <button type="button" class="log-tab-btn" data-channel="instagram">📸 인스타 DM</button>
+                    <button type="button" class="log-tab-btn" data-channel="naver">💚 네이버 톡톡</button>
+                    <button type="button" class="log-tab-btn" data-channel="escalated">🚨 클레임/긴급</button>
+                    <button type="button" class="log-tab-btn" data-channel="staff">🎓 스태프 기록</button>
+                </div>
+            </div>
+            <div class="logs-meta-bar" id="chatLogsMetaBar">조회 중...</div>
+            <div class="logs-body" id="chatLogsList"></div>
+        </div>
+    </div>
 
     <!-- 이미지 라이트박스 모달 -->
     <div class="modal" id="imageModal">

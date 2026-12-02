@@ -15,6 +15,8 @@
     let visitorTimer = null;
     let expiryTimer = null;
     let selectedBase64 = null;
+    let currentLogChannel = 'customer';
+    let lastLogsPayload = null;
 
     const chatContainer = document.getElementById('chatContainer');
     const userInput = document.getElementById('userInput');
@@ -106,8 +108,12 @@
 
         checkHumanTakeover();
         loadVisitorStats();
+        loadChatLogsSummaryBar();
         takeoverTimer = setInterval(checkHumanTakeover, 30000);
-        visitorTimer = setInterval(loadVisitorStats, 60000);
+        visitorTimer = setInterval(function () {
+            loadVisitorStats();
+            loadChatLogsSummaryBar();
+        }, 60000);
         expiryTimer = setInterval(function () {
             const auth = getStoredStaffAuth();
             if (!auth) {
@@ -123,6 +129,11 @@
         try { localStorage.removeItem(STAFF_AUTH_STORAGE_KEY); } catch (_) {}
         const bar = document.getElementById('quickBar');
         if (bar) bar.textContent = '';
+        const logsModal = document.getElementById('chatLogsModal');
+        if (logsModal) logsModal.classList.remove('open');
+        const logsList = document.getElementById('chatLogsList');
+        if (logsList) logsList.textContent = '';
+        lastLogsPayload = null;
         document.body.classList.add('staff-locked');
         const pinInput = document.getElementById('staffPinInput');
         if (pinInput) {
@@ -566,6 +577,218 @@
         }
     }
 
+    const CHANNEL_LABELS = {
+        WEB: '🌐 홈페이지 AI채팅',
+        INSTAGRAM: '📸 인스타 DM',
+        NAVER: '💚 네이버 톡톡',
+        STAFF: '🎓 스태프 질문'
+    };
+
+    function formatShortSender(senderId) {
+        const clean = String(senderId || 'guest').replace(/^(user_|web_|staff_)/i, '');
+        return clean.length > 10 ? clean.slice(-8) : clean;
+    }
+
+    async function loadChatLogsSummaryBar() {
+        const el = document.getElementById('cl-summary-text');
+        if (!el) return;
+        try {
+            const res = await staffAuthFetch('/api/staff/logs?days=30&channel=customer&limit=50');
+            if (!res.ok) return;
+            const data = await res.json();
+            const cc = data.channel_counts || {};
+            const todayCnt = data.today_customer_chats || 0;
+            const totalCnt = data.total_customer_chats || 0;
+            el.textContent = `오늘 ${todayCnt}건 · 최근 30일 ${totalCnt}건 (홈페이지 ${cc.WEB || 0} · 인스타 ${cc.INSTAGRAM || 0} · 네이버 ${cc.NAVER || 0})`;
+        } catch (_) {
+            el.textContent = '대화 내역 대기 중';
+        }
+    }
+
+    function createTurnElement(msg) {
+        const box = document.createElement('div');
+        box.className = 'turn-box';
+
+        const qDiv = document.createElement('div');
+        qDiv.className = 'turn-q';
+        qDiv.textContent = '🙋 손님: ' + (msg.user_message || '(사진 첨부 문의)');
+        box.appendChild(qDiv);
+
+        if (msg.image_url) {
+            const safeImg = sanitizeStaffUrl(msg.image_url);
+            if (safeImg) {
+                const img = document.createElement('img');
+                img.src = safeImg;
+                img.className = 'chat-img-thumb js-modal-img';
+                img.alt = '손님 첨부 사진';
+                img.style.maxWidth = '160px';
+                box.appendChild(img);
+            }
+        }
+
+        const aDiv = document.createElement('div');
+        aDiv.className = 'turn-a';
+        aDiv.textContent = '🤖 AI 답변: ' + (msg.ai_reply || '');
+        box.appendChild(aDiv);
+
+        const tDiv = document.createElement('div');
+        tDiv.className = 'turn-time';
+        tDiv.textContent = msg.time_kst || msg.timestamp || '';
+        box.appendChild(tDiv);
+
+        return box;
+    }
+
+    function renderChatLogsView() {
+        const listEl = document.getElementById('chatLogsList');
+        const metaEl = document.getElementById('chatLogsMetaBar');
+        const modeSel = document.getElementById('logViewModeSelect');
+        if (!listEl || !metaEl) return;
+
+        listEl.textContent = '';
+        if (!lastLogsPayload) {
+            metaEl.textContent = '데이터가 없습니다.';
+            return;
+        }
+
+        const cc = lastLogsPayload.channel_counts || {};
+        metaEl.textContent = `조회 결과 ${lastLogsPayload.filtered_count || 0}건 (기간 내 전체 손님 상담 ${lastLogsPayload.total_customer_chats || 0}건 — 홈페이지 ${cc.WEB || 0} · 인스타 ${cc.INSTAGRAM || 0} · 네이버 ${cc.NAVER || 0} · 클레임 ${lastLogsPayload.escalated_count || 0})`;
+
+        const viewMode = modeSel ? modeSel.value : 'grouped';
+        if (viewMode === 'grouped') {
+            const convs = lastLogsPayload.conversations || [];
+            if (convs.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.padding = '32px 12px';
+                empty.style.textAlign = 'center';
+                empty.style.color = '#9ca3af';
+                empty.textContent = '선택한 조건에 해당하는 AI 문의 내역이 아직 없습니다.';
+                listEl.appendChild(empty);
+                return;
+            }
+            convs.forEach(conv => {
+                const card = document.createElement('div');
+                card.className = conv.has_escalated ? 'conv-card escalated' : 'conv-card';
+
+                const head = document.createElement('div');
+                head.className = 'conv-head';
+
+                const leftWrap = document.createElement('div');
+                leftWrap.style.display = 'flex';
+                leftWrap.style.alignItems = 'center';
+                leftWrap.style.gap = '6px';
+
+                const chSpan = document.createElement('span');
+                const chKey = ['WEB', 'INSTAGRAM', 'NAVER', 'STAFF'].includes(conv.channel) ? conv.channel : 'WEB';
+                chSpan.className = `ch-badge ch-${chKey}`;
+                chSpan.textContent = CHANNEL_LABELS[conv.channel] || conv.channel;
+                leftWrap.appendChild(chSpan);
+
+                const idSpan = document.createElement('span');
+                idSpan.style.color = '#e5e7eb';
+                idSpan.style.fontWeight = '600';
+                idSpan.textContent = `손님 #${formatShortSender(conv.sender_id)} (${conv.turn_count}회 대화)`;
+                leftWrap.appendChild(idSpan);
+
+                if (conv.has_escalated) {
+                    const esc = document.createElement('span');
+                    esc.className = 'esc-badge';
+                    esc.textContent = '🚨 클레임/긴급';
+                    leftWrap.appendChild(esc);
+                }
+
+                const rightSpan = document.createElement('span');
+                rightSpan.style.color = '#9ca3af';
+                rightSpan.textContent = `최근 ${conv.latest_time_kst || ''}`;
+
+                head.appendChild(leftWrap);
+                head.appendChild(rightSpan);
+                card.appendChild(head);
+
+                (conv.messages || []).forEach(m => {
+                    card.appendChild(createTurnElement(m));
+                });
+
+                listEl.appendChild(card);
+            });
+        } else {
+            const items = lastLogsPayload.recent_logs_sample || [];
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.padding = '32px 12px';
+                empty.style.textAlign = 'center';
+                empty.style.color = '#9ca3af';
+                empty.textContent = '선택한 조건에 해당하는 AI 문의 내역이 아직 없습니다.';
+                listEl.appendChild(empty);
+                return;
+            }
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = item.is_escalated ? 'conv-card escalated' : 'conv-card';
+
+                const head = document.createElement('div');
+                head.className = 'conv-head';
+
+                const chSpan = document.createElement('span');
+                const chKey = ['WEB', 'INSTAGRAM', 'NAVER', 'STAFF'].includes(item.channel) ? item.channel : 'WEB';
+                chSpan.className = `ch-badge ch-${chKey}`;
+                chSpan.textContent = `${CHANNEL_LABELS[item.channel] || item.channel} · #${formatShortSender(item.sender_id)}`;
+                head.appendChild(chSpan);
+
+                const rightSpan = document.createElement('span');
+                rightSpan.style.color = '#9ca3af';
+                rightSpan.textContent = item.time_kst || '';
+                head.appendChild(rightSpan);
+
+                card.appendChild(head);
+                card.appendChild(createTurnElement(item));
+                listEl.appendChild(card);
+            });
+        }
+    }
+
+    async function fetchAndRenderChatLogs() {
+        const metaEl = document.getElementById('chatLogsMetaBar');
+        const daysSel = document.getElementById('logDaysSelect');
+        const searchIn = document.getElementById('logSearchInput');
+        if (metaEl) metaEl.textContent = '서버에서 대화 기록을 불러오는 중...';
+
+        const days = daysSel ? daysSel.value : '30';
+        const q = searchIn ? searchIn.value.trim() : '';
+        const params = new URLSearchParams({
+            days: days,
+            channel: currentLogChannel,
+            limit: '300'
+        });
+        if (q) params.set('q', q);
+
+        try {
+            const res = await staffAuthFetch(`/api/staff/logs?${params.toString()}`);
+            if (!res.ok) {
+                if (metaEl) metaEl.textContent = '대화 기록을 불러오지 못했습니다.';
+                return;
+            }
+            lastLogsPayload = await res.json();
+            renderChatLogsView();
+        } catch (err) {
+            if (err && err.message !== 'Unauthorized' && err.message !== 'Not authenticated' && metaEl) {
+                metaEl.textContent = '네트워크 오류로 대화 기록을 불러오지 못했습니다.';
+            }
+        }
+    }
+
+    function openChatLogsModal() {
+        const modal = document.getElementById('chatLogsModal');
+        if (!modal) return;
+        modal.classList.add('open');
+        fetchAndRenderChatLogs();
+    }
+
+    function closeChatLogsModal() {
+        const modal = document.getElementById('chatLogsModal');
+        if (modal) modal.classList.remove('open');
+    }
+
     function bindUiEvents() {
         const loginForm = document.getElementById('staffLoginForm');
         if (loginForm) loginForm.addEventListener('submit', submitStaffLogin);
@@ -581,6 +804,54 @@
 
         const visitorBar = document.getElementById('visitor-stats-bar');
         if (visitorBar) visitorBar.addEventListener('click', toggleVisitorDetails);
+
+        const openLogsHeaderBtn = document.getElementById('openLogsHeaderBtn');
+        if (openLogsHeaderBtn) openLogsHeaderBtn.addEventListener('click', openChatLogsModal);
+
+        const chatLogsBar = document.getElementById('chat-logs-bar');
+        if (chatLogsBar) chatLogsBar.addEventListener('click', openChatLogsModal);
+
+        const closeLogsBtn = document.getElementById('closeLogsModalBtn');
+        if (closeLogsBtn) closeLogsBtn.addEventListener('click', closeChatLogsModal);
+
+        const refreshLogsBtn = document.getElementById('refreshLogsBtn');
+        if (refreshLogsBtn) refreshLogsBtn.addEventListener('click', fetchAndRenderChatLogs);
+
+        const logDaysSelect = document.getElementById('logDaysSelect');
+        if (logDaysSelect) logDaysSelect.addEventListener('change', fetchAndRenderChatLogs);
+
+        const logViewModeSelect = document.getElementById('logViewModeSelect');
+        if (logViewModeSelect) logViewModeSelect.addEventListener('change', renderChatLogsView);
+
+        const logSearchInput = document.getElementById('logSearchInput');
+        if (logSearchInput) {
+            logSearchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    fetchAndRenderChatLogs();
+                }
+            });
+        }
+
+        const logChannelTabs = document.getElementById('logChannelTabs');
+        if (logChannelTabs) {
+            logChannelTabs.addEventListener('click', function (e) {
+                const tabBtn = e.target.closest('button.log-tab-btn');
+                if (!tabBtn) return;
+                currentLogChannel = tabBtn.getAttribute('data-channel') || 'customer';
+                logChannelTabs.querySelectorAll('.log-tab-btn').forEach(b => b.classList.remove('active'));
+                tabBtn.classList.add('active');
+                fetchAndRenderChatLogs();
+            });
+        }
+
+        const chatLogsList = document.getElementById('chatLogsList');
+        if (chatLogsList) {
+            chatLogsList.addEventListener('click', function (e) {
+                const img = e.target.closest('img.js-modal-img');
+                if (img && img.src) openModal(img.src);
+            });
+        }
 
         const removeImgBtn = document.getElementById('removeImgBtn');
         if (removeImgBtn) removeImgBtn.addEventListener('click', clearSelectedImage);
