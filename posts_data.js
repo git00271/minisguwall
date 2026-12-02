@@ -18,7 +18,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DgZbhCvN9B6",
-    "category": "body",
+    "category": "ear",
     "image": "images/sync_DgZbhCvN9B6.webp",
     "image_mobile": "images/mobile/sync_DgZbhCvN9B6.webp",
     "link": "https://www.instagram.com/p/DgZbhCvN9B6/",
@@ -52,7 +52,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DgIi8pgBS2S",
-    "category": "body",
+    "category": "ear",
     "image": "images/sync_DgIi8pgBS2S.webp",
     "image_mobile": "images/mobile/sync_DgIi8pgBS2S.webp",
     "link": "https://www.instagram.com/p/DgIi8pgBS2S/",
@@ -103,7 +103,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DgEKORjBFrx",
-    "category": "face",
+    "category": "ear",
     "image": "images/sync_DgEKORjBFrx.webp",
     "image_mobile": "images/mobile/sync_DgEKORjBFrx.webp",
     "link": "https://www.instagram.com/p/DgEKORjBFrx/",
@@ -152,7 +152,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DfqqlaQhf_J",
-    "category": "face",
+    "category": "ear",
     "image": "images/sync_DfqqlaQhf_J.webp",
     "image_mobile": "images/mobile/sync_DfqqlaQhf_J.webp",
     "link": "https://www.instagram.com/p/DfqqlaQhf_J/",
@@ -169,7 +169,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DflfhNkB6sh",
-    "category": "face",
+    "category": "ear",
     "image": "images/sync_DflfhNkB6sh.webp",
     "image_mobile": "images/mobile/sync_DflfhNkB6sh.webp",
     "link": "https://www.instagram.com/p/DflfhNkB6sh/",
@@ -186,7 +186,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_Dfgi7cTB4iT",
-    "category": "face",
+    "category": "ear",
     "image": "images/sync_Dfgi7cTB4iT.webp",
     "image_mobile": "images/mobile/sync_Dfgi7cTB4iT.webp",
     "link": "https://www.instagram.com/p/Dfgi7cTB4iT/",
@@ -295,7 +295,7 @@ const INSTAGRAM_POSTS = [
   },
   {
     "id": "sync_DdoSV7vpd2Y",
-    "category": "body",
+    "category": "ear",
     "image": "images/sync_DdoSV7vpd2Y.webp",
     "image_mobile": "images/mobile/sync_DdoSV7vpd2Y.webp",
     "link": "https://www.instagram.com/p/DdoSV7vpd2Y/",
