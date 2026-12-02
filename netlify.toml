@@ -5,6 +5,12 @@
   force = true
 
 [[redirects]]
+  from = "/staff-app.js"
+  to = "https://161.33.208.191.sslip.io/staff-app.js"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/user"
   to = "https://161.33.208.191.sslip.io/user"
   status = 200
@@ -66,6 +72,12 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+
+[[headers]]
+  for = "/staff*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://161.33.208.191.sslip.io http://127.0.0.1:8000 http://localhost:8000; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';"
+    Cache-Control = "no-cache, no-store, must-revalidate"
 
 [[headers]]
   for = "/*.html"

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="noindex, nofollow">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://161.33.208.191.sslip.io http://127.0.0.1:8000 http://localhost:8000; object-src 'none'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://161.33.208.191.sslip.io http://127.0.0.1:8000 http://localhost:8000; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>미니스피어싱 구월점 - 직원/사장님 전용 AI 도우미</title>
 
     <!-- Google Fonts -->
@@ -503,10 +503,187 @@
             margin-bottom: 4px;
             line-height: 1.5;
         }
+
+        /* ── 스태프 인증 잠금 오버레이 (기본 잠금) ── */
+        #staffAppShell {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        body.staff-locked #staffAppShell {
+            display: none !important;
+        }
+        #staffLockOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at top, #22103d 0%, #0d0618 70%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        body.staff-locked #staffLockOverlay {
+            display: flex;
+        }
+        .lock-card {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 22px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .lock-badge-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #0d0618;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.3);
+        }
+        .lock-card h2 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+        .lock-card p {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .pin-input-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .pin-input {
+            width: 100%;
+            background: rgba(13, 6, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 14px 44px 14px 16px;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-align: center;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .pin-input::placeholder {
+            letter-spacing: normal;
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+        .pin-input:focus {
+            border-color: var(--accent-gold);
+        }
+        .pin-toggle-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .lock-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+            color: #0d0618;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .lock-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .lock-msg {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            min-height: 20px;
+            color: #fca5a5;
+            line-height: 1.4;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #e5e7eb;
+            font-size: 0.72rem;
+            padding: 5px 10px;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fecaca;
+        }
     </style>
 </head>
-<body>
+<body class="staff-locked">
 
+    <!-- 스태프 전용 보안 잠금 화면 (서버 검증 전 내부 정보 비노출) -->
+    <div id="staffLockOverlay">
+        <div class="lock-card">
+            <div class="lock-badge-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2>미니스피어싱 구월점 · 스태프 전용</h2>
+            <p>관계자 외 출입이 제한된 업무용 페이지입니다.<br>직원 접속 코드를 입력해 주세요. (매일 자동 잠금)</p>
+            <form id="staffLoginForm">
+                <div class="pin-input-wrap">
+                    <input
+                        type="password"
+                        id="staffPinInput"
+                        class="pin-input"
+                        inputmode="numeric"
+                        maxlength="32"
+                        autocomplete="current-password"
+                        placeholder="직원 접속 코드 입력"
+                        required
+                    />
+                    <button type="button" class="pin-toggle-btn" id="pinToggleBtn" title="코드 보기/숨기기">
+                        <i class="fa-solid fa-eye" id="pinEyeIcon"></i>
+                    </button>
+                </div>
+                <button type="submit" class="lock-submit-btn" id="staffLoginBtn">
+                    <i class="fa-solid fa-unlock-keyhole"></i> 인증하고 입장하기
+                </button>
+            </form>
+            <div class="lock-msg" id="staffLoginMsg"></div>
+        </div>
+    </div>
+
+    <div id="staffAppShell">
     <!-- 헤더 -->
     <header>
         <div class="header-title">
@@ -518,21 +695,26 @@
                 <p>스태프 교육 & 기억 안 나는 시술 매뉴얼 도우미 🎓</p>
             </div>
         </div>
-        <div class="status-badge">
-            <div class="pulse-dot"></div>
-            <span>스태프 교육 가동 중</span>
+        <div class="header-actions">
+            <div class="status-badge">
+                <div class="pulse-dot"></div>
+                <span id="sessionBadgeText">인증됨</span>
+            </div>
+            <button type="button" class="logout-btn" id="staffLogoutBtn" title="즉시 잠금">
+                <i class="fa-solid fa-lock"></i> 잠금
+            </button>
         </div>
     </header>
 
     <!-- Human Takeover 상태 알림 배너 -->
-    <div id="takeover-banner" style="display:none; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 10px 16px; font-size: 0.85rem; font-weight: 600; display:none; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(0,0,0,0.15);">
+    <div id="takeover-banner" style="display:none; background: linear-gradient(135deg, #f59e0b, #d97706); color: white; padding: 10px 16px; font-size: 0.85rem; font-weight: 600; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(0,0,0,0.15);">
         <span>⏸️ <strong>AI 정지 중</strong> — 사장님 직접 응대 중인 손님:</span>
         <span id="takeover-list" style="font-weight:400; font-size:0.8rem; opacity:0.9;"></span>
-        <button onclick="resumeAllAI()" style="margin-left:auto; background:white; color:#d97706; border:none; border-radius:20px; padding:4px 14px; font-size:0.78rem; font-weight:700; cursor:pointer;">▶ AI 전체 재개</button>
+        <button type="button" id="resumeAllAiBtn" style="margin-left:auto; background:white; color:#d97706; border:none; border-radius:20px; padding:4px 14px; font-size:0.78rem; font-weight:700; cursor:pointer;">▶ AI 전체 재개</button>
     </div>
 
     <!-- 홈페이지 일별 방문자 실시간 통계 바 -->
-    <div id="visitor-stats-bar" style="background: rgba(130, 86, 230, 0.14); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 16px; font-size: 0.78rem; color: #e9d5ff; cursor: pointer;" onclick="toggleVisitorDetails()">
+    <div id="visitor-stats-bar" style="background: rgba(130, 86, 230, 0.14); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 16px; font-size: 0.78rem; color: #e9d5ff; cursor: pointer;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
             <span>📊 <strong>홈페이지 방문자</strong>: <span id="vs-summary-text">집계 불러오는 중...</span></span>
             <span id="vs-toggle-hint" style="font-size:0.72rem; color:#c4b5fd; text-decoration:underline;">일별 상세 ▾</span>
@@ -540,30 +722,8 @@
         <div id="vs-details-box" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.15); max-height:220px; overflow-y:auto;"></div>
     </div>
 
-    <!-- 빠른 질문 원터치 버튼 바 (스태프 교육 & 매뉴얼 검색) -->
-    <div class="quick-bar">
-        <button class="quick-btn train-btn" onclick="activateTrainMode()">
-            <i class="fa-solid fa-graduation-cap"></i> 🎓 [지식학습] 신규 노하우/사진 등록
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('스태프 시술 전 피부 소독 및 3D UV-C 멸균 위생 교육 알려줘')">
-            <i class="fa-solid fa-shield-virus"></i> 🎓 스태프 멸균/위생 교육
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('서페이스바 및 더멀 30장 매뉴얼 카드 보여줘')">
-            <i class="fa-solid fa-book-open"></i> 📖 더멀/서페이스 매뉴얼 카드
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('기억 안 나는데 룩(Rook) 시술 시 바나나 바벨 써야 하는 이유와 매뉴얼 카드 보여줘')">
-            <i class="fa-solid fa-brain"></i> 🔑 룩 시술 각도 & 매뉴얼
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('살튀 힐링디스크 사용법 및 에스로반 연고 용법 교육해줘')">
-            <i class="fa-solid fa-notes-medical"></i> 💡 살튀/진물/에스로반 케어
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('피어싱 제거비 1,000원 규정이랑 시술용 8mm/교체용 6mm 바차이 알려줘')">
-            <i class="fa-solid fa-ruler-horizontal"></i> 💸 바 길이 & 1,000원 제거비
-        </button>
-        <button class="quick-btn" onclick="sendQuickQuery('마이크로 더멀 4만원 제거비랑 서페이스 제거 불가 사유 알려줘')">
-            <i class="fa-solid fa-user-doctor"></i> 더멀/서페이스 제거 규정
-        </button>
-    </div>
+    <!-- 빠른 질문 원터치 버튼 바 (인증 완료 후 서버에서 동적 로드) -->
+    <div class="quick-bar" id="quickBar"></div>
 
     <!-- 대화 영역 -->
     <div class="chat-container" id="chatContainer">
@@ -592,7 +752,7 @@
         <div class="image-preview-bar" id="previewBar">
             <div class="preview-thumb-container">
                 <img id="previewImg" class="preview-thumb" src="" alt="미리보기">
-                <button type="button" class="remove-img-btn" onclick="clearSelectedImage()">✕</button>
+                <button type="button" class="remove-img-btn" id="removeImgBtn">✕</button>
             </div>
             <span class="preview-text" id="previewText">📸 사진 첨부됨 (AI가 사진을 분석합니다)</span>
         </div>
@@ -600,19 +760,19 @@
         <div class="input-bar-container">
             <div class="input-box">
                 <!-- AI 지식 학습 버튼 -->
-                <button type="button" class="tool-btn" onclick="activateTrainMode()" title="AI 지식 & 사진 학습 모드" style="color:#fef08a;">
+                <button type="button" class="tool-btn" id="trainModeBtn" title="AI 지식 & 사진 학습 모드" style="color:#fef08a;">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </button>
 
                 <!-- 카메라/사진 첨부 버튼 -->
-                <button type="button" class="tool-btn" onclick="document.getElementById('imageInput').click()" title="사진 찍기 / 첨부">
+                <button type="button" class="tool-btn" id="cameraBtn" title="사진 찍기 / 첨부">
                     <i class="fa-solid fa-camera"></i>
                 </button>
-                <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)">
+                <input type="file" id="imageInput" accept="image/*" style="display:none;">
 
-                <textarea id="userInput" placeholder="질문 또는 🎓 버튼 누른 후 학습 내용 입력..." rows="1" oninput="autoResize(this)" onkeydown="checkEnter(event)"></textarea>
+                <textarea id="userInput" placeholder="질문 또는 🎓 버튼 누른 후 학습 내용 입력..." rows="1"></textarea>
 
-                <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                <button type="button" class="send-btn" id="sendBtn">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </div>
@@ -620,418 +780,12 @@
     </footer>
 
     <!-- 이미지 라이트박스 모달 -->
-    <div class="modal" id="imageModal" onclick="closeModal()">
+    <div class="modal" id="imageModal">
         <span class="modal-close">&times;</span>
         <img class="modal-img" id="modalImg" src="" alt="확대 이미지">
     </div>
+    </div><!-- /#staffAppShell -->
 
-    <script>
-        const chatContainer = document.getElementById('chatContainer');
-        const userInput = document.getElementById('userInput');
-        const imageInput = document.getElementById('imageInput');
-        const previewBar = document.getElementById('previewBar');
-        const previewImg = document.getElementById('previewImg');
-        const imageModal = document.getElementById('imageModal');
-        const modalImg = document.getElementById('modalImg');
-
-        let selectedBase64 = null;
-
-        function autoResize(textarea) {
-            textarea.style.height = '24px';
-            textarea.style.height = Math.min(textarea.scrollHeight, 90) + 'px';
-        }
-
-        function checkEnter(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
-        }
-
-        function scrollToBottom() {
-            chatContainer.scrollTop = chatContainer.scrollHeight;
-        }
-
-        const ALLOWED_STAFF_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-        const MAX_STAFF_IMAGE_BYTES = 15 * 1024 * 1024;
-
-        function sanitizeStaffUrl(rawUrl) {
-            if (!rawUrl) return '';
-            const decoded = rawUrl.replace(/&amp;/g, '&').trim();
-            if (!decoded || /[\u0000-\u001F\u007F]/.test(decoded)) return '';
-            if ((decoded.startsWith('/media/') || decoded.startsWith('/manual_images/')) && !decoded.includes('..') && !decoded.startsWith('//')) {
-                return decoded;
-            }
-            try {
-                const parsed = new URL(decoded);
-                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-                    return parsed.href;
-                }
-            } catch (_) {}
-            return '';
-        }
-
-        function escapeAttr(val) {
-            return String(val || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        // 이미지 파일 선택 처리 (스마트폰 고해상도 사진 1200px 자동 압축)
-        function handleImageSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            if (!ALLOWED_STAFF_IMAGE_MIMES.includes(file.type) || file.size > MAX_STAFF_IMAGE_BYTES) {
-                alert('JPG, PNG, WEBP, GIF 형식의 15MB 이하 이미지만 업로드할 수 있습니다.');
-                event.target.value = '';
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    let width = img.width;
-                    let height = img.height;
-                    const maxDim = 1200;
-
-                    if (width > maxDim || height > maxDim) {
-                        if (width > height) {
-                            height = Math.round((height * maxDim) / width);
-                            width = maxDim;
-                        } else {
-                            width = Math.round((width * maxDim) / height);
-                            height = maxDim;
-                        }
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    selectedBase64 = canvas.toDataURL('image/jpeg', 0.85);
-                    previewImg.src = selectedBase64;
-                    previewBar.style.display = 'flex';
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function activateTrainMode() {
-            if (!userInput.value.startsWith('[지식학습]')) {
-                userInput.value = '[지식학습] ' + userInput.value;
-            }
-            userInput.focus();
-            const len = userInput.value.length;
-            userInput.setSelectionRange(len, len);
-            autoResize(userInput);
-            
-            const previewText = document.getElementById('previewText');
-            if (previewText) {
-                previewText.innerHTML = '🎓 <strong>AI 학습 모드 활성화</strong>: 입력된 텍스트와 첨부 사진이 AI 지식 데이터베이스에 즉시 동적 저장됩니다.';
-            }
-            previewBar.style.display = 'flex';
-        }
-
-        function clearSelectedImage() {
-            selectedBase64 = null;
-            imageInput.value = '';
-            previewImg.src = '';
-            previewBar.style.display = 'none';
-        }
-
-        // ── 마크다운 및 클릭 가능 링크 렌더링 ──
-        function formatMarkdown(text) {
-            if (!text) return '';
-            
-            let str = text;
-
-            // HTML 이스케이프 (XSS 및 속성 탈출 방지)
-            str = str
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-
-            const placeholders = [];
-            function addPlaceholder(htmlSnippet) {
-                const id = `___TOKEN_${placeholders.length}___`;
-                placeholders.push({ id, html: htmlSnippet });
-                return id;
-            }
-
-            // 1. 마크다운 이미지 ![alt](url) -> 안전한 http(s) 및 내부 미디어 경로만 허용
-            str = str.replace(/!\[(.*?)\]\((.*?)\)/g, function(match, alt, url) {
-                const safeUrl = sanitizeStaffUrl(url);
-                if (!safeUrl) return match;
-                const cleanAlt = alt.trim() || '매뉴얼 이미지';
-                const imgCard = `
-                    <div class="chat-img-card-wrapper" style="margin: 8px 0;">
-                        <img src="${escapeAttr(safeUrl)}" class="chat-img-thumb" alt="${cleanAlt}" onclick="openModal(this.src)" onerror="this.onerror=null; this.src='https://via.placeholder.com/300x200?text=이미지+로딩+실패';" />
-                        <span style="font-size: 0.78rem; color: #ffd700; font-weight: 600; display: block; margin-top: 4px;">📖 ${cleanAlt} (터치하여 크게보기)</span>
-                    </div>
-                `;
-                return addPlaceholder(imgCard);
-            });
-
-            // 2. 마크다운 링크 [label](url) -> javascript:/data: 스킴 차단
-            str = str.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function(match, label, url) {
-                const safeUrl = sanitizeStaffUrl(url);
-                const cleanLabel = label.trim();
-                if (!safeUrl) return cleanLabel;
-                const linkHtml = `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="chat-link" onclick="event.stopPropagation();">${cleanLabel} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.75em;"></i></a>`;
-                return addPlaceholder(linkHtml);
-            });
-
-            // 3. 독립적인 일반 URL (https://...) -> 치환 토큰 저장
-            const rawUrlRegex = /(https?:\/\/[^\s<"]+)/g;
-            str = str.replace(rawUrlRegex, function(match, url) {
-                const safeUrl = sanitizeStaffUrl(url);
-                if (!safeUrl) return match;
-                const linkHtml = `<a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="chat-link" onclick="event.stopPropagation();">${escapeAttr(safeUrl)} <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.75em;"></i></a>`;
-                return addPlaceholder(linkHtml);
-            });
-
-            // 4. 볼드 텍스트 **text** -> <strong>text</strong>
-            str = str.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-
-            // 5. 토큰을 원래 위치로 복원 (HTML 복구)
-            for (let i = 0; i < placeholders.length; i++) {
-                str = str.replace(placeholders[i].id, placeholders[i].html);
-            }
-
-            return str;
-        }
-
-        function appendMessage(sender, text, imgData = null) {
-            const row = document.createElement('div');
-            row.className = `message-row ${sender}`;
-
-            const avatar = document.createElement('div');
-            avatar.className = 'avatar';
-            avatar.innerHTML = sender === 'ai' ? '<i class="fa-solid fa-robot"></i>' : '<i class="fa-solid fa-user"></i>';
-
-            const bubble = document.createElement('div');
-            bubble.className = 'bubble';
-            
-            if (imgData && /^data:image\/(jpeg|png|webp|gif);base64,/i.test(imgData)) {
-                const attachedImg = document.createElement('img');
-                attachedImg.src = imgData;
-                attachedImg.className = 'chat-img-thumb';
-                attachedImg.alt = '첨부 이미지';
-                attachedImg.addEventListener('click', function() { openModal(this.src); });
-                bubble.appendChild(attachedImg);
-                if (text) bubble.appendChild(document.createElement('br'));
-            }
-            if (text) {
-                const textContainer = document.createElement('span');
-                textContainer.innerHTML = formatMarkdown(text);
-                bubble.appendChild(textContainer);
-            }
-
-            row.appendChild(avatar);
-            row.appendChild(bubble);
-            chatContainer.appendChild(row);
-
-            scrollToBottom();
-        }
-
-        function showTypingIndicator() {
-            const row = document.createElement('div');
-            row.className = 'message-row ai';
-            row.id = 'typingIndicator';
-
-            const avatar = document.createElement('div');
-            avatar.className = 'avatar';
-            avatar.innerHTML = '<i class="fa-solid fa-robot"></i>';
-
-            const bubble = document.createElement('div');
-            bubble.className = 'bubble typing-indicator';
-            bubble.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
-
-            row.appendChild(avatar);
-            row.appendChild(bubble);
-            chatContainer.appendChild(row);
-
-            scrollToBottom();
-        }
-
-        function removeTypingIndicator() {
-            const indicator = document.getElementById('typingIndicator');
-            if (indicator) indicator.remove();
-        }
-
-        function sendQuickQuery(text) {
-            userInput.value = text;
-            sendMessage();
-        }
-
-        const staffSessionId = (function() {
-            if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
-                const arr = new Uint8Array(12);
-                window.crypto.getRandomValues(arr);
-                return 'staff_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
-            }
-            return 'staff_' + Date.now().toString(36);
-        })();
-
-        async function sendMessage() {
-            const text = userInput.value.trim();
-            const imageB64 = selectedBase64;
-
-            if (!text && !imageB64) return;
-
-            // 사용자 메시지 화면 추가
-            appendMessage('user', text, imageB64);
-
-            // 입력 및 이미지 초기화
-            userInput.value = '';
-            userInput.style.height = '24px';
-            clearSelectedImage();
-
-            // 타이핑 인디케이터
-            showTypingIndicator();
-
-            try {
-                const apiTargetUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
-                    ? 'http://127.0.0.1:8000/api/staff/chat'
-                    : 'https://161.33.208.191.sslip.io/api/staff/chat';
-                const response = await fetch(apiTargetUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: text,
-                        image_base64: imageB64,
-                        user_id: staffSessionId
-                    })
-                });
-
-                const data = await response.json();
-                removeTypingIndicator();
-
-                if (response.ok && data.reply) {
-                    appendMessage('ai', data.reply);
-                } else {
-                    appendMessage('ai', '⚠️ 죄송합니다. 답변을 불러오는 중에 오류가 발생했습니다.');
-                }
-            } catch (error) {
-                removeTypingIndicator();
-                appendMessage('ai', '⚠️ 네트워크 연결 오류가 발생했습니다.');
-            }
-        }
-
-        // 이미지 확대 모달
-        function openModal(src) {
-            modalImg.src = src;
-            imageModal.style.display = 'flex';
-        }
-
-        function closeModal() {
-            imageModal.style.display = 'none';
-        }
-
-        // ── Human Takeover 상태 폴링 (30초마다 확인) ──────────────────────────
-        async function checkHumanTakeover() {
-            try {
-                const res = await fetch('/api/human-takeover');
-                const data = await res.json();
-                const banner = document.getElementById('takeover-banner');
-                const list = document.getElementById('takeover-list');
-
-                if (data.paused_count > 0) {
-                    const customerList = data.paused_customers
-                        .map(c => `${c.customer_id.substring(0,8)}... (${c.remaining_minutes}분 남음)`)
-                        .join(', ');
-                    list.textContent = customerList;
-                    banner.style.display = 'flex';
-                } else {
-                    banner.style.display = 'none';
-                }
-            } catch (e) {
-                // 폴링 실패 무시
-            }
-        }
-
-        async function resumeAllAI() {
-            try {
-                const res = await fetch('/api/human-takeover');
-                const data = await res.json();
-                for (const c of data.paused_customers) {
-                    await fetch(`/api/human-takeover/resume/${encodeURIComponent(c.customer_id)}`, { method: 'POST' });
-                }
-                document.getElementById('takeover-banner').style.display = 'none';
-            } catch (e) {}
-        }
-
-        // 페이지 로드 시 즉시 체크 + 30초마다 반복
-        checkHumanTakeover();
-        setInterval(checkHumanTakeover, 30000);
-
-        // ── 홈페이지 일별 방문자 통계 로드 ──
-        function toggleVisitorDetails() {
-            const box = document.getElementById('vs-details-box');
-            const hint = document.getElementById('vs-toggle-hint');
-            if (!box) return;
-            const opening = box.style.display === 'none';
-            box.style.display = opening ? 'block' : 'none';
-            if (hint) hint.textContent = opening ? '닫기 ▴' : '일별 상세 ▾';
-        }
-
-        async function loadVisitorStats() {
-            const summaryEl = document.getElementById('vs-summary-text');
-            const detailsEl = document.getElementById('vs-details-box');
-            if (!summaryEl || !detailsEl) return;
-            const analyticsBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
-                ? 'http://127.0.0.1:8000'
-                : 'https://161.33.208.191.sslip.io';
-            try {
-                const res = await fetch(`${analyticsBase}/api/analytics/summary?days=14`);
-                if (!res.ok) return;
-                const data = await res.json();
-                const t = data.today || { uv: 0, pv: 0 };
-                const y = data.yesterday || { uv: 0, pv: 0 };
-                summaryEl.textContent = `오늘 ${t.uv}명 (조회 ${t.pv}) · 어제 ${y.uv}명 · 최근 14일 ${data.total_uv}명`;
-
-                const refLabels = { naver: '네이버', instagram: '인스타', google: '구글', kakao: '카카오', direct: '직접', other: '기타' };
-                const refEntries = Object.entries(data.total_referrers || {})
-                    .sort((a, b) => b[1] - a[1])
-                    .map(([k, v]) => `${refLabels[k] || k} ${v}명`)
-                    .join(' · ');
-
-                detailsEl.textContent = '';
-                const refLine = document.createElement('div');
-                refLine.style.marginBottom = '6px';
-                refLine.style.color = '#fef08a';
-                refLine.textContent = `유입경로(14일): ${refEntries || '데이터 수집 시작됨'}`;
-                detailsEl.appendChild(refLine);
-
-                (data.daily || []).forEach(day => {
-                    const row = document.createElement('div');
-                    row.style.display = 'flex';
-                    row.style.justifyContent = 'space-between';
-                    row.style.padding = '3px 0';
-                    row.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
-                    const dSpan = document.createElement('span');
-                    dSpan.textContent = day.date;
-                    const cSpan = document.createElement('span');
-                    cSpan.textContent = `방문 ${day.uv}명 / 조회 ${day.pv}회`;
-                    row.appendChild(dSpan);
-                    row.appendChild(cSpan);
-                    detailsEl.appendChild(row);
-                });
-            } catch (_) {
-                summaryEl.textContent = '통계 연결 대기 중';
-            }
-        }
-        loadVisitorStats();
-        setInterval(loadVisitorStats, 60000);
-    </script>
+    <script src="/staff-app.js" defer></script>
 </body>
 </html>
