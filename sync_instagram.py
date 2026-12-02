@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import requests
 import sys
@@ -23,13 +24,21 @@ LANG_MAP = {
     "zh": "zh-CN"
 }
 
+SHORTCODE_RE = re.compile(r"^[A-Za-z0-9_-]{5,32}$")
+MAX_IMAGE_BYTES = 15 * 1024 * 1024
+MAX_VIDEO_BYTES = 60 * 1024 * 1024
+
+def is_safe_shortcode(shortcode):
+    return bool(shortcode and SHORTCODE_RE.match(shortcode))
+
 def extract_shortcode(url):
     if not url:
         return ""
-    url = url.rstrip('/')
+    url = url.split("?")[0].rstrip('/')
     parts = url.split('/')
     if len(parts) >= 1:
-        return parts[-1]
+        candidate = parts[-1]
+        return candidate if is_safe_shortcode(candidate) else ""
     return ""
 
 def shortcode_to_id(shortcode):
@@ -97,7 +106,7 @@ def translate_caption(text):
     return translations
 
 def download_and_optimize_video(video_url, shortcode, headers):
-    if not video_url:
+    if not video_url or not is_safe_shortcode(shortcode):
         return None
     videos_dir = "videos"
     os.makedirs(videos_dir, exist_ok=True)
@@ -107,11 +116,15 @@ def download_and_optimize_video(video_url, shortcode, headers):
     try:
         vid_res = requests.get(video_url, headers=headers, stream=True, timeout=60)
         if vid_res.status_code != 200:
-            print(f"Failed to download video from {video_url}. Status code: {vid_res.status_code}")
+            print(f"Failed to download video for {shortcode}. Status code: {vid_res.status_code}")
             return None
+        downloaded = 0
         with open(tmp_path, "wb") as f:
             for chunk in vid_res.iter_content(chunk_size=1024 * 256):
                 if chunk:
+                    downloaded += len(chunk)
+                    if downloaded > MAX_VIDEO_BYTES:
+                        raise ValueError("Video exceeds maximum allowed download size (60 MB)")
                     f.write(chunk)
 
         if shutil.which("ffmpeg"):
@@ -183,30 +196,28 @@ def main():
     
     token = os.environ.get("INSTAGRAM_PAGE_ACCESS_TOKEN", "").strip()
     if not token:
-        aichat_env_paths = [
-            os.path.join("..", "AIChat", ".env"),
-            r"C:\Users\git00\workspace\AIChat\.env"
-        ]
-        for env_path in aichat_env_paths:
-            if os.path.exists(env_path):
-                try:
-                    with open(env_path, "r", encoding="utf-8") as f:
-                        for line in f:
-                            if line.startswith("INSTAGRAM_PAGE_ACCESS_TOKEN="):
-                                token = line.split("=", 1)[1].strip()
-                                if token:
-                                    print(f"Loaded Meta Graph API Token from {env_path}")
-                                    break
-                except Exception as e:
-                    print(f"Warning: Could not read token from {env_path}: {e}")
-            if token:
-                break
+        local_env_path = os.path.join("..", "AIChat", ".env")
+        if os.path.exists(local_env_path):
+            try:
+                with open(local_env_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        if line.startswith("INSTAGRAM_PAGE_ACCESS_TOKEN="):
+                            token = line.split("=", 1)[1].strip()
+                            if token:
+                                print("Loaded Meta Graph API Token from local .env")
+                                break
+            except Exception as e:
+                print(f"Warning: Could not read local .env token: {type(e).__name__}")
 
     if token:
         try:
             print("Fetching posts from Meta Graph API...")
-            graph_url = f'https://graph.facebook.com/v19.0/me?fields=instagram_business_account{{media.limit(50){{id,caption,media_type,media_url,permalink,thumbnail_url,timestamp}}}}&access_token={token}'
-            graph_res = requests.get(graph_url, timeout=20)
+            graph_url = "https://graph.facebook.com/v19.0/me"
+            graph_params = {
+                "fields": "instagram_business_account{media.limit(50){id,caption,media_type,media_url,permalink,thumbnail_url,timestamp}}"
+            }
+            graph_headers = {"Authorization": f"Bearer {token}"}
+            graph_res = requests.get(graph_url, params=graph_params, headers=graph_headers, timeout=20)
             if graph_res.status_code == 200:
                 media_list = graph_res.json().get('instagram_business_account', {}).get('media', {}).get('data', [])
                 print(f"Successfully retrieved {len(media_list)} items from Meta Graph API.")
@@ -239,9 +250,9 @@ def main():
                     })
                 success_api = True
             else:
-                print(f"Warning: Meta Graph API failed with status {graph_res.status_code}: {graph_res.text[:150]}")
+                print(f"Warning: Meta Graph API failed with status {graph_res.status_code}")
         except Exception as e:
-            print(f"Warning: Meta Graph API exception: {e}")
+            print(f"Warning: Meta Graph API exception: {type(e).__name__}")
 
     # Fallback 1: storynavigation.com
     if not success_api:
@@ -369,6 +380,8 @@ def main():
     
     for item in reversed(parsed_items):
         shortcode = item["shortcode"]
+        if not is_safe_shortcode(shortcode):
+            continue
         post_id = f"sync_{shortcode}"
         permalink = f"https://www.instagram.com/p/{shortcode}/"
         media_type = item.get("media_type", "IMAGE")
@@ -399,15 +412,23 @@ def main():
 
         print(f"Processing new post ID: {post_id} ({permalink})")
         
-        # Download image
+        # Download image (with size cap)
         try:
-            img_res = requests.get(item["img_url"], headers=headers, timeout=15)
+            img_res = requests.get(item["img_url"], headers=headers, stream=True, timeout=15)
             if img_res.status_code != 200:
-                print(f"Failed to download image from {item['img_url']}. Status code: {img_res.status_code}")
+                print(f"Failed to download image for {post_id}. Status code: {img_res.status_code}")
                 continue
-                
+            buf = BytesIO()
+            img_bytes = 0
+            for chunk in img_res.iter_content(chunk_size=1024 * 64):
+                if chunk:
+                    img_bytes += len(chunk)
+                    if img_bytes > MAX_IMAGE_BYTES:
+                        raise ValueError("Image exceeds maximum allowed download size (15 MB)")
+                    buf.write(chunk)
+            buf.seek(0)
             # Convert to WebP
-            img = Image.open(BytesIO(img_res.content))
+            img = Image.open(buf)
             webp_path = os.path.join("images", f"sync_{shortcode}.webp")
             img.save(webp_path, "WEBP", quality=75)
             print(f"Downloaded and converted image to {webp_path}")

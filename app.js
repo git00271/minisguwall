@@ -1,5 +1,43 @@
 // JavaScript Logic for Minis Piercing Guwol Homepage
 
+// Security Helpers (XSS & URL Sanitization + CSPRNG IDs)
+function escapeHtml(value) {
+  if (value === null || value === undefined) return "";
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function sanitizeUrl(url, allowRelative = true) {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return "";
+  if (allowRelative && (trimmed.startsWith("images/") || trimmed.startsWith("videos/") || trimmed.startsWith("audio/") || (trimmed.startsWith("/") && !trimmed.startsWith("//")))) {
+    if (trimmed.includes("..")) return "";
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch (_) {}
+  return "";
+}
+
+function generateSecureId(prefix) {
+  if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(12);
+    window.crypto.getRandomValues(bytes);
+    const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    return prefix + hex;
+  }
+  return prefix + Date.now().toString(36) + Math.random().toString(36).substring(2, 10);
+}
+
 // Ear Piercing Placement Information Database (Multilingual)
 const PIERCING_INFO = {
   lobe: {
@@ -238,17 +276,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filtered.forEach(post => {
       const category = getCategory(post);
-      const isVideo = Boolean(post.video);
+      const safeImage = sanitizeUrl(post.image, true);
+      const safeMobileImage = sanitizeUrl(post.image_mobile || post.image, true) || safeImage;
+      const safeVideo = post.video ? sanitizeUrl(post.video, true) : "";
+      const isVideo = Boolean(safeVideo);
       const card = document.createElement("div");
       card.className = isVideo ? "gallery-item gallery-item--video" : "gallery-item";
-      card.setAttribute("data-id", post.id);
+      card.setAttribute("data-id", String(post.id || ""));
       card.setAttribute("data-category", category);
 
-      const viewText = TRANSLATIONS[currentLanguage]?.gallery_view_more || "자세히 보기";
-      const activeDesc = typeof post.description === "string" ? post.description : (post.description[currentLanguage] || post.description["ko"] || "");
+      const viewText = escapeHtml(TRANSLATIONS[currentLanguage]?.gallery_view_more || "자세히 보기");
+      const rawDesc = typeof post.description === "string" ? post.description : (post.description[currentLanguage] || post.description["ko"] || "");
+      const safeDesc = escapeHtml(rawDesc);
 
       const videoMarkup = isVideo ? `
-          <video class="gallery-card-video" data-src="${post.video}" poster="${post.image}" muted loop playsinline webkit-playsinline preload="none"></video>
+          <video class="gallery-card-video" data-src="${escapeHtml(safeVideo)}" poster="${escapeHtml(safeImage)}" muted loop playsinline webkit-playsinline preload="none"></video>
           <div class="gallery-video-badge"><i class="fa-solid fa-play"></i><span>VIDEO</span></div>
           <button type="button" class="gallery-play-btn" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
       ` : "";
@@ -256,13 +298,13 @@ document.addEventListener("DOMContentLoaded", () => {
       card.innerHTML = `
         <div class="gallery-img-wrapper">
           <picture>
-            <source media="(max-width: 768px)" srcset="${post.image_mobile || post.image}">
-            <img src="${post.image}" alt="Minis Piercing Post" loading="lazy" decoding="async">
+            <source media="(max-width: 768px)" srcset="${escapeHtml(safeMobileImage)}">
+            <img src="${escapeHtml(safeImage)}" alt="Minis Piercing Post" loading="lazy" decoding="async">
           </picture>
           ${videoMarkup}
         </div>
         <div class="gallery-overlay">
-          <p class="gallery-desc-preview">${activeDesc}</p>
+          <p class="gallery-desc-preview">${safeDesc}</p>
           <div class="gallery-instagram-icon">
             <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
@@ -417,11 +459,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const modalDesc = document.getElementById("modal-desc");
     const modalInstaLink = document.getElementById("modal-insta-link");
 
-    if (post.video && modalVideo) {
+    const safeImage = sanitizeUrl(post.image, true);
+    const safeVideo = post.video ? sanitizeUrl(post.video, true) : "";
+
+    if (safeVideo && modalVideo) {
       modalImg.style.display = "none";
       modalVideo.style.display = "block";
-      modalVideo.poster = post.image || "";
-      modalVideo.src = post.video;
+      modalVideo.poster = safeImage;
+      modalVideo.src = safeVideo;
       modalVideo.currentTime = 0;
 
       const bgmEl = document.getElementById("bgm-audio");
@@ -443,18 +488,19 @@ document.addEventListener("DOMContentLoaded", () => {
         modalVideo.style.display = "none";
       }
       modalImg.style.display = "block";
-      modalImg.src = post.image;
+      modalImg.src = safeImage;
       modalImg.alt = "Minis Piercing Review Work";
     }
     
-    // Dynamic Hashtag Highlighting
+    // Dynamic Hashtag Highlighting (escape HTML first to prevent XSS)
     const activeDesc = typeof post.description === "string" ? post.description : (post.description[currentLanguage] || post.description["ko"] || "");
-    const descText = activeDesc.replace(/#\S+/g, match => {
+    const safeDesc = escapeHtml(activeDesc);
+    const descText = safeDesc.replace(/#\S+/g, match => {
       return `<span style="color: var(--accent-pink); font-weight: 500;">${match}</span>`;
     });
     modalDesc.innerHTML = descText;
     
-    modalInstaLink.href = post.link;
+    modalInstaLink.href = sanitizeUrl(post.link, false) || "https://www.instagram.com/guwall.minis/";
 
     modalOverlay.style.display = "flex";
     document.body.style.overflow = "hidden";
@@ -817,11 +863,11 @@ window.handleInstaDMClick = function() {
     
     // Redirect to Instagram DM (ig.me opens direct message in Instagram app)
     setTimeout(() => {
-      window.open("https://ig.me/m/guwall.minis", "_blank");
+      window.open("https://ig.me/m/guwall.minis", "_blank", "noopener,noreferrer");
     }, 2000);
   }).catch(err => {
     // Fallback if clipboard copy fails
-    window.open("https://ig.me/m/guwall.minis", "_blank");
+    window.open("https://ig.me/m/guwall.minis", "_blank", "noopener,noreferrer");
   });
 };
 
@@ -851,7 +897,7 @@ window.showToast = function(message) {
   var AI_API_URL = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://127.0.0.1:8000/api/user/chat'
     : 'https://161.33.208.191.sslip.io/api/user/chat';
-  var SESSION_ID = 'web_' + Math.random().toString(36).substring(2, 11);
+  var SESSION_ID = generateSecureId('web_');
   var fabBtn, chatWindow, closeBtn, messagesEl, inputEl, sendBtn, quickBtnsEl, fabNotif;
   var isOpen = false, isLoading = false, hasShownWelcome = false;
 
@@ -944,8 +990,8 @@ window.showToast = function(message) {
     var descText = tObj.ai_welcome_desc || '피어싱 가격은 물론, 위치 및 관리법까지 편하게 물어보세요 ✨';
     card.innerHTML =
       '<div class="ai-welcome-emoji">&#x1F495;</div>' +
-      '<div class="ai-welcome-title" data-i18n="ai_welcome_title">' + titleText + '</div>' +
-      '<div class="ai-welcome-desc" data-i18n="ai_welcome_desc">' + descText + '</div>';
+      '<div class="ai-welcome-title" data-i18n="ai_welcome_title">' + escapeHtml(titleText) + '</div>' +
+      '<div class="ai-welcome-desc" data-i18n="ai_welcome_desc">' + escapeHtml(descText) + '</div>';
     messagesEl.appendChild(card);
     scrollToBottom();
   }
@@ -997,13 +1043,15 @@ window.showToast = function(message) {
       var wrap = document.createElement('div');
       wrap.className = 'ai-card-images';
       cardUrls.forEach(function(url) {
+        var safeCardUrl = sanitizeUrl(url, true);
+        if (!safeCardUrl) return;
         var img = document.createElement('img');
         img.className = 'ai-card-img';
-        img.src = url;
+        img.src = safeCardUrl;
         img.alt = '시술 포트폴리오';
         img.loading = 'lazy';
         img.onerror = function() { this.style.display = 'none'; };
-        img.onclick = function() { window.open(url, '_blank'); };
+        img.onclick = function() { window.open(safeCardUrl, '_blank', 'noopener,noreferrer'); };
         wrap.appendChild(img);
       });
       group.appendChild(wrap);

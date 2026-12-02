@@ -2,6 +2,14 @@
 .env
 *.env
 .env.*
+*.key
+*.pem
+
+# Scratch, Temp & Cache Files
+scratch/
+__pycache__/
+*.pyc
+*.tmp.mp4
 
 # System Files
 .DS_Store

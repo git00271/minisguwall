@@ -1,7 +1,17 @@
 User-agent: *
 Allow: /
+Disallow: /staff
+Disallow: /staff/
+Disallow: /staff.html
+Disallow: /user
+Disallow: /user.html
 
 User-agent: Yeti
 Allow: /
+Disallow: /staff
+Disallow: /staff/
+Disallow: /staff.html
+Disallow: /user
+Disallow: /user.html
 
-Sitemap: https://minisguwall.netlify.app/sitemap.xml
+Sitemap: https://minisguwall.shop/sitemap.xml

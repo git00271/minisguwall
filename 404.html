@@ -3,28 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self';">
   <title>minisguwall.shop</title>
   <script>
     (function() {
-      var p = window.location.pathname;
+      var p = window.location.pathname || '/';
       var pLower = p.toLowerCase().replace(/\/+$/, '');
       if (pLower === '/privacy') { window.location.replace('/privacy.html'); return; }
       if (pLower === '/terms') { window.location.replace('/terms.html'); return; }
       if (pLower === '/user') { window.location.replace('/user.html'); return; }
       if (pLower === '/staff') { window.location.replace('https://161.33.208.191.sslip.io/staff'); return; }
       if (pLower === '/data-deletion') { window.location.replace('/data-deletion.html'); return; }
-      if (pLower.startsWith('/media/') || pLower.startsWith('/manual_images/') || pLower.startsWith('/api/') || pLower.startsWith('/webhook/')) {
+      // Strict path validation to prevent open redirect / path traversal
+      if ((pLower.startsWith('/media/') || pLower.startsWith('/manual_images/')) &&
+          !p.includes('..') && !p.startsWith('//') && !/[\\@\s\u0000-\u001F]/.test(p) &&
+          /^\/(media|manual_images)\/[A-Za-z0-9._\-\/%]+$/i.test(p)) {
         window.location.replace('https://161.33.208.191.sslip.io' + p);
         return;
       }
     })();
   </script>
   <style>
-    body { background: #0909b; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; padding: 20px; }
+    body { background: #09090b; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; padding: 20px; }
     .card { max-width: 460px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,42,122,0.25); border-radius: 24px; padding: 40px 24px; }
-    h1 { font-size: 3.5rm; color: #ff2a7a; margin: 0 0 10px; }
-    h2 { font-size: 1.2rm; margin: 0 0 14px; font-weight: 700; }
-    p { color: #a1a1aa; font-size: 0.92rm; line-height: 1.6; margin-bottom: 24px; }
+    h1 { font-size: 3.5rem; color: #ff2a7a; margin: 0 0 10px; }
+    h2 { font-size: 1.2rem; margin: 0 0 14px; font-weight: 700; }
+    p { color: #a1a1aa; font-size: 0.92rem; line-height: 1.6; margin-bottom: 24px; }
     a.btn { display: inline-block; background: linear-gradient(135deg, #ff2a7a, #9c27b0); color: #fff; text-decoration: none; font-weight: 700; padding: 12px 28px; border-radius: 24px; }
   </style>
 </head>

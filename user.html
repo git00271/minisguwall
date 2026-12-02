@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://161.33.208.191.sslip.io http://127.0.0.1:8000 http://localhost:8000; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>미니스피어싱 구월점 - 인스타그램 DM 고객 체감 시뮬레이터</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
         :root {
             --ig-bg: #000000;
@@ -462,13 +465,54 @@
             sendMessage();
         }
 
+        const ALLOWED_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+        const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeHttpUrl(rawUrl) {
+            if (!rawUrl) return '';
+            try {
+                const decoded = rawUrl.replace(/&amp;/g, '&').trim();
+                const parsed = new URL(decoded);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (_) {}
+            return '';
+        }
+
+        const userSessionId = (function() {
+            if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                const arr = new Uint8Array(12);
+                window.crypto.getRandomValues(arr);
+                return 'igsim_' + Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return 'igsim_' + Date.now().toString(36);
+        })();
+
         function handleImageSelect(e) {
             const file = e.target.files[0];
             if (!file) return;
+            if (!ALLOWED_IMAGE_MIMES.includes(file.type) || file.size > MAX_IMAGE_BYTES) {
+                alert('JPG, PNG, WEBP, GIF 형식의 10MB 이하 이미지만 첨부할 수 있습니다.');
+                e.target.value = '';
+                return;
+            }
 
             const reader = new FileReader();
             reader.onload = function(evt) {
-                selectedBase64Image = evt.target.result;
+                const result = String(evt.target.result || '');
+                if (!/^data:image\/(jpeg|png|webp|gif);base64,/i.test(result)) return;
+                selectedBase64Image = result;
                 renderPreview(selectedBase64Image);
                 toggleSendBtn();
             };
@@ -477,17 +521,24 @@
 
         function renderPreview(base64Str) {
             const container = document.getElementById('preview-container');
-            container.innerHTML = `
-                <div class="img-preview-box">
-                    <img src="${base64Str}" class="img-preview-thumb">
-                    <div class="remove-img-btn" onclick="removeImage()">✕</div>
-                </div>
-            `;
+            container.textContent = '';
+            const box = document.createElement('div');
+            box.className = 'img-preview-box';
+            const img = document.createElement('img');
+            img.src = base64Str;
+            img.className = 'img-preview-thumb';
+            const btn = document.createElement('div');
+            btn.className = 'remove-img-btn';
+            btn.textContent = '✕';
+            btn.addEventListener('click', removeImage);
+            box.appendChild(img);
+            box.appendChild(btn);
+            container.appendChild(box);
         }
 
         function removeImage() {
             selectedBase64Image = null;
-            document.getElementById('preview-container').innerHTML = '';
+            document.getElementById('preview-container').textContent = '';
             document.getElementById('file-input').value = '';
             toggleSendBtn();
         }
@@ -495,37 +546,43 @@
         function formatMessageText(text) {
             if (!text) return '';
             
-            // 0. 볼드체 마크다운 별표(**) 제거 -> 일반 텍스트로 깔끔하게 치환
-            text = text.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*/g, '');
+            // 0. 볼드체 마크다운 별표(**) 제거 후 HTML 특수문자 이스케이프 (XSS 원천 차단)
+            let formatted = escapeHtml(String(text).replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*/g, ''));
 
             let tokens = [];
 
             // 1. 마크다운 이미지: ![alt](url) -> 토큰화
-            let formatted = text.replace(/!\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, function(match, alt, url) {
+            formatted = formatted.replace(/!\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, function(match, alt, url) {
+                const safeUrl = sanitizeHttpUrl(url);
+                if (!safeUrl) return match;
                 let id = `___TOKEN_IMG_${tokens.length}___`;
                 tokens.push({
                     id: id,
-                    html: `<img src="${url}" alt="${alt}" class="ig-img-card" onclick="window.open('${url}', '_blank')">`
+                    html: `<img src="${escapeHtml(safeUrl)}" alt="${alt}" class="ig-img-card" onclick="window.open(this.src, '_blank', 'noopener,noreferrer')">`
                 });
                 return id;
             });
 
             // 2. 마크다운 링크: [label](url) -> 토큰화
             formatted = formatted.replace(/\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, function(match, label, url) {
+                const safeUrl = sanitizeHttpUrl(url);
+                if (!safeUrl) return label;
                 let id = `___TOKEN_LINK_${tokens.length}___`;
                 tokens.push({
                     id: id,
-                    html: `<a href="${url}" target="_blank" class="ig-link">${label}</a>`
+                    html: `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="ig-link">${label}</a>`
                 });
                 return id;
             });
 
             // 3. 순수 URL 자동 <a> 링크 변환
             formatted = formatted.replace(/(https?:\/\/[^\s<)]+)/g, function(url) {
-                return `<a href="${url}" target="_blank" class="ig-link">${url}</a>`;
+                const safeUrl = sanitizeHttpUrl(url);
+                if (!safeUrl) return url;
+                return `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="ig-link">${escapeHtml(safeUrl)}</a>`;
             });
 
-            // 4. 토큰 복원 (HTML 태그 오염 완전히 차단)
+            // 4. 토큰 복원
             tokens.forEach(function(token) {
                 formatted = formatted.replace(token.id, token.html);
             });
@@ -542,16 +599,21 @@
             const thread = document.getElementById('chat-thread');
             const userMsgGroup = document.createElement('div');
             userMsgGroup.className = 'msg-group sent';
-            
-            let userContentHtml = '';
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bubble';
+
             if (selectedBase64Image) {
-                userContentHtml += `<img src="${selectedBase64Image}" class="ig-img-card"><br>`;
+                const sentImg = document.createElement('img');
+                sentImg.src = selectedBase64Image;
+                sentImg.className = 'ig-img-card';
+                userBubble.appendChild(sentImg);
+                if (text) userBubble.appendChild(document.createElement('br'));
             }
             if (text) {
-                userContentHtml += text;
+                userBubble.appendChild(document.createTextNode(text));
             }
 
-            userMsgGroup.innerHTML = `<div class="bubble">${userContentHtml}</div>`;
+            userMsgGroup.appendChild(userBubble);
             thread.appendChild(userMsgGroup);
 
             const currentImg = selectedBase64Image;
@@ -576,7 +638,7 @@
                     body: JSON.stringify({
                         message: text,
                         image_base64: currentImg,
-                        user_id: 'test_user_ig'
+                        user_id: userSessionId
                     })
                 });
 
