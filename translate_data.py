@@ -743,3 +743,10 @@ with open("posts_data.js", "w", encoding="utf-8") as f:
     f.write(js_content)
 
 print(f"Successfully compiled posts_data.js with {len(translated_posts)} translated posts (with mobile optimized images).")
+
+# Automatically rebuild static SEO landing pages, sitemap.xml, and rss.xml
+try:
+    from build_seo import build_all_seo
+    build_all_seo()
+except Exception as e:
+    print(f"Warning: build_seo failed: {e}")

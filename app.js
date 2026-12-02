@@ -1078,3 +1078,23 @@ window.showToast = function(message) {
     init();
   }
 })();
+
+/* ==========================================================
+   Lightweight Privacy-Safe Daily Visitor Beacon
+========================================================== */
+(function() {
+  if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+    return;
+  }
+  try {
+    fetch('https://161.33.208.191.sslip.io/api/analytics/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: window.location.pathname || '/',
+        referrer: document.referrer || ''
+      }),
+      keepalive: true
+    }).catch(function() {});
+  } catch (_) {}
+})();

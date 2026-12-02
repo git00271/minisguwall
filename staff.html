@@ -531,6 +531,15 @@
         <button onclick="resumeAllAI()" style="margin-left:auto; background:white; color:#d97706; border:none; border-radius:20px; padding:4px 14px; font-size:0.78rem; font-weight:700; cursor:pointer;">▶ AI 전체 재개</button>
     </div>
 
+    <!-- 홈페이지 일별 방문자 실시간 통계 바 -->
+    <div id="visitor-stats-bar" style="background: rgba(130, 86, 230, 0.14); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 16px; font-size: 0.78rem; color: #e9d5ff; cursor: pointer;" onclick="toggleVisitorDetails()">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span>📊 <strong>홈페이지 방문자</strong>: <span id="vs-summary-text">집계 불러오는 중...</span></span>
+            <span id="vs-toggle-hint" style="font-size:0.72rem; color:#c4b5fd; text-decoration:underline;">일별 상세 ▾</span>
+        </div>
+        <div id="vs-details-box" style="display:none; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(255,255,255,0.15); max-height:220px; overflow-y:auto;"></div>
+    </div>
+
     <!-- 빠른 질문 원터치 버튼 바 (스태프 교육 & 매뉴얼 검색) -->
     <div class="quick-bar">
         <button class="quick-btn train-btn" onclick="activateTrainMode()">
@@ -964,6 +973,65 @@
         // 페이지 로드 시 즉시 체크 + 30초마다 반복
         checkHumanTakeover();
         setInterval(checkHumanTakeover, 30000);
+
+        // ── 홈페이지 일별 방문자 통계 로드 ──
+        function toggleVisitorDetails() {
+            const box = document.getElementById('vs-details-box');
+            const hint = document.getElementById('vs-toggle-hint');
+            if (!box) return;
+            const opening = box.style.display === 'none';
+            box.style.display = opening ? 'block' : 'none';
+            if (hint) hint.textContent = opening ? '닫기 ▴' : '일별 상세 ▾';
+        }
+
+        async function loadVisitorStats() {
+            const summaryEl = document.getElementById('vs-summary-text');
+            const detailsEl = document.getElementById('vs-details-box');
+            if (!summaryEl || !detailsEl) return;
+            const analyticsBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+                ? 'http://127.0.0.1:8000'
+                : 'https://161.33.208.191.sslip.io';
+            try {
+                const res = await fetch(`${analyticsBase}/api/analytics/summary?days=14`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const t = data.today || { uv: 0, pv: 0 };
+                const y = data.yesterday || { uv: 0, pv: 0 };
+                summaryEl.textContent = `오늘 ${t.uv}명 (조회 ${t.pv}) · 어제 ${y.uv}명 · 최근 14일 ${data.total_uv}명`;
+
+                const refLabels = { naver: '네이버', instagram: '인스타', google: '구글', kakao: '카카오', direct: '직접', other: '기타' };
+                const refEntries = Object.entries(data.total_referrers || {})
+                    .sort((a, b) => b[1] - a[1])
+                    .map(([k, v]) => `${refLabels[k] || k} ${v}명`)
+                    .join(' · ');
+
+                detailsEl.textContent = '';
+                const refLine = document.createElement('div');
+                refLine.style.marginBottom = '6px';
+                refLine.style.color = '#fef08a';
+                refLine.textContent = `유입경로(14일): ${refEntries || '데이터 수집 시작됨'}`;
+                detailsEl.appendChild(refLine);
+
+                (data.daily || []).forEach(day => {
+                    const row = document.createElement('div');
+                    row.style.display = 'flex';
+                    row.style.justifyContent = 'space-between';
+                    row.style.padding = '3px 0';
+                    row.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+                    const dSpan = document.createElement('span');
+                    dSpan.textContent = day.date;
+                    const cSpan = document.createElement('span');
+                    cSpan.textContent = `방문 ${day.uv}명 / 조회 ${day.pv}회`;
+                    row.appendChild(dSpan);
+                    row.appendChild(cSpan);
+                    detailsEl.appendChild(row);
+                });
+            } catch (_) {
+                summaryEl.textContent = '통계 연결 대기 중';
+            }
+        }
+        loadVisitorStats();
+        setInterval(loadVisitorStats, 60000);
     </script>
 </body>
 </html>

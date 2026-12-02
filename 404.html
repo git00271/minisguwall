@@ -16,6 +16,11 @@
       if (pLower === '/user') { window.location.replace('/user.html'); return; }
       if (pLower === '/staff') { window.location.replace('https://161.33.208.191.sslip.io/staff'); return; }
       if (pLower === '/data-deletion') { window.location.replace('/data-deletion.html'); return; }
+      if (pLower === '/ear-piercing') { window.location.replace('/ear-piercing.html'); return; }
+      if (pLower === '/body-piercing') { window.location.replace('/body-piercing.html'); return; }
+      if (pLower === '/face-piercing') { window.location.replace('/face-piercing.html'); return; }
+      if (pLower === '/aftercare') { window.location.replace('/aftercare.html'); return; }
+      if (pLower === '/price') { window.location.replace('/price.html'); return; }
       // Strict path validation to prevent open redirect / path traversal
       if ((pLower.startsWith('/media/') || pLower.startsWith('/manual_images/')) &&
           !p.includes('..') && !p.startsWith('//') && !/[\\@\s\u0000-\u001F]/.test(p) &&
