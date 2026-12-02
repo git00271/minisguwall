@@ -347,6 +347,7 @@ def render_seo_page(page, synced_posts, today_iso):
   <meta name="keywords" content="{html.escape(page['keywords'], quote=True)}">
   <meta name="author" content="미니스 피어싱 구월점">
   <link rel="canonical" href="{canonical}">
+  <meta name="google-site-verification" content="HJipTntAmk6uyXalRhxEqEDKy7qIDguujT1KbVTvGOA">
   <meta name="naver-site-verification" content="654cbfb017556157a6eae7b5e61bb55433f16418">
 
   <!-- Open Graph -->
