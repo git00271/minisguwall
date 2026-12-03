@@ -32,8 +32,8 @@ SEO_PAGES = [
         "path": "/ear-piercing.html",
         "category": "ear",
         "nav_label": "귀피어싱·귀테리어",
-        "title": "구월동 귀피어싱 · 귀테리어 전문 | 귓바퀴·이너컨츠·트라거스·사선 | 미니스 피어싱 구월점",
-        "description": "인천 구월동 로데오거리 미니스 피어싱 구월점의 맞춤 귀테리어 가이드. 귓볼, 귓바퀴(헬릭스), 이너컨츠, 아웃컨츠, 트라거스, 룩, 사선(인더스트리얼) 부위별 통증·회복기간과 실제 시술 포트폴리오를 확인하세요.",
+        "title": "구월동 귀피어싱·귀테리어 | 미니스 피어싱 구월점",
+        "description": "인천 구월동 미니스 피어싱 구월점 맞춤 귀테리어 가이드. 귓볼·귓바퀴·이너컨츠·트라거스·사선 통증·회복기간과 실제 시술 사진.",
         "keywords": "구월동 귀피어싱, 인천 귀테리어, 구월동 귀뚫는곳, 구월동 귓바퀴 피어싱, 구월동 이너컨츠, 구월동 트라거스, 인천 사선피어싱, 인더스트리얼 피어싱, 미니스 피어싱 구월점",
         "h1": "구월동 귀피어싱 &amp; 맞춤 귀테리어 가이드",
         "badge": "EAR CURATION &amp; PIERCING",
@@ -61,8 +61,8 @@ SEO_PAGES = [
         "path": "/body-piercing.html",
         "category": "body",
         "nav_label": "배꼽·바디피어싱",
-        "title": "인천 구월동 배꼽피어싱 · 더멀 · 바디피어싱 전문 | 미니스 피어싱 구월점",
-        "description": "인천 구월동 로데오거리 배꼽피어싱·더멀·쇄골·서페이스 바디피어싱 전문샵 미니스 피어싱 구월점. 체형에 맞춘 자연스러운 각도, 1회용 멸균 바늘, 알레르기 방지 소재로 안전하게 시술합니다.",
+        "title": "구월동 배꼽·더멀 바디피어싱 | 미니스 피어싱 구월점",
+        "description": "인천 구월동 배꼽피어싱·더멀·쇄골·서페이스 전문 미니스 피어싱 구월점. 1회용 멸균바늘과 체형 맞춤 각도로 안전하게 시술.",
         "keywords": "구월동 배꼽피어싱, 인천 배꼽피어싱, 인천 바디피어싱, 구월동 더멀피어싱, 쇄골 피어싱, 서페이스 피어싱, 배꼽 피어싱 관리, 미니스 피어싱 구월점",
         "h1": "인천 구월동 배꼽피어싱 &amp; 바디피어싱 전문",
         "badge": "BODY &amp; NAVEL PIERCING",
@@ -87,8 +87,8 @@ SEO_PAGES = [
         "path": "/face-piercing.html",
         "category": "face",
         "nav_label": "입술·셉텀·페이스",
-        "title": "인천 구월동 입술피어싱 · 셉텀 · 코 · 눈썹 피어싱 | 미니스 피어싱 구월점",
-        "description": "인천 구월동 입술피어싱(애슐리·메두사·달리아·스네이크바이트), 셉텀, 코, 눈썹, 혀 피어싱 전문 미니스 피어싱 구월점. 얼굴 비율에 맞는 정밀 위치 마킹과 철저한 멸균 시술을 제공합니다.",
+        "title": "구월동 입술·셉텀·코 피어싱 | 미니스 피어싱 구월점",
+        "description": "인천 구월동 입술(애슐리·메두사·달리아)·셉텀·코·눈썹 피어싱 전문 미니스 피어싱 구월점. 정밀 대칭 마킹과 1회용 멸균 시술.",
         "keywords": "구월동 입술피어싱, 인천 입술피어싱, 구월동 셉텀피어싱, 인천 코피어싱, 구월동 눈썹피어싱, 애슐리 피어싱, 메두사 피어싱, 달리아 피어싱, 미니스 피어싱 구월점",
         "h1": "인천 구월동 입술 · 셉텀 · 코 · 눈썹 페이스 피어싱",
         "badge": "FACE &amp; LIP PIERCING",
@@ -114,8 +114,8 @@ SEO_PAGES = [
         "path": "/aftercare.html",
         "category": None,
         "nav_label": "피어싱 관리법",
-        "title": "피어싱 관리법 · 회복기간 · 염증·살튀 대처 완벽 가이드 | 미니스 피어싱 구월점",
-        "description": "피어싱 뚫고 나서 관리법 총정리! 부위별 회복기간, 샤워·머리감기 요령, 염증·붓기·살튀(육아종) 예방법과 첫 교체 시기까지 인천 구월동 미니스 피어싱 전문가가 알려드립니다.",
+        "title": "피어싱 관리법·염증·살튀 가이드 | 미니스 피어싱",
+        "description": "피어싱 회복기간, 샤워·건조법, 염증·살튀 예방과 교체 시기까지 인천 구월동 미니스 피어싱 구월점 전문가가 정리한 사후관리 가이드.",
         "keywords": "피어싱 관리법, 피어싱 염증, 피어싱 살튀, 귀피어싱 회복기간, 피어싱 교체시기, 피어싱 소독, 구월동 피어싱, 미니스 피어싱 구월점",
         "h1": "피어싱 관리법 &amp; 염증·살튀 예방 완벽 가이드",
         "badge": "AFTERCARE &amp; HEALING GUIDE",
@@ -143,8 +143,8 @@ SEO_PAGES = [
         "path": "/price.html",
         "category": None,
         "nav_label": "시술·매장안내",
-        "title": "미니스 피어싱 구월점 시술 안내 · 14K 골드 · 멸균 시스템 · 오시는 길",
-        "description": "인천 남동구 구월동 로데오거리(큰 올리브영 맞은편) 미니스 피어싱 구월점 매장 안내. 매일 11:00~22:00 연중무휴, 1회용 멸균바늘 시술, 14K 골드·티타늄·써지컬 주얼리, 실시간 AI 가격 문의.",
+        "title": "시술·14K 골드·매장 안내 | 미니스 피어싱 구월점",
+        "description": "인천 구월동 로데오거리(큰 올리브영 맞은편) 매일 11~22시 운영. 1회용 멸균바늘, 14K 골드·티타늄 주얼리, AI 가격 상담.",
         "keywords": "미니스 피어싱 구월점, 구월동 피어싱 가격, 인천 피어싱 가격, 구월동 14K 피어싱, 구월동 로데오 피어싱, 인천 피어싱 잘하는곳, 구월동 피어싱 예약",
         "h1": "미니스 피어싱 구월점 시술·소재·매장 안내",
         "badge": "STUDIO INFO &amp; STERILIZATION",
@@ -943,8 +943,8 @@ def build_qr_hub_page():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="{CSP_META}">
-  <title>미니스 피어싱 구월점 | 리뷰 · AI 관리법 상담 · 인스타 원터치 안내</title>
-  <meta name="description" content="미니스 피어싱 구월점 방문 고객님 전용 링크 허브. 네이버 영수증 사진 리뷰, 24시간 AI 관리법·가격 상담, 피어싱 사후관리 가이드, 인스타그램, 길찾기 바로가기.">
+  <title>미니스 피어싱 구월점 | 리뷰·AI 상담·인스타 QR</title>
+  <meta name="description" content="미니스 피어싱 구월점 매장 전용 QR 허브. 네이버 리뷰, 24시간 AI 관리법·가격 상담, 사후관리 가이드, 인스타, 길찾기 바로가기.">
   <link rel="canonical" href="{SITE_URL}/qr.html">
   <meta name="google-site-verification" content="HJipTntAmk6uyXalRhxEqEDKy7qIDguujT1KbVTvGOA">
   <meta name="naver-site-verification" content="654cbfb017556157a6eae7b5e61bb55433f16418">

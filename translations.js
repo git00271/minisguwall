@@ -127,7 +127,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "인스타그램에서 원본 게시글 보기",
     footer_sub: "인천 구월동 피어싱 & 귀테리어 전문",
     footer_copy: "&copy; 2026 미니스 피어싱 구월점. All Rights Reserved. Designed for Premium Accessory & Piercing Boutique.",
-    footer_info: "대표번호: 0507-1339-5187 | 주소: 인천 남동구 성말로 10 1층 111호"
+    footer_info: "대표번호: 0507-1339-5187 | 주소: 인천 남동구 성말로 10 1층 111호",
+    ear_touch_select: "터치 선택 (Touch Select)",
+    footer_link_ear: "귀피어싱·귀테리어",
+    footer_link_body: "배꼽·바디피어싱",
+    footer_link_face: "입술·셉텀·페이스",
+    footer_link_aftercare: "피어싱 관리법",
+    footer_link_price: "시술·매장안내",
+    footer_link_qr: "리뷰·QR"
   },
   en: {
     nav_home: "Home",
@@ -256,7 +263,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "View Original Post on Instagram",
     footer_sub: "Piercing & Ear Styling Boutique in Guwol-dong",
     footer_copy: "&copy; 2026 Minis Piercing Guwol. All Rights Reserved. Designed for Premium Accessory & Piercing Boutique.",
-    footer_info: "Phone: 0507-1339-5187 | Address: Rm 111, Hyomyeong Plaza, 10, Seongmal-ro, Incheon"
+    footer_info: "Phone: 0507-1339-5187 | Address: Rm 111, Hyomyeong Plaza, 10, Seongmal-ro, Incheon",
+    ear_touch_select: "Tap to Select",
+    footer_link_ear: "Ear Curation",
+    footer_link_body: "Body & Navel",
+    footer_link_face: "Lip & Face",
+    footer_link_aftercare: "Aftercare",
+    footer_link_price: "Studio Info",
+    footer_link_qr: "Reviews & QR"
   },
   ja: {
     nav_home: "ホーム",
@@ -385,7 +399,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "Instagramでオリジナル投稿を見る",
     footer_sub: "仁川・九月洞 ピアッシング＆イヤーコーディネート専門",
     footer_copy: "&copy; 2026 ミニスピアッシング九月店. All Rights Reserved. Designed for Premium Accessory & Piercing Boutique.",
-    footer_info: "電話: 0507-1339-5187 | 住所: 仁川広域市南東区城末路 10 1階 111号"
+    footer_info: "電話: 0507-1339-5187 | 住所: 仁川広域市南東区城末路 10 1階 111号",
+    ear_touch_select: "タップして選択",
+    footer_link_ear: "耳・軟骨ピアス",
+    footer_link_body: "へそ・ボディ",
+    footer_link_face: "口・鼻・顔",
+    footer_link_aftercare: "アフターケア",
+    footer_link_price: "施術・店舗案内",
+    footer_link_qr: "レビュー・QR"
   },
   ru: {
     nav_home: "Главная",
@@ -514,7 +535,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "Посмотреть оригинал в Instagram",
     footer_sub: "Салон пирсинга и стилизации ушей в Куволь-доне, Инчхон",
     footer_copy: "&copy; 2026 Minis Piercing Guwol. Все права защищены. Разработано для премиум-салона пирсинга.",
-    footer_info: "Тел: 0507-1339-5187 | Адрес: Инчхон, Сонмаль-ро 10, Hyomyeong Plaza, 1 этаж, офис 111"
+    footer_info: "Тел: 0507-1339-5187 | Адрес: Инчхон, Сонмаль-ро 10, Hyomyeong Plaza, 1 этаж, офис 111",
+    ear_touch_select: "Нажмите для выбора",
+    footer_link_ear: "Пирсинг ушей",
+    footer_link_body: "Пупок и тело",
+    footer_link_face: "Губы и лицо",
+    footer_link_aftercare: "Уход после прокола",
+    footer_link_price: "О студии",
+    footer_link_qr: "Отзывы и QR"
   },
   ar: {
     nav_home: "الرئيسية",
@@ -643,7 +671,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "عرض المنشور الأصلي على إنستغرام",
     footer_sub: "صالون متخصص في الثقب وتنسيق مجوهرات الأذن في غوول-دونغ",
     footer_copy: "&copy; 2026 مينيس بيرسينغ غوول. جميع الحقوق محفوظة. صمم خصيصاً لصالون الثقب الفاخر.",
-    footer_info: "الهاتف: 0507-1339-5187 | العنوان: إنتشون، شارع سونغمال-رو 10، هيوميونغ بلازا، الطابق 1، مكتب 111"
+    footer_info: "الهاتف: 0507-1339-5187 | العنوان: إنتشون، شارع سونغمال-رو 10، هيوميونغ بلازا، الطابق 1، مكتب 111",
+    ear_touch_select: "المس للاختيار",
+    footer_link_ear: "ثقب الأذن",
+    footer_link_body: "ثقب السرة والجسم",
+    footer_link_face: "ثقب الشفاه والوجه",
+    footer_link_aftercare: "العناية بعد الثقب",
+    footer_link_price: "معلومات الصالون",
+    footer_link_qr: "التقييمات وQR"
   },
   zh: {
     nav_home: "首页",
@@ -772,7 +807,14 @@ const TRANSLATIONS = {
     modal_btn_insta: "在Instagram中查看原始帖子",
     footer_sub: "仁川九月洞专业穿刺及耳饰搭配设计店",
     footer_copy: "&copy; 2026 Minis Piercing 九月店. All Rights Reserved. Designed for Premium Accessory & Piercing Boutique.",
-    footer_info: "咨询电话: 0507-1339-5187 | 门店地址: 仁川广域市南东区城末路10 孝明广场1楼111号"
+    footer_info: "咨询电话: 0507-1339-5187 | 门店地址: 仁川广域市南东区城末路10 孝明广场1楼111号",
+    ear_touch_select: "点击选择部位",
+    footer_link_ear: "耳骨与耳饰搭配",
+    footer_link_body: "脐环与身体穿孔",
+    footer_link_face: "唇钉与面部穿孔",
+    footer_link_aftercare: "术后护理指南",
+    footer_link_price: "门店与项目介绍",
+    footer_link_qr: "评价与二维码"
   }
 };
 window.TRANSLATIONS = TRANSLATIONS;

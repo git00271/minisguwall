@@ -39,14 +39,32 @@ html {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   background-image: 
     radial-gradient(circle at 10% 20%, rgba(156, 39, 176, 0.08) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(255, 42, 122, 0.08) 0%, transparent 40%);
   background-attachment: fixed;
+}
+
+/* Prevent horizontal overflow from glow blobs & ensure JA/ZH wrap cleanly */
+section, footer, .hero-visual {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.hero-content {
+  min-width: 0;
+  max-width: 100%;
+}
+html[lang="ja"] *,
+html[lang="zh"] * {
+  word-break: normal !important;
+  overflow-wrap: anywhere;
 }
 
 /* Scrollbar */
@@ -1066,7 +1084,7 @@ section {
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 2000;
+  z-index: 10050;
   background: rgba(7, 7, 8, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
