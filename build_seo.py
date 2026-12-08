@@ -37,7 +37,7 @@ SEO_PAGES = [
         "keywords": "구월동 귀피어싱, 인천 귀테리어, 구월동 귀뚫는곳, 구월동 귓바퀴 피어싱, 구월동 이너컨츠, 구월동 트라거스, 인천 사선피어싱, 인더스트리얼 피어싱, 미니스 피어싱 구월점",
         "h1": "구월동 귀피어싱 &amp; 맞춤 귀테리어 가이드",
         "badge": "EAR CURATION &amp; PIERCING",
-        "intro": "인천 구월동 로데오거리(큰 올리브영 맞은편) <strong>미니스 피어싱 구월점</strong>에서는 고객님의 귀 연골 형태와 페이스 라인을 정밀하게 진단하여, 통증은 최소화하고 밸런스는 극대화하는 1:1 맞춤 귀테리어를 제안합니다. 모든 시술은 <strong>1회용 멸균 바늘</strong>과 UV·알코올 이중 소독 시스템으로 안전하게 진행됩니다.",
+        "intro": "인천 구월동 로데오거리(큰 올리브영 맞은편) <strong>미니스 피어싱 구월점</strong>에서는 고객님의 귀 연골 형태와 페이스 라인을 정밀하게 진단하여, 1:1 맞춤 귀테리어를 제안합니다. 시술에는 <strong>일회용 멸균 바늘</strong>을 사용하며, 시술 후 관리 방법을 안내합니다.",
         "table_title": "인기 귀 피어싱 부위별 회복 기간 &amp; 통증 지수",
         "table_rows": [
             ("귓볼 (Lobe)", "4 ~ 6주", "★☆☆☆☆ (1/5)", "피어싱 입문자 추천, 멀티 귓볼·링·스터드 자유 연출"),
@@ -117,7 +117,7 @@ SEO_PAGES = [
         "title": "피어싱 관리법·염증·살튀 가이드 | 미니스 피어싱",
         "description": "피어싱 회복기간, 샤워·건조법, 염증·살튀 예방과 교체 시기까지 인천 구월동 미니스 피어싱 구월점 전문가가 정리한 사후관리 가이드.",
         "keywords": "피어싱 관리법, 피어싱 염증, 피어싱 살튀, 귀피어싱 회복기간, 피어싱 교체시기, 피어싱 소독, 구월동 피어싱, 미니스 피어싱 구월점",
-        "h1": "피어싱 관리법 &amp; 염증·살튀 예방 완벽 가이드",
+        "h1": "피어싱 사후관리 및 이상 증상 안내",
         "badge": "AFTERCARE &amp; HEALING GUIDE",
         "intro": "예쁜 피어싱을 오래 유지하는 비결의 50%는 정밀한 시술, 나머지 50%는 <strong>올바른 사후 관리</strong>입니다. 미니스 피어싱 구월점의 수많은 시술 경험을 바탕으로, 처음 피어싱하시는 분도 쉽게 따라 할 수 있는 핵심 관리 수칙을 정리했습니다.",
         "table_title": "시술 후 시기별 관리 &amp; 교체 타임라인",
@@ -127,14 +127,14 @@ SEO_PAGES = [
             ("4주 ~ 6주 (귓볼)", "1차 교체 가능", "통증·진물 없을 때", "매장 방문해 안전한 바길이 다운사이징 및 디자인 교체"),
             ("2 ~ 3개월 (연골)", "연골 안정화", "충분한 회복 권장", "귓바퀴·이너컨츠·트라거스 등 연골은 안정 후 링 교체 추천"),
         ],
-        "tips_title": "염증·살튀(육아종)를 막는 6가지 절대 수칙",
+        "tips_title": "피어싱 사후관리 수칙 6가지",
         "tips": [
             "<strong>1. 절대 손으로 만지거나 돌리지 마세요</strong>: 예전 방식처럼 피어싱을 억지로 돌리면 아물던 내부 상처가 다시 찢어져 염증과 살튀의 가장 큰 원인이 됩니다.",
             "<strong>2. 샤워 후에는 반드시 찬바람으로 바짝 말리기</strong>: 물기가 남아 습해지면 세균이 번식하기 쉽습니다. 씻은 직후 드라이어 찬바람으로 30초 이상 건조해 주세요.",
             "<strong>3. 과도한 알코올·과산화수소 사용 금지</strong>: 매일 강한 소독약을 바르면 정상 재생 세포까지 자극됩니다. 흐르는 미온수나 멸균 생리식염수로 부드럽게 세정하세요.",
             "<strong>4. 시술 부위 쪽으로 눌려 자지 않기</strong>: 수면 중 압박이 지속되면 피어싱 각도가 틀어지거나 살튀가 올라옵니다. 도넛 베개(목베개)를 활용하면 매우 효과적입니다.",
             "<strong>5. 초기 음주·흡연·사우나·찜질방 1주일 자제</strong>: 혈류 확장과 열기는 붓기와 염증을 악화시킵니다.",
-            "<strong>6. 붓기가 심하거나 이상 증상이 생기면 즉시 상담</strong>: 바가 너무 짧아 살을 파고들면 즉시 긴 바로 교체해야 합니다. 24시간 AI 매니저 또는 매장으로 바로 문의해 주세요.",
+            "<strong>6. 감염이 의심되면:</strong> 붓기·열감·통증이 심해지거나 고름, 발열·오한이 있으면 AI나 매장의 답변을 기다리지 말고 바로 의료기관에 문의해 주세요. 주얼리가 피부 속에 파묻히는 경우에도 직접 빼거나 교체하지 말고 의료기관에 문의해 주세요. <a href='https://www.nhs.uk/conditions/infected-piercings/'>감염 의심 증상 안내(NHS)</a>",
         ],
         "service_name": "피어싱 사후 관리 및 교체 케어 서비스",
     },
@@ -154,7 +154,7 @@ SEO_PAGES = [
             ("써지컬 스틸 (316L)", "의료용 스테인리스", "합리적·다양한 디자인", "가장 대중적인 기본 시술 및 데일리 스타일링 추천"),
             ("티타늄 (Titanium)", "초경량·저자극", "알레르기 안심 소재", "금속 알레르기가 민감하거나 연골·바디 초기 시술에 추천"),
             ("14K 골드 피어싱", "정품 골드 라인", "변색 없는 고급 광택", "오래 착용해도 변색 없는 프리미엄 데일리·선물용 귀테리어"),
-            ("위생 · 멸균 시스템", "1회용 멸균 바늘", "UV·알코올 이중 소독", "모든 고객 앞 새 1회용 바늘 개봉 및 철저한 기구 멸균 관리"),
+            ("시술 위생 안내", "1회용 멸균 바늘", "위생 관리 절차 안내", "기구와 주얼리의 위생 관리 방법은 시술 전 문의해 주세요."),
         ],
         "tips_title": "방문 전 자주 묻는 질문 &amp; 오시는 길",
         "tips": [
@@ -598,7 +598,7 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "keywords": "Incheon piercing, Guwol-dong piercing, Songdo piercing, piercing shop Korea, ear curation Incheon, belly piercing Incheon, septum piercing Incheon, 14K gold piercing Korea, Minis Piercing Guwol",
             "badge": "INCHEON PREMIER PIERCING STUDIO",
             "h1": "Minis Piercing Guwol — Incheon Piercing &amp; Ear Curation",
-            "intro": "Looking for a clean, foreigner-friendly piercing shop in <strong>Incheon (Guwol-dong Rodeo, easy access from Songdo, Bupyeong &amp; Incheon Airport)</strong>? <strong>Minis Piercing Guwol</strong> uses 100% single-use sterile needles, UV-C + medical alcohol sterilization, and hypoallergenic <strong>14K Gold, Titanium &amp; 316L Surgical Steel</strong>. Open daily 11:00–22:00, walk-ins welcome!",
+            "intro": "Looking for a clean, foreigner-friendly piercing shop in <strong>Incheon (Guwol-dong Rodeo, easy access from Songdo, Bupyeong &amp; Incheon Airport)</strong>? <strong>Minis Piercing Guwol</strong> uses single-use sterile needles and offers <strong>14K Gold, Titanium &amp; 316L Surgical Steel</strong>. Open daily 11:00–22:00, walk-ins welcome!",
             "cta_home": "Full Portfolio &amp; 24/7 AI Chat",
             "cta_call": "Call 0507-1339-5187",
             "services_title": "Popular Piercing Services &amp; Healing Guide",
@@ -627,7 +627,7 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "keywords": "пирсинг Инчхон, пирсинг Корея, пирсинг Гувольдон, пирсинг Хамбак, прокол ушей Инчхон, пирсинг пупка Инчхон, пирсинг губы Инчхон, септум Инчхон, Minis Piercing",
             "badge": "ПИРСИНГ В ИНЧХОНЕ • MINIS GUWOL",
             "h1": "Профессиональный пирсинг в Инчхоне — Minis Piercing Guwol",
-            "intro": "Ищете стерильную и стильную студию пирсинга в <strong>Инчхоне (район Гувольдон Родео, удобно добираться из Хамбака, Сондо и Бупёна)</strong>? В <strong>Minis Piercing Guwol</strong> мы работаем исключительно <strong>одноразовыми стерильными иглами</strong>, используем УФ-стерилизацию и украшения из <strong>титана, золота 14K и хирургической стали 316L</strong>. Работаем ежедневно с 11:00 до 22:00!",
+            "intro": "Ищете стильную студию пирсинга в <strong>Инчхоне (район Гувольдон Родео, удобно добираться из Хамбака, Сондо и Бупёна)</strong>? В <strong>Minis Piercing Guwol</strong> мы работаем исключительно <strong>одноразовыми стерильными иглами</strong>, предлагаем украшения из <strong>титана, золота 14K и хирургической стали 316L</strong>. Работаем ежедневно с 11:00 до 22:00!",
             "cta_home": "Портфолио и 24/7 AI-чат",
             "cta_call": "Позвонить 0507-1339-5187",
             "services_title": "Популярные виды пирсинга и сроки заживления",
@@ -656,7 +656,7 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "keywords": "仁川 ピアス, 韓国 ピアッシング, 九月洞 ピアス, 仁川空港 ピアス, 軟骨ピアス 韓国, ヘリックス, インナーコンク, へそピアス 韓国, ミニスピアッシング九月店",
             "badge": "INCHEON PIERCING STUDIO • 日本語ガイド",
             "h1": "仁川・九月洞ピアッシング＆カスタム耳コーデ専門 — ミニスピアッシング九月店",
-            "intro": "韓国・<strong>仁川（九月洞ロデオ通り／松島・仁川空港エリアからアクセス良好）</strong>で安心・衛生的なピアスショップをお探しですか？<strong>ミニスピアッシング九月店</strong>では、100%<strong>使い捨て滅菌ニードル</strong>とUV消毒、アレルギーに配慮した<strong>14Kゴールド・チタン・316Lサージカルスチール</strong>を取り揃えています。毎日11:00〜22:00、予約なし当日施術も歓迎です！",
+            "intro": "韓国・<strong>仁川（九月洞ロデオ通り／松島・仁川空港エリアからアクセス良好）</strong>で安心・衛生的なピアスショップをお探しですか？<strong>ミニスピアッシング九月店</strong>では、<strong>使い捨ての滅菌済み針</strong>を使用し、<strong>14Kゴールド・チタン・316Lサージカルスチール</strong>を取り揃えています。毎日11:00〜22:00、予約なし当日施術も歓迎です！",
             "cta_home": "ポートフォリオ＆24時間AI相談",
             "cta_call": "電話 0507-1339-5187",
             "services_title": "人気ピアッシング部位＆ケア期間ガイド",
@@ -681,12 +681,12 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "path": "/ar-incheon-piercing.html",
             "lang": "ar",
             "dir": "rtl",
-            "title": "مينيس بيرسينغ إنتشون — صالون ثقب الأذن والجسم في كوريا (ذهب 14K وتيتانيوم معقم)",
+            "title": "مينيس بيرسينغ إنتشون — صالون ثقب الأذن والجسم في كوريا (ذهب 14K وتيتانيوم)",
             "description": "صالون مينيس بيرسينغ غوول في إنتشون (كوريا الجنوبية). إبر معقمة للاستخدام الفردي، ذهب 14 قيراط وتيتانيوم طبي، تنسيق ثقب الأذن، السرة، الشفاه والأنف يومياً من 11:00 إلى 22:00.",
             "keywords": "ثقب الأذن إنتشون, بيرسينغ كوريا, ثقب السرة كوريا, ثقب الغضروف, ذهب 14 قيراط, Minis Piercing Incheon",
-            "badge": "صالون ثقب معقم في إنتشون • كوريا",
+            "badge": "صالون ثقب في إنتشون • كوريا",
             "h1": "مينيس بيرسينغ غوول — ثقب الأذن والجسم الاحترافي في إنتشون",
-            "intro": "هل تبحث عن صالون ثقب نظيف وموثوق في <strong>إنتشون (شارع غوول دونغ روديو، قريب من سونغدو ومطار إنتشون)</strong>؟ في <strong>مينيس بيرسينغ غوول</strong> نستخدم <strong>إبراً معقمة للاستخدام مرة واحدة 100%</strong> مع تعقيم بالأشعة فوق البنفسجية ومجوهرات <strong>ذهب 14 قيراط وتيتانيوم وفولاذ جراحي</strong>. مفتوح يومياً 11:00 – 22:00.",
+            "intro": "هل تبحث عن صالون ثقب نظيف وموثوق في <strong>إنتشون (شارع غوول دونغ روديو، قريب من سونغدو ومطار إنتشون)</strong>؟ في <strong>مينيس بيرسينغ غوول</strong> نستخدم <strong>إبرًا معقمة أحادية الاستخدام</strong> ونقدم حُليًّا من <strong>ذهب 14 قيراط وتيتانيوم وفولاذ جراحي</strong>. مفتوح يومياً 11:00 – 22:00.",
             "cta_home": "معرض الأعمال والاستشارة الذكية 24/7",
             "cta_call": "اتصل 0507-1339-5187",
             "services_title": "خدمات الثقب الشائعة وفترات الشفاء",
@@ -712,11 +712,11 @@ def build_intl_seo_pages(synced_posts, today_iso):
             "lang": "zh-Hans",
             "data_lang": "zh",
             "title": "韩国仁川九月洞专业穿孔店 — Minis Piercing（耳饰搭配·肚脐·唇钉·14K金）",
-            "description": "韩国仁川九月洞罗德奥街 Minis Piercing 专业穿孔店（近松岛、仁川机场）。100%一次性无菌针头、UV消毒、14K纯金/钛金定制耳饰搭配、耳骨·工业对穿·肚脐·唇钉当天穿孔，每日11:00-22:00营业。",
+            "description": "韩国仁川九月洞罗德奥街 Minis Piercing 专业穿孔店（近松岛、仁川机场）。一次性无菌针具、14K纯金/钛金定制耳饰搭配、耳骨·工业对穿·肚脐·唇钉当天穿孔，每日11:00-22:00营业。",
             "keywords": "仁川穿孔, 韩国打耳洞, 仁川打耳洞, 九月洞穿孔, 韩国耳饰搭配, 肚脐穿孔 仁川, 唇钉 仁川, 14K金穿孔, Minis Piercing",
             "badge": "韩国仁川专业无菌穿孔工作室",
             "h1": "韩国仁川九月洞专业穿孔 &amp; 定制耳饰搭配 — Minis Piercing",
-            "intro": "想在<strong>韩国仁川（九月洞罗德奥街，近松岛与仁川机场）</strong>找一家卫生又高级的穿孔店吗？<strong>Minis Piercing 九月店</strong>坚持100%使用<strong>一次性无菌穿孔针</strong>与UV紫外线消毒，提供防过敏<strong>14K纯金、医用钛金及316L医用钢</strong>饰品。每日11:00–22:00营业，支持当天到店穿孔！",
+            "intro": "想在<strong>韩国仁川（九月洞罗德奥街，近松岛与仁川机场）</strong>找一家卫生又高级的穿孔店吗？<strong>Minis Piercing 九月店</strong>使用<strong>一次性无菌穿孔针</strong>，提供<strong>14K纯金、医用钛金及316L医用钢</strong>饰品。每日11:00–22:00营业，支持当天到店穿孔！",
             "cta_home": "查看作品集 &amp; 24小时AI咨询",
             "cta_call": "电话 0507-1339-5187",
             "services_title": "热门穿孔部位与恢复周期指南",
@@ -1014,16 +1014,16 @@ def build_qr_hub_page():
     <a href="/?openChat=1" class="hub-btn primary">
       <div class="hub-icon"><i class="fa-solid fa-robot"></i></div>
       <div class="hub-txt">
-        <strong>24시간 AI 관리법 · 붓기 · 가격 상담</strong>
-        <span>시술 후 궁금한 점을 언제든 1초 만에 물어보세요</span>
+        <strong>24시간 AI 기본 관리법 · 가격 안내</strong>
+        <span>일반 문의용입니다. 감염이 의심되면 AI 답변을 기다리지 말고 바로 의료기관에 문의해 주세요.</span>
       </div>
     </a>
 
     <a href="/aftercare.html" class="hub-btn">
       <div class="hub-icon"><i class="fa-solid fa-heart-pulse"></i></div>
       <div class="hub-txt">
-        <strong>피어싱 관리법 · 염증/살튀 예방 가이드</strong>
-        <span>샤워·드라이어 건조·교체 시기 핵심 수칙</span>
+        <strong>피어싱 관리법 · 진료가 필요한 증상</strong>
+        <span>일상 관리, 교체 시기와 이상 증상 안내</span>
       </div>
     </a>
 

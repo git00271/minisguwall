@@ -9,7 +9,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "예약·문의",
     
     hero_title: "나만의 스타일을 찾다,<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "인천 구월동 로데오거리의 피어싱 전문샵, <strong>미니스 피어싱 구월점</strong>입니다. 페이스 라인과 귀 모양에 최적화된 맞춤형 귀테리어와 100% 위생 멸균 시술로 당신만의 유니크한 무드를 완성해 드립니다.",
+    hero_sub: "인천 구월동 로데오거리의 피어싱 전문샵, <strong>미니스 피어싱 구월점</strong>입니다. 얼굴형과 귀 모양에 맞춰 나만의 귀테리어를 제안해 드립니다.",
     hero_btn_gallery: "인스타 갤러리",
     hero_btn_guide: "시술 가이드",
     hero_badge: "미니스 구월점 실시간 셋팅",
@@ -17,7 +17,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "페이스 라인과 귀 모양에 최적화된 맞춤형 귀테리어 디자인",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "100% 위생 멸균 시술 및 안전한 피어싱 케어 서비스",
+    hero_col2_desc: "일회용 멸균 바늘 사용 및 시술 후 관리 안내",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -25,12 +25,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "인천 구월동 효명프라자 1층",
     
-    concept_title1: "철저한 위생 소독",
-    concept_desc1: "1회용 시술 바늘 즉시 폐기 및 UV 자외선 소독기 가동과 상시 알코올 소독을 통해 위생을 철저하게 보장합니다.",
+    concept_title1: "시술 위생 안내",
+    concept_desc1: "시술에는 일회용 멸균 바늘을 사용합니다. 시술 전 위생 관리 절차를 안내해 드립니다.",
     concept_title2: "개인 맞춤형 디자인",
     concept_desc2: "개인마다 다른 귀 모양, 페이스 라인, 연골의 두께와 각도를 세심하게 분석하여 가장 돋보이는 위치에 시술해 드립니다.",
     concept_title3: "체계적인 사후 관리",
-    concept_desc3: "시술이 끝이 아닙니다. 붓기 진행 상황에 따른 바길이 교체 케어 및 소독 안내 등 염증 없는 관리를 책임집니다.",
+    concept_desc3: "시술 후 부위별 관리 방법과 회복 상태에 따른 바 길이 점검 시점을 안내합니다.",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "피어싱 부위별 가이드",
@@ -52,7 +52,7 @@ const TRANSLATIONS = {
     ai_chat_send: "전송",
     ai_welcome_title: "미니스 AI 매니저예요!",
     ai_welcome_desc: "피어싱 가격은 물론, 위치 및 관리법까지 편하게 물어보세요 ✨",
-    ai_disclaimer: "🤖 본 채팅은 <strong>AI 자동 상담</strong>으로 실제 매장 가격·재고·시술 가능 여부와 다를 수 있습니다. 정확한 상담 및 예약은 인스타그램 DM으로 문의해 주세요.",
+    ai_disclaimer: "🤖 본 채팅은 <strong>AI 자동 상담</strong>으로 실제 매장 가격·재고·시술 가능 여부와 다를 수 있습니다. 정확한 상담 및 예약은 인스타그램 DM으로 문의해 주세요.<br><strong>감염이 의심되면:</strong> 붓기·열감·통증이 심해지거나 고름, 발열·오한이 있으면 AI나 매장의 답변을 기다리지 말고 바로 의료기관에 문의해 주세요.",
     ai_dm_cta: "📩 인스타 DM으로 정확히 상담하기 (@guwall.minis)",
     ai_error_msg: "앗, 잠시 연결이 원활하지 않아요 😅 정확한 상담은 인스타그램 DM(@guwall.minis)으로 문의해 주세요!",
     
@@ -72,12 +72,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "안전한 시술 & 케어 가이드",
-    safety_desc: "미니스 피어싱 구월점은 최고의 위생 기준과 철저한 안전 수칙을 완벽하게 준수합니다.",
+    safety_desc: "시술 전 위생 관리 절차와 시술 후 관리 방법을 안내합니다.",
     
-    safety_card_title1: "1회용 시술 바늘 및 일체 도구 즉시 폐기",
-    safety_card_desc1: "시술에 사용되는 모든 바늘은 100% 멸균 일회용 제품이며, 개봉 과정을 직접 보여드리고 사용 후 즉시 의료용 폐기물로 분리 파기합니다.",
-    safety_card_title2: "전문 UV 자외선 소독기 및 상시 알코올 소독",
-    safety_card_desc2: "시술에 사용하는 모든 금속 도구와 주얼리는 UV 자외선 소독기 배치 및 상시 정밀 알코올 소독을 통해 유해 세균을 100% 차단합니다.",
+    safety_card_title1: "일회용 멸균 바늘",
+    safety_card_desc1: "시술에는 일회용 멸균 바늘을 사용하며, 사용한 바늘은 재사용하지 않습니다.",
+    safety_card_title2: "기구와 주얼리 위생 안내",
+    safety_card_desc2: "시술에 사용하는 기구와 주얼리의 위생 관리 절차가 궁금하시면 시술 전에 문의해 주세요.",
     safety_card_title3: "개인 맞춤형 디자인 설계",
     safety_card_desc3: "페이스 라인, 연골 구조, 피부 조직 두께를 파악하고 붓기 예측 범위까지 고려하여 통증은 낮추고 안정적인 각도로 시술을 진행합니다.",
     
@@ -86,6 +86,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>물기 완벽 건조:</strong> 세안이나 샤워 후 시술 부위를 찬바람(드라이어)으로 보송하게 말려 주어야 덧나지 않습니다.",
     care_item3: "<strong>음주 및 사우나 자제:</strong> 시술 후 최소 1~2주일 동안은 혈관을 확장해 염증을 유발하는 음주, 사우나, 찜질방, 수영장 방문을 피하세요.",
     care_item4: "<strong>바 길이 교체:</strong> 시술 약 2~4주 후 붓기가 빠지는 시점에 매장을 방문하여 내 귀에 맞는 바 길이(짧은 바)로 무상 체크 및 교체를 권장합니다.",
+    care_item5: "<strong>감염이 의심되면:</strong> 붓기·열감·통증이 심해지거나 고름, 발열·오한이 있으면 AI나 매장의 답변을 기다리지 말고 바로 의료기관에 문의해 주세요.",
     
     location_sub: "Find Us & Booking",
     location_title: "매장 안내 & 실시간 문의",
@@ -145,7 +146,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "Booking",
     
     hero_title: "Find Your Edge,<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "Welcome to <strong>Minis Piercing Guwol</strong>, a premium piercing boutique in Guwol-dong Rodeo Street, Incheon. We specialize in custom ear curations tailored to your facial lines and sterile piercing procedures.",
+    hero_sub: "Welcome to <strong>Minis Piercing Guwol</strong> on Guwol-dong Rodeo Street in Incheon. We help you choose an ear styling that suits the shape of your face and ears.",
     hero_btn_gallery: "Instagram Gallery",
     hero_btn_guide: "Piercing Guide",
     hero_badge: "Minis Guwol Real-time Styling",
@@ -153,7 +154,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "Custom ear curation designs optimized for facial lines and ear shapes",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "100% sterile single-use needle procedures and safe aftercare",
+    hero_col2_desc: "Single-use sterile needles and aftercare guidance",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -161,12 +162,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "1F, Hyomyeong Plaza, Guwol-dong, Incheon",
     
-    concept_title1: "Thorough Hygiene Sterilization",
-    concept_desc1: "We guarantee thorough hygiene by immediately disposing of single-use needles and running UV sterilizers and real-time alcohol disinfection constantly.",
+    concept_title1: "Hygiene information",
+    concept_desc1: "We use single-use sterile needles and explain our hygiene procedures before piercing.",
     concept_title2: "Custom Curation Design",
     concept_desc2: "We carefully analyze your ear shape, facial line, and cartilage thickness to find the most flattering locations.",
     concept_title3: "Systemic Aftercare",
-    concept_desc3: "Caring doesn't end after piercing. We manage swelling, recommend shorter bars, and guide you through disinfection.",
+    concept_desc3: "We explain how to care for each piercing and when to have the bar length checked as it heals.",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "Ear Placement Guide",
@@ -188,7 +189,7 @@ const TRANSLATIONS = {
     ai_chat_send: "Send",
     ai_welcome_title: "Minis AI Manager Here!",
     ai_welcome_desc: "Feel free to ask about pricing, placement, or aftercare tips ✨",
-    ai_disclaimer: "🤖 This is an <strong>AI automated chat</strong> and answers may differ from actual in-store prices or availability. For accurate consultation &amp; booking, please contact us via Instagram DM.",
+    ai_disclaimer: "🤖 This is an <strong>AI automated chat</strong> and answers may differ from actual in-store prices or availability. For accurate consultation &amp; booking, please contact us via Instagram DM.<br><strong>If you suspect an infection:</strong> If swelling, heat or pain worsens, or you notice pus, fever or chills, seek medical care promptly. Do not wait for the AI or the shop to reply.",
     ai_dm_cta: "📩 Exact Consultation via Instagram DM (@guwall.minis)",
     ai_error_msg: "Sorry, connection is temporarily unstable 😅 Please contact us via Instagram DM (@guwall.minis) for accurate consultation!",
     
@@ -208,12 +209,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "Safe Procedure & Care Guide",
-    safety_desc: "Minis Piercing Guwol strictly follows the highest hygiene standards and safety protocols.",
+    safety_desc: "We explain our hygiene procedures before piercing and how to care for your piercing afterwards.",
     
-    safety_card_title1: "Immediate Disposal of Single-Use Needles",
-    safety_card_desc1: "Every needle used is a 100% sterile, single-use product, unpacked right in front of you and disposed of immediately.",
-    safety_card_title2: "Professional UV Sterilizer & Constant Alcohol Disinfection",
-    safety_card_desc2: "All metallic instruments and jewelry used in procedures are placed in UV sterilizers and undergo strict alcohol disinfection to completely eliminate harmful bacteria.",
+    safety_card_title1: "Single-use sterile needles",
+    safety_card_desc1: "We use sterile needles intended for a single piercing and do not reuse them.",
+    safety_card_title2: "Tool and jewelry hygiene",
+    safety_card_desc2: "If you have questions about how tools and jewelry are prepared, please ask before your piercing.",
     safety_card_title3: "Personalized Angle Design",
     safety_card_desc3: "We assess your anatomy, tissue thickness, and potential swelling to pierce at the safest, most stable angle.",
     
@@ -222,6 +223,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>Keep It Dry:</strong> After washing or showering, dry the pierced area thoroughly using a hair dryer on a cool setting.",
     care_item3: "<strong>No Alcohol & Saunas:</strong> Avoid alcohol, saunas, hot baths, and swimming pools for at least 1-2 weeks to prevent inflammation.",
     care_item4: "<strong>Bar Downsizing:</strong> Visit us in 2-4 weeks when the swelling drops to downsize your bar for comfortable healing.",
+    care_item5: "<strong>If you suspect an infection:</strong> If swelling, heat or pain worsens, or you notice pus, fever or chills, seek medical care promptly. Do not wait for the AI or the shop to reply.",
     
     location_sub: "Find Us & Booking",
     location_title: "Location & Inquiry",
@@ -281,7 +283,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "予約 / 問合せ",
     
     hero_title: "自分だけのスタイルを探す、<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "仁川・九月洞（クウォルドン）ロデオ通りにあるピアッシング専門店、<strong>ミニスピアッシング九月店</strong>です。フェイスラインや耳の形に最適化されたカスタムイヤーコーディネートと、100%衛生的な滅菌施術で、あなただけのスタイルを完成させます。",
+    hero_sub: "仁川・九月洞ロデオ通りのピアス専門店、<strong>ミニスピアッシング九月店</strong>です。顔立ちと耳の形に合わせたコーディネートをご提案します。",
     hero_btn_gallery: "インスタギャラリー",
     hero_btn_guide: "施術ガイド",
     hero_badge: "ミニス九月店リアルタイムコーデ",
@@ -289,7 +291,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "フェイスラインや耳の形に合わせたカスタムイヤーデザイン",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "100%滅菌使い捨てニードル施術＆安心のアフターケア",
+    hero_col2_desc: "使い捨ての滅菌済み針とアフターケアのご案内",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -297,12 +299,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "仁川 九月洞 孝明プラザ1階",
     
-    concept_title1: "徹底した衛生消毒",
-    concept_desc1: "使い捨て施術針の即時廃棄と、UV紫外線消毒器およびリアルタイムのアルコール消毒を常時稼働し、徹底した衛生管理を保証します。",
+    concept_title1: "施術時の衛生管理",
+    concept_desc1: "使い捨ての滅菌済み針を使用し、施術前に衛生管理の手順をご案内します。",
     concept_title2: "個人カスタムデザイン",
     concept_desc2: "一人ひとり異なる耳の形、フェイスライン、軟骨の厚みや角度を細かく分析し、最も美しく映える位置に施術します。",
     concept_title3: "徹底したアフターケア",
-    concept_desc3: "施術して終わりではありません。腫れの進行具合に応じた接続バーの交換や消毒案内など、トラブルのないケアを提供します。",
+    concept_desc3: "部位ごとのケア方法と、回復状態に応じたバーの長さの確認時期をご案内します。",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "部位別ピアスガイド",
@@ -324,7 +326,7 @@ const TRANSLATIONS = {
     ai_chat_send: "送信",
     ai_welcome_title: "ミニス AIマネージャーです！",
     ai_welcome_desc: "料金、位置、アフターケアまで何でもお気軽にお聞きください ✨",
-    ai_disclaimer: "🤖 本チャットは<strong>AI自動応答</strong>のため、実際の店舗料金・在庫・施術可否と異なる場合があります。正確なご相談・ご予約はInstagram DMよりお問い合わせください。",
+    ai_disclaimer: "🤖 本チャットは<strong>AI自動応答</strong>のため、実際の店舗料金・在庫・施術可否と異なる場合があります。正確なご相談・ご予約はInstagram DMよりお問い合わせください。<br><strong>感染が疑われるとき：</strong> 腫れ・熱感・痛みが強くなったり、膿・発熱・悪寒が出たりした場合は、AIや店舗の返事を待たず、すぐに医療機関に相談してください。",
     ai_dm_cta: "📩 正確なご相談はInstagram DMへ (@guwall.minis)",
     ai_error_msg: "接続が一時的に不安定です 😅 正確なご相談はInstagram DM(@guwall.minis)までお願いいたします！",
     
@@ -344,12 +346,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "安全施術＆アフターケア",
-    safety_desc: "ミニスピアッシング九月店は、最高水準の衛生管理と安全管理基準を厳格に遵守しています。",
+    safety_desc: "施術前に衛生管理の手順と施術後のケア方法をご案内します。",
     
-    safety_card_title1: "使い捨ての施術針と器具の即時廃棄",
-    safety_card_desc1: "使用する針は100%滅菌済みの使い捨て品で、お客様の目の前で開封し、使用後は直ちに医療廃棄物として廃棄します。",
-    safety_card_title2: "専門UV紫外線消毒器＆常時アルコール消毒",
-    safety_card_desc2: "施術に使用するすべての金属器具とジュエリーは、UV紫外線消毒器への配置と常時の精密アルコール消毒を通じて、有害細菌を100%遮断します。",
+    safety_card_title1: "使い捨ての滅菌済み針",
+    safety_card_desc1: "施術には滅菌済みの使い捨て針を使用し、再使用しません。",
+    safety_card_title2: "器具とジュエリーの衛生管理",
+    safety_card_desc2: "器具やジュエリーの衛生管理方法については、施術前にスタッフへお尋ねください。",
     safety_card_title3: "個人に合わせたアングル設計",
     safety_card_desc3: "骨格、軟骨の構造、皮膚の厚みを考慮し、腫れる範囲も計算した上で、最も安定した角度で施術を行います。",
     
@@ -358,6 +360,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>乾燥を徹底する:</strong> 洗顔や入浴後は、ドライヤーの冷風で施術部位をしっかり乾かして湿気を防ぎます。",
     care_item3: "<strong>飲酒やサウナを控える:</strong> 施術後1〜2週間は、血流を促して炎症の原因となる飲酒、サウナ、長風呂、プールの使用を避けてください。",
     care_item4: "<strong>バーのダウンサイズ:</strong> 施術後約2〜4週間で腫れが引いたタイミングでご来店いただき、耳に合わせた短いバーへ無料交換することをお勧めします。",
+    care_item5: "<strong>感染が疑われるとき：</strong> 腫れ・熱感・痛みが強くなったり、膿・発熱・悪寒が出たりした場合は、AIや店舗の返事を待たず、すぐに医療機関に相談してください。",
     
     location_sub: "Find Us & Booking",
     location_title: "アクセス＆お問い合わせ",
@@ -417,7 +420,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "Запись",
     
     hero_title: "Найдите свой стиль,<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "Добро пожаловать в <strong>Minis Piercing Guwol</strong>, специализированный салон пирсинга на улице Родео в районе Куволь-дон, Инчхон. Мы предлагаем индивидуальный подбор украшений под форму ваших ушей и 100% стерильный пирсинг.",
+    hero_sub: "<strong>Minis Piercing Guwol</strong> — студия пирсинга на Родео-стрит в районе Куволь-дон, Инчхон. Подберём украшения с учётом формы лица и ушей.",
     hero_btn_gallery: "Галерея Instagram",
     hero_btn_guide: "Гайд по проколам",
     hero_badge: "Стилизация Minis Guwol в реальном времени",
@@ -425,7 +428,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "Индивидуальный дизайн украшений с учетом анатомии лица и ушей",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "100% стерильные одноразовые иглы и безопасный уход",
+    hero_col2_desc: "Стерильные одноразовые иглы и рекомендации по уходу",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -433,12 +436,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "Hyomyung Plaza 1F, Куволь-дон, Инчхон",
     
-    concept_title1: "Абсолютная гигиена и стерилизация",
-    concept_desc1: "Мы гарантируем абсолютную гигиену благодаря немедленной утилизации одноразовых игл, а также постоянному использованию УФ-стерилизаторов и спиртовой дезинфекции в реальном времени.",
+    concept_title1: "Гигиена при пирсинге",
+    concept_desc1: "Мы используем стерильные одноразовые иглы и объясняем порядок гигиенической подготовки перед процедурой.",
     concept_title2: "Индивидуальный дизайн",
     concept_desc2: "Мы тщательно анализируем форму вашего уха, контур лица и толщину хряща для выбора наиболее подходящей точки прокола.",
     concept_title3: "Профессиональный уход",
-    concept_desc3: "Забота не заканчивается после процедуры. Мы контролируем заживление, помогаем уменьшить длину штанги и консультируем по дезинфекции.",
+    concept_desc3: "Мы объясняем, как ухаживать за проколом и когда проверить длину штанги с учётом заживления.",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "Гайд по местам проколов",
@@ -460,7 +463,7 @@ const TRANSLATIONS = {
     ai_chat_send: "Отправить",
     ai_welcome_title: "Я AI-менеджер Minis!",
     ai_welcome_desc: "Спрашивайте о ценах, уходе и расположении салона ✨",
-    ai_disclaimer: "🤖 Это <strong>автоматический ИИ-чат</strong> — ответы могут отличаться от фактических цен и наличия в студии. Для точной консультации и записи напишите нам в Instagram Direct.",
+    ai_disclaimer: "🤖 Это <strong>автоматический ИИ-чат</strong> — ответы могут отличаться от фактических цен и наличия в студии. Для точной консультации и записи напишите нам в Instagram Direct.<br><strong>При подозрении на инфекцию:</strong> Если нарастают отёк, жар в месте прокола или боль, либо появляются гной, температура или озноб, срочно обратитесь за медицинской помощью. Не ждите ответа ИИ или салона.",
     ai_dm_cta: "📩 Точная консультация в Instagram DM (@guwall.minis)",
     ai_error_msg: "Временная ошибка соединения 😅 Для точной консультации напишите в Instagram DM (@guwall.minis)!",
     
@@ -480,12 +483,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "Безопасный прокол и уход",
-    safety_desc: "Салон Minis Piercing Guwol строго соблюдает самые высокие медицинские стандарты гигиены и безопасности.",
+    safety_desc: "Мы объясняем порядок гигиенической подготовки и правила ухода после прокола.",
     
-    safety_card_title1: "Немедленная утилизация одноразовых игл",
-    safety_card_desc1: "Все иглы на 100% стерильны и одноразовы. Мы открываем крафт-пакет при вас и утилизируем инструмент сразу после прокола.",
-    safety_card_title2: "Профессиональный УФ-стерилизатор и постоянная спиртовая дезинфекция",
-    safety_card_desc2: "Все металлические инструменты и украшения, используемые в процедурах, помещаются в УФ-стерилизаторы и проходят тщательную дезинфекцию спиртом для 100% устранения вредных бактерий.",
+    safety_card_title1: "Стерильные одноразовые иглы",
+    safety_card_desc1: "Для прокола используем стерильные одноразовые иглы и не используем их повторно.",
+    safety_card_title2: "Гигиена инструментов и украшений",
+    safety_card_desc2: "Если у вас есть вопросы о подготовке инструментов и украшений, задайте их перед процедурой.",
     safety_card_title3: "Проектирование угла прокола",
     safety_card_desc3: "Мы оцениваем анатомическое строение, плотность ткани и будущий отек хряща для выполнения прокола под самым безопасным углом.",
     
@@ -494,6 +497,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>Сушите прокол:</strong> После умывания или душа просушите область прокола феном на прохладном режиме.",
     care_item3: "<strong>Исключите алкоголь и сауну:</strong> Избегайте алкоголя, бань, саун и бассейнов в первые 1–2 недели, чтобы предотвратить отек.",
     care_item4: "<strong>Даунсайз (замена штанги):</strong> Через 2–4 недели, когда спадет отек, посетите салон для бесплатной замены штанги на более короткую.",
+    care_item5: "<strong>При подозрении на инфекцию:</strong> Если нарастают отёк, жар в месте прокола или боль, либо появляются гной, температура или озноб, срочно обратитесь за медицинской помощью. Не ждите ответа ИИ или салона.",
     
     location_sub: "Find Us & Booking",
     location_title: "Контакты и запись",
@@ -553,7 +557,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "الحجز",
     
     hero_title: "ابحث عن أسلوبك الفريد،<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "مرحبًا بكم في <strong>مينيس بيرسينغ فرع غوول</strong>، صالون الثقب المتخصص في شارع روديو بمنطقة غوول-دونغ، إنتشون. نحن متخصصون في تنسيق ثقوب الأذن بما يناسب خطوط وجهك وبإجراءات معقمة بنسبة 100%.",
+    hero_sub: "أهلًا بكم في <strong>مينيس بيرسينغ غوول</strong>، صالون الثقب المتخصص في شارع روديو بمنطقة غوول دونغ في إنتشون. نقترح تنسيق الحُلي بما يناسب ملامح الوجه وشكل الأذن.",
     hero_btn_gallery: "معرض إنستغرام",
     hero_btn_guide: "دليل الثقب",
     hero_badge: "تنسيق فوري من مينيس غوول",
@@ -561,7 +565,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "تصاميم مخصصة لتنسيق الأذن متوافقة مع ملامح الوجه وشكل الأذن",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "إجراءات معقمة 100% بإبر أحادية الاستخدام ورعاية صحية آمنة",
+    hero_col2_desc: "إبر معقمة أحادية الاستخدام وإرشادات للعناية بعد الثقب",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -569,12 +573,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "مجمع هيوميونغ بلازا، الطابق الأول، غوول-دونغ",
     
-    concept_title1: "تعقيم طبي ونظافة تامة",
-    concept_desc1: "نضمن النظافة التامة من خلال التخلص الفوري من الإبر ذات الاستخدام الواحد وتشغيل أجهزة التعقيم بالأشعة فوق البنفسجية (UV) والتطهير المستمر بالكحول في الوقت الفعلي.",
+    concept_title1: "النظافة أثناء الثقب",
+    concept_desc1: "نستخدم إبرًا معقمة أحادية الاستخدام ونوضح إجراءات النظافة قبل الثقب.",
     concept_title2: "تنسيق مخصص لشكل أذنك",
     concept_desc2: "نقوم بتحليل دقيق لشكل الأذن وخطوط الوجه وسماكة الغضروف لتحديد المواقع الأكثر جمالاً وملاءمة.",
     concept_title3: "متابعة ورعاية شاملة",
-    concept_desc3: "رعايتنا لا تنتهي بانتهاء الثقب. نتابع حالة التورم، ونقوم باستبدال طول القضبان، ونوجهك لكيفية التطهير المنزلي.",
+    concept_desc3: "نوضح طريقة العناية بكل موضع وموعد مراجعة طول الحُلية بحسب الالتئام.",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "دليل مواضع ثقب الأذن",
@@ -596,7 +600,7 @@ const TRANSLATIONS = {
     ai_chat_send: "إرسال",
     ai_welcome_title: "أنا مدير Minis الذكي!",
     ai_welcome_desc: "اسأل عن الأسعار والمواقع ونصائح العناية بكل راحة ✨",
-    ai_disclaimer: "🤖 هذه المحادثة عبارة عن <strong>رد آلي بالذكاء الاصطناعي</strong> وقد تختلف المعلومات عن الأسعار أو التوفر الفعلي في المتجر. للاستشارة الدقيقة والحجز، يرجى مراسلتنا عبر رسائل إنستغرام (DM).",
+    ai_disclaimer: "🤖 هذه المحادثة عبارة عن <strong>رد آلي بالذكاء الاصطناعي</strong> وقد تختلف المعلومات عن الأسعار أو التوفر الفعلي في المتجر. للاستشارة الدقيقة والحجز، يرجى مراسلتنا عبر رسائل إنستغرام (DM).<br><strong>عند الاشتباه في عدوى:</strong> إذا اشتد التورم أو السخونة أو الألم، أو ظهر صديد أو حمى أو قشعريرة، اطلب الرعاية الطبية فورًا. لا تنتظر رد الذكاء الاصطناعي أو الصالون.",
     ai_dm_cta: "📩 استشارة دقيقة عبر إنستغرام DM (@guwall.minis)",
     ai_error_msg: "عذراً، الاتصال غير مستقر حالياً 😅 للاستشارة الدقيقة يرجى مراسلتنا عبر إنستغرام DM (@guwall.minis)!",
     
@@ -616,12 +620,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "ثقب آمن ودليل الرعاية الصحية",
-    safety_desc: "يلتزم صالون مينيس بيرسينغ غوول بصرامة بأعلى المعايير الصحية وبروتوكولات السلامة الطبية.",
+    safety_desc: "نوضح إجراءات النظافة قبل الثقب وطريقة العناية بعده.",
     
-    safety_card_title1: "التخلص الفوري من الإبر المستخدمة",
-    safety_card_desc1: "جميع الإبر المستخدمة معقمة بنسبة 100% وصالحة للاستخدام لمرة واحدة فقط. نفتح العبوة أمامك مباشرة ونتخلص منها فوراً.",
-    safety_card_title2: "أجهزة تعقيم بالأشعة فوق البنفسجية والتطهير المستمر بالكحول",
-    safety_card_desc2: "تخضع جميع الأدوات المعدنية والمجوهرات المستخدمة في العمليات للتعقيم بالأشعة فوق البنفسجية والتطهير الدقيق بالكحول بنسبة 100% للقضاء على البكتيريا الضارة.",
+    safety_card_title1: "إبر معقمة أحادية الاستخدام",
+    safety_card_desc1: "نستخدم إبرًا معقمة لمرة واحدة فقط ولا نعيد استخدامها.",
+    safety_card_title2: "نظافة الأدوات والحُلي",
+    safety_card_desc2: "إذا كانت لديك أسئلة عن تجهيز الأدوات والحُلي، يرجى طرحها قبل الثقب.",
     safety_card_title3: "تصميم زاوية الثقب بدقة",
     safety_card_desc3: "نقوم بتقييم هيكل الأذن وسماكة الجلد لتنفيذ الثقب بالزاوية الأكثر أماناً واستقراراً لتقليل الألم ومنع الالتهاب.",
     
@@ -630,6 +634,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>تجفيف موضع الثقب:</strong> بعد غسيل الوجه أو الاستحمام، قم بتجفيف منطقة الثقب تماماً باستخدام مجفف الشعر على الوضع البارد.",
     care_item3: "<strong>تجنب الكحول والساونا:</strong> يرجى تجنب الكحول والساونا وحمامات البخار والمسابح خلال الأسبوعين الأولين لمنع حدوث تورم.",
     care_item4: "<strong>تقصير القضيب (Downsizing):</strong> بعد 2-4 أسابيع عند انخفاض التورم، تفضل بزيارة الصالون لتغيير القضيب بآخر أقصر مجاناً لضمان الشفاء السليم.",
+    care_item5: "<strong>عند الاشتباه في عدوى:</strong> إذا اشتد التورم أو السخونة أو الألم، أو ظهر صديد أو حمى أو قشعريرة، اطلب الرعاية الطبية فورًا. لا تنتظر رد الذكاء الاصطناعي أو الصالون.",
     
     location_sub: "Find Us & Booking",
     location_title: "موقعنا والحجز",
@@ -689,7 +694,7 @@ const TRANSLATIONS = {
     nav_booking_btn: "预约/咨询",
     
     hero_title: "寻找专属风格,<br><span class=\"gradient\">Define Your Style</span>",
-    hero_sub: "欢迎光临位于仁川九月洞罗德奥街的专业耳洞穿刺及耳饰搭配设计专门店——<strong>Minis Piercing 九月店</strong>。我们结合您的面部轮廓与耳型，提供量身定制的耳饰搭配设计与100%卫生无菌穿刺服务，为您打造独一无二的个人魅力。",
+    hero_sub: "<strong>Minis Piercing 九月店</strong>位于仁川九月洞罗德奥街。我们根据您的脸型和耳形提供个性化耳饰搭配建议。",
     hero_btn_gallery: "官方相册",
     hero_btn_guide: "穿刺指南",
     hero_badge: "Minis九月店实时耳饰搭配",
@@ -697,7 +702,7 @@ const TRANSLATIONS = {
     hero_col1_title: "STYLE DEFINITION",
     hero_col1_desc: "根据面部轮廓与耳型量身定制的专属耳饰搭配方案",
     hero_col2_title: "SAFETY ASSURED",
-    hero_col2_desc: "100%无菌一次性针具穿刺及全程安全护理保障",
+    hero_col2_desc: "使用一次性无菌针具，提供穿刺后护理说明",
     hero_col3_title: "CORE LOCATIONS",
     hero_col4_title: "CURATION DETAILS",
     hero_hours_title: "OPERATING HOURS",
@@ -705,12 +710,12 @@ const TRANSLATIONS = {
     hero_loc_title: "LOCATION",
     hero_loc_val: "仁川九月洞孝明广场1楼",
     
-    concept_title1: "无菌安全与彻底消毒",
-    concept_desc1: "我们坚守卫生标准，采用一次性无菌穿刺针即开即弃，并常时运行专业UV紫外线消毒设备与实时酒精彻底消毒，保障绝对卫生安全。",
+    concept_title1: "穿刺卫生说明",
+    concept_desc1: "我们使用一次性无菌针具，并在穿刺前说明卫生管理流程。",
     concept_title2: "个人定制搭配设计",
     concept_desc2: "我们仔细分析每位顾客独特的耳型、脸部线条以及软骨的厚度和角度，为您设计并确定最完美的穿刺位置与搭配方案。",
     concept_title3: "系统化售后护理",
-    concept_desc3: "穿刺完成并不代表服务结束。我们提供长短针更换建议、定期复检服务以及科学的消毒护理指导，确保耳洞健康愈合。",
+    concept_desc3: "我们会说明不同部位的护理方法，并根据恢复情况建议检查饰杆长度的时间。",
     
     guide_sub: "Ear Piercing Guide",
     guide_title: "耳部穿刺部位指南",
@@ -732,7 +737,7 @@ const TRANSLATIONS = {
     ai_chat_send: "发送",
     ai_welcome_title: "我是 Minis AI 经理！",
     ai_welcome_desc: "欢迎随时咨询价格、部位及护理技巧 ✨",
-    ai_disclaimer: "🤖 本对话为 <strong>AI 自动回复</strong>，内容可能与门店实际价格、库存或可穿孔情况存在差异。如需准确咨询与预约，请通过 Instagram 私信 (DM) 联系我们。",
+    ai_disclaimer: "🤖 本对话为 <strong>AI 自动回复</strong>，内容可能与门店实际价格、库存或可穿孔情况存在差异。如需准确咨询与预约，请通过 Instagram 私信 (DM) 联系我们。<br><strong>怀疑感染时：</strong> 若肿胀、发热感或疼痛加重，或出现流脓、发烧、寒战，请立即就医，不要等待AI或门店回复。",
     ai_dm_cta: "📩 前往 Instagram DM 获取准确咨询 (@guwall.minis)",
     ai_error_msg: "网络连接暂时不稳定 😅 如需准确咨询，请通过 Instagram DM (@guwall.minis) 联系我们！",
     
@@ -752,12 +757,12 @@ const TRANSLATIONS = {
     
     safety_sub: "Sanitation & Safety",
     safety_title: "安全穿刺与科学护理指南",
-    safety_desc: "Minis Piercing九月店严格遵守高标准的行业卫生规范与安全操作守则。",
+    safety_desc: "我们会说明穿刺前的卫生管理流程及穿刺后的护理方法。",
     
-    safety_card_title1: "一次性穿刺针具即开即弃",
-    safety_card_desc1: "所有穿刺针具均为100%无菌一次性包装，在您面前当场拆封，使用后立即作为医疗废物分类丢弃，绝不重复使用。",
-    safety_card_title2: "专业UV紫外线消毒与常时酒精消毒",
-    safety_card_desc2: "所有使用的金属器具与穿刺饰品在接触皮肤前，必须经过UV紫外线消毒设备处理与高浓度酒精精细擦拭消毒，100%隔绝有害细菌。",
+    safety_card_title1: "一次性无菌针具",
+    safety_card_desc1: "穿刺使用一次性无菌针具，不重复使用。",
+    safety_card_title2: "工具和饰品的卫生管理",
+    safety_card_desc2: "如对穿刺工具和饰品的卫生管理流程有疑问，请在穿刺前咨询。",
     safety_card_title3: "人体工学穿刺角度设计",
     safety_card_desc3: "充分考虑顾客的皮下组织厚度、血管分布及后期肿胀范围，以最稳妥、不易拉扯的角度进行穿刺，大幅降低痛感。",
     
@@ -766,6 +771,7 @@ const TRANSLATIONS = {
     care_item2: "<strong>保持绝对干燥:</strong> 每日洗脸、洗头或淋浴后，必须立即使用吹风机的冷风档将穿刺部位彻底吹干，避免积水。",
     care_item3: "<strong>避免饮酒与桑拿:</strong> 穿刺后1-2周内请避免饮酒，切勿前往桑拿房、汗蒸幕、公共游泳池，以防止血管扩张引发红肿。",
     care_item4: "<strong>及时更换短针 (Downsizing):</strong> 穿刺后2-4周左右，待红肿完全消退后请到店，我们将根据恢复情况免费为您更换更贴合的短耳针。",
+    care_item5: "<strong>怀疑感染时：</strong> 若肿胀、发热感或疼痛加重，或出现流脓、发烧、寒战，请立即就医，不要等待AI或门店回复。",
     
     location_sub: "Find Us & Booking",
     location_title: "门店信息与预约咨询",
