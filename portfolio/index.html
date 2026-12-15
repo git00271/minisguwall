@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>정민서 숏폼 제작 · 리뷰 포트폴리오 &amp; 견적서 | 에이아이케미</title>
+  <meta name="description" content="맛집·카페·바·뷰티 매장 맞춤형 30초 숏폼 제작·리뷰 제안서. 비대면 자료 학습 제작 / 직접 방문 촬영 견적 안내 (VAT 별도, 세금계산서 발행 가능)." />
+
+  <!-- Open Graph (KakaoTalk / Instagram DM Preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://minisguwall.shop/portfolio/" />
+  <meta property="og:title" content="정민서 숏폼 제작 · 리뷰 포트폴리오 &amp; 견적 안내" />
+  <meta property="og:description" content="비대면 자료 학습 제작(10~15만) · 직접 방문 촬영(25만) · 인스타 릴스 &amp; 네이버 클립 동시 배포 (VAT 별도, 세금계산서 발행 가능)" />
+  <meta property="og:image" content="https://minisguwall.shop/portfolio/assets/01_portfolio_cover.jpg" />
+  <meta property="og:locale" content="ko_KR" />
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --paper: #F7F5F0;
+      --surface: #EFECE5;
+      --white: #FFFFFF;
+      --ink: #161616;
+      --sub: #6C6862;
+      --muted: #928D86;
+      --line: #D6D2CA;
+      --dark-line: #202020;
+      --accent: #942A2A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(247, 245, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      padding: 6px 12px;
+      background: var(--ink);
+      color: var(--white) !important;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Editorial Container */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--dark-line);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow span:last-child {
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .section-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    /* Editorial Sheet Frame */
+    .sheet-card {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .sheet-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Action Bar */
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #2e2e2e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    /* Rate Card (Native Mobile-Friendly HTML) */
+    .part-banner {
+      background: var(--surface);
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .part-banner strong {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .part-banner span {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .rate-row {
+      padding: 18px 0 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rate-row.featured {
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+      border-bottom: none;
+      margin-bottom: 8px;
+    }
+
+    .rate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .rate-name-wrap {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rate-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .rate-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sub);
+    }
+
+    .rate-tag.accent {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price-block {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .price-orig {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+      line-height: 1.2;
+    }
+
+    .price-now {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .price-now.accent {
+      color: var(--accent);
+    }
+
+    .price-vat {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rate-desc {
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .rate-desc.strong {
+      font-weight: 600;
+    }
+
+    .rate-note {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    .rate-subnote {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Monthly Strip */
+    .monthly-strip {
+      margin-top: 24px;
+      padding: 18px 0;
+      border-top: 2px solid var(--dark-line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .monthly-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .monthly-top strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .monthly-top span {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Process Grid */
+    .process-wrap {
+      margin-top: 34px;
+    }
+
+    .process-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .process-header strong {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .process-header span {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .process-step {
+      padding: 14px 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .process-step .num {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .process-step .label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* VAT & Policy Notice Box */
+    .policy-box {
+      margin-top: 24px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--ink);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--sub);
+    }
+
+    .policy-box strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Collapsible Image Download */
+    details.image-sheet {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    details.image-sheet summary {
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.image-sheet summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.image-sheet summary::after {
+      content: "+";
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    details.image-sheet[open] summary::after {
+      content: "−";
+    }
+
+    .image-sheet-body {
+      padding: 0 16px 16px;
+    }
+
+    .image-sheet-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .download-link {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .download-link:hover {
+      border-color: var(--ink);
+    }
+
+    /* Inquiry Black Bar */
+    .inquiry-box {
+      background: var(--ink);
+      color: var(--white);
+      padding: 28px 26px;
+      margin-top: 32px;
+    }
+
+    .inquiry-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #B9B4AC;
+      margin-bottom: 8px;
+    }
+
+    .inquiry-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .inquiry-desc {
+      font-size: 14px;
+      color: #D9D5CE;
+      margin-bottom: 20px;
+    }
+
+    .inquiry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--white);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-white:hover {
+      background: #E9E6DF;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--white);
+    }
+
+    /* Business Footer */
+    .site-footer {
+      border-top: 2px solid var(--dark-line);
+      padding-top: 28px;
+      margin-top: 56px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .footer-brand {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 20px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+
+    .biz-grid strong {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .footer-copy {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-links .hide-sm {
+        display: none;
+      }
+
+      .container {
+        padding: 20px 16px 48px;
+      }
+
+      .section-title {
+        font-size: 23px;
+      }
+
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .rate-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .price-block {
+        text-align: left;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .biz-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-box {
+        padding: 22px 18px;
+      }
+
+      .inquiry-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">MINSEO · CREATOR PROPOSAL</a>
+      <nav class="nav-links" aria-label="포트폴리오 메뉴">
+        <a href="#works" class="hide-sm">작업물</a>
+        <a href="#pricing">견적서</a>
+        <a href="#business" class="hide-sm">사업자정보</a>
+        <a href="#inquiry" class="nav-cta">제작 문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- SECTION 1: COVER -->
+    <section class="section" aria-label="제안서 표지">
+      <div class="sheet-card">
+        <img src="./assets/01_portfolio_cover.jpg" alt="정민서 숏폼 제작 · 리뷰 제안서 표지" />
+      </div>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary">제작 견적서 보기</a>
+        <a href="https://www.instagram.com/minseo.chemi/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">인스타 @minseo.chemi</a>
+        <a href="https://clip.naver.com/@realbeer7" target="_blank" rel="noopener noreferrer" class="btn btn-outline">네이버 클립 보기</a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SELECTED WORKS -->
+    <section id="works" class="section" aria-label="실제 제작 레퍼런스">
+      <div class="section-eyebrow">
+        <span>SELECTED WORKS · PORTFOLIO</span>
+        <span>01 — 06</span>
+      </div>
+      <div class="section-title-row">
+        <h2 class="section-title">실제 제작 레퍼런스</h2>
+        <p class="section-sub">실제 매장 인테리어 · 시그니처 메뉴 100% 반영</p>
+      </div>
+      <a href="./assets/02_portfolio_works_6grid.jpg" target="_blank" rel="noopener noreferrer" class="sheet-card" title="클릭하여 원본 크기로 보기">
+        <img src="./assets/02_portfolio_works_6grid.jpg" alt="실제 제작 레퍼런스 6선 - 용감한슈가링, 노릿터 혼술바, 래쉬어필, 마가렛맨션, 남도뽀글이, 요미카야" loading="lazy" />
+      </a>
+    </section>
+
+    <!-- SECTION 3: RATE CARD (FULL QUOTE) -->
+    <section id="pricing" class="section" aria-label="제작 견적 안내">
+      <div class="section-eyebrow">
+        <span>RATE CARD · OPEN SPECIAL</span>
+        <span>REMOTE / DIRECT VISIT</span>
+      </div>
+      <div class="section-title-row">
+        <h2 class="section-title">제작 견적서</h2>
+        <p class="section-sub">인천 로컬 오픈 프로모션 기준 · <strong>VAT 별도</strong></p>
+      </div>
+
+      <!-- PART 01 -->
+      <div class="part-banner">
+        <strong>PART 01 &nbsp; 비대면 자료 학습 제작</strong>
+        <span>매장 사진·메뉴 정보 전달만으로 2~3일 완성</span>
+      </div>
+
+      <article class="rate-row">
+        <div class="rate-top">
+          <div class="rate-name-wrap">
+            <h3 class="rate-name">BASIC</h3>
+            <span class="rate-tag">업로드 전용</span>
+          </div>
+          <div class="price-block">
+            <span class="price-now">100,000원</span>
+            <span class="price-vat">VAT 별도 (부가세 포함 110,000원)</span>
+          </div>
+        </div>
+        <p class="rate-desc">30초 숏폼 제작 · 인스타 릴스(@minseo.chemi) + 네이버 클립 장소 태그 동시 배포</p>
+        <p class="rate-subnote">인스타 공동작업자 태그 지원 · 자막/문구 수정 1회 포함</p>
+      </article>
+
+      <article class="rate-row featured">
+        <div class="rate-top">
+          <div class="rate-name-wrap">
+            <h3 class="rate-name">STANDARD</h3>
+            <span class="rate-tag accent">제작 납품 + 2차 활용권 · 추천</span>
+          </div>
+          <div class="price-block">
+            <span class="price-orig">250,000원</span>
+            <span class="price-now accent">150,000원</span>
+            <span class="price-vat">VAT 별도 (부가세 포함 165,000원)</span>
+          </div>
+        </div>
+        <p class="rate-desc strong">BASIC 전체 포함 + 최종 완성본 MP4 &amp; 고화질 커버 썸네일 파일 납품</p>
+        <p class="rate-note">매장 공식 인스타 · 네이버 플레이스 클립 · 당근 등 자체 채널 자유 활용</p>
+        <p class="rate-subnote">자막/문구 수정 1회 포함 (장면 재촬영·대폭 수정은 별도 협의)</p>
+      </article>
+
+      <!-- PART 02 -->
+      <div class="part-banner">
+        <strong>PART 02 &nbsp; 직접 방문 촬영 + 제작</strong>
+        <span>현장 실사 촬영으로 디테일·분위기 극대화</span>
+      </div>
+
+      <article class="rate-row" style="border-bottom: none;">
+        <div class="rate-top">
+          <div class="rate-name-wrap">
+            <h3 class="rate-name">VISIT PRO</h3>
+            <span class="rate-tag">현장 출장 촬영 + 완성본 2차 활용권</span>
+          </div>
+          <div class="price-block">
+            <span class="price-orig">350,000원</span>
+            <span class="price-now">250,000원</span>
+            <span class="price-vat">VAT 별도 (부가세 포함 275,000원)</span>
+          </div>
+        </div>
+        <p class="rate-desc strong">매장 직접 방문 촬영(1~2시간) + 30~40초 맞춤 편집 · 모션 자막 · 커버 납품</p>
+        <p class="rate-note">인스타 릴스 · 네이버 클립 동시 배포 + 최종 완성본 MP4 파일 제공</p>
+        <p class="rate-subnote">인천 전 지역 출장비 포함 (인천 외 수도권 지역은 출장비 별도 협의)</p>
+      </article>
+
+      <!-- PART 03: MONTHLY -->
+      <div class="monthly-strip">
+        <div class="monthly-top">
+          <strong>MONTHLY · 월 3편 정기</strong>
+          <span>비대면 35~40만 원 / 방문 별도 협의 <small style="font-weight:500;color:var(--sub);">(VAT 별도)</small></span>
+        </div>
+        <p class="rate-note">신메뉴 · 시즌 이벤트 · 홍보 릴스 정기 제작 &nbsp;|&nbsp; 2편 단기 묶음(비대면 25만 원, VAT 별도) 가능</p>
+      </div>
+
+      <!-- PROCESS -->
+      <div class="process-wrap">
+        <div class="process-header">
+          <strong>PROCESS</strong>
+          <span>평균 2~3일 완성 · 1080p 고화질 · 전용 자막 · 시각 QA</span>
+        </div>
+        <div class="process-grid">
+          <div class="process-step">
+            <span class="num">01</span>
+            <span class="label">자료 전달 / 방문</span>
+          </div>
+          <div class="process-step">
+            <span class="num">02</span>
+            <span class="label">기획 · 숏폼 제작</span>
+          </div>
+          <div class="process-step">
+            <span class="num">03</span>
+            <span class="label">시사 검수 · 수정</span>
+          </div>
+          <div class="process-step">
+            <span class="num">04</span>
+            <span class="label">배포 및 파일 납품</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VAT & POLICY NOTICE -->
+      <div class="policy-box">
+        <strong>결제 · 세금계산서 · 납품 기준 안내</strong>
+        • 모든 견적 금액은 <strong>VAT(부가가치세 10%) 별도</strong> 기준이며, 일반과세자 <strong>전자세금계산서 및 현금영수증 발행</strong>이 가능합니다.<br />
+        • 납품 파일은 <strong>최종 완성본 MP4(1080×1920) 및 고화질 커버 썸네일</strong> 기준이며, 촬영 소스 원본(클립 조각·편집 프로젝트 파일)은 포함되지 않습니다.<br />
+        • 유료 스폰서드(메타/인스타) 광고 2차 집행은 사전 협의 후 진행 가능합니다.
+      </div>
+
+      <!-- IMAGE VERSION OF RATE CARD -->
+      <details class="image-sheet">
+        <summary>견적서 이미지(JPG)로 보기 / 저장하기</summary>
+        <div class="image-sheet-body">
+          <img src="./assets/03_portfolio_pricing_process.jpg" alt="정민서 숏폼 제작 견적 안내 이미지" loading="lazy" />
+          <div class="download-row">
+            <a href="./assets/01_portfolio_cover.jpg" download="minseo_portfolio_01_cover.jpg" class="download-link">01 표지 저장</a>
+            <a href="./assets/02_portfolio_works_6grid.jpg" download="minseo_portfolio_02_works.jpg" class="download-link">02 작업물 저장</a>
+            <a href="./assets/03_portfolio_pricing_process.jpg" download="minseo_portfolio_03_pricing.jpg" class="download-link">03 견적서 저장</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- INQUIRY CTA -->
+      <div id="inquiry" class="inquiry-box">
+        <p class="inquiry-eyebrow">INQUIRY · 제작 상담</p>
+        <h3 class="inquiry-title">Instagram @minseo.chemi DM</h3>
+        <p class="inquiry-desc">매장명과 원하시는 제작 방식(비대면 / 방문)을 편하게 보내주시면 바로 일정과 맞춤 구성을 안내해 드립니다.</p>
+        <div class="inquiry-actions">
+          <a href="https://www.instagram.com/minseo.chemi/" target="_blank" rel="noopener noreferrer" class="btn-white">인스타그램 DM 보내기</a>
+          <a href="tel:070-8065-2370" class="btn-ghost">전화 문의 070-8065-2370</a>
+          <a href="mailto:support@aichemi.cloud" class="btn-ghost">이메일 support@aichemi.cloud</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS INFORMATION FOOTER -->
+    <footer id="business" class="site-footer" aria-label="사업자 정보">
+      <div class="footer-brand">
+        <span>에이아이케미 (AICHEMI)</span>
+        <span class="footer-badge">일반과세자 · 전자세금계산서 발행 가능</span>
+      </div>
+      <div class="biz-grid">
+        <div><strong>상호명</strong>에이아이케미</div>
+        <div><strong>대표자</strong>황연섭</div>
+        <div><strong>사업자등록번호</strong>448-13-03214</div>
+        <div><strong>통신판매업신고</strong>제 2026-인천남동구-1335호</div>
+        <div><strong>사업장 소재지</strong>인천광역시 남동구 미래로 48, 1204호(구월동, 이레인)</div>
+        <div><strong>대표전화 / 이메일</strong>070-8065-2370 &nbsp;|&nbsp; support@aichemi.cloud</div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 에이아이케미 · MINSEO CREATOR STUDIO. All rights reserved.</span>
+        <span>Instagram @minseo.chemi &nbsp;/&nbsp; Naver Clip @realbeer7</span>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
