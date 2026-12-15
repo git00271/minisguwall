@@ -296,6 +296,103 @@
       line-height: 1.65;
     }
 
+    /* Interactive Works Grid (All 11 Reels) */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 16px;
+    }
+
+    .work-card {
+      display: block;
+      group: work;
+      transition: transform 0.18s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .work-thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.03);
+    }
+
+    .play-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(22, 22, 22, 0.84);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .work-meta {
+      padding-top: 10px;
+    }
+
+    .work-title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .work-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .work-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .work-sub {
+      font-size: 12px;
+      color: var(--sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .work-watch {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .work-card:hover .work-watch {
+      color: var(--ink);
+    }
+
     /* Rate Card (Native Mobile-Friendly HTML) */
     .part-banner {
       background: var(--surface);
@@ -726,6 +823,15 @@
         grid-template-columns: 42px 1fr;
       }
 
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+      }
+
+      .work-name {
+        font-size: 14px;
+      }
+
       .hero-actions {
         grid-template-columns: 1fr;
       }
@@ -818,19 +924,138 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SELECTED WORKS -->
-    <section id="works" class="section" aria-label="실제 제작 레퍼런스">
+    <!-- SECTION 2: SELECTED WORKS (ALL 11 REELS) -->
+    <section id="works" class="section" aria-label="실제 제작 레퍼런스 전체">
       <div class="section-eyebrow">
-        <span>SELECTED WORKS · PORTFOLIO</span>
-        <span>01 — 06</span>
+        <span>ALL WORKS · PORTFOLIO</span>
+        <span>01 — 11 · CLICK TO WATCH REELS</span>
       </div>
       <div class="section-title-row">
-        <h2 class="section-title">실제 제작 레퍼런스</h2>
-        <p class="section-sub">실제 매장 인테리어 · 시그니처 메뉴 100% 반영</p>
+        <h2 class="section-title">실제 제작 레퍼런스 (전체 11편)</h2>
+        <p class="section-sub">각 카드를 누르면 <strong>인스타그램 릴스 영상</strong>이 바로 재생됩니다</p>
       </div>
-      <a href="./assets/02_portfolio_works_6grid.jpg" target="_blank" rel="noopener noreferrer" class="sheet-card" title="클릭하여 원본 크기로 보기">
-        <img src="./assets/02_portfolio_works_6grid.jpg" alt="실제 제작 레퍼런스 6선 - 용감한슈가링, 노릿터 혼술바, 래쉬어필, 마가렛맨션, 남도뽀글이, 요미카야" loading="lazy" />
-      </a>
+      <div class="works-grid">
+        <a href="https://www.instagram.com/reel/Dg93zTkTYun/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_01.jpg" alt="용감한슈가링 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">01</span><span class="work-name">용감한슈가링</span></div>
+            <div class="work-sub"><span>가정동 · 뷰티 왁싱</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/Dg7QB99yuCT/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_02.jpg" alt="노릿터 혼술바 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">02</span><span class="work-name">노릿터 혼술바</span></div>
+            <div class="work-sub"><span>구월동 · 칵테일바</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/Dg2IwsgyQWt/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_03.jpg" alt="래쉬어필 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">03</span><span class="work-name">래쉬어필</span></div>
+            <div class="work-sub"><span>구월동 · 속눈썹 전문</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/Dgzrj3dyWwl/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_04.jpg" alt="마가렛맨션 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">04</span><span class="work-name">마가렛맨션</span></div>
+            <div class="work-sub"><span>구월동 · 카페 디저트</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/DguKeB0PmvN/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_05.jpg" alt="최고다 푸줏간 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">05</span><span class="work-name">최고다 푸줏간</span></div>
+            <div class="work-sub"><span>인천논현 · 정육점</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/DgnWvAfTYgV/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_06.jpg" alt="남도뽀글이 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">06</span><span class="work-name">남도뽀글이</span></div>
+            <div class="work-sub"><span>부평역 · 소곱창 맛집</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/Dgmz9AWzzFq/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_07.jpg" alt="낭만안 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">07</span><span class="work-name">낭만안</span></div>
+            <div class="work-sub"><span>송도 · 한식 오마카세</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/DgmDtI8TlCD/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_08.jpg" alt="제주일번지 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">08</span><span class="work-name">제주일번지</span></div>
+            <div class="work-sub"><span>구월동 · 제주 오겹살</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/Dgj4a6OzdEs/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_09.jpg" alt="글라스스토리 인천연수점 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">09</span><span class="work-name">글라스스토리</span></div>
+            <div class="work-sub"><span>연수동 · 안경/렌즈</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/DgjoxCBzsGh/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_10.jpg" alt="종로 실비집 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">10</span><span class="work-name">종로 실비집</span></div>
+            <div class="work-sub"><span>종로3가 · 해산물 포차</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://www.instagram.com/reel/DgjaffYTHVY/" target="_blank" rel="noopener noreferrer" class="work-card">
+          <div class="work-thumb">
+            <img src="./assets/works/work_11.jpg" alt="요미카야 릴스" loading="lazy" />
+            <span class="play-badge">▶ REELS</span>
+          </div>
+          <div class="work-meta">
+            <div class="work-title-line"><span class="work-num">11</span><span class="work-name">요미카야</span></div>
+            <div class="work-sub"><span>구월동 · 숙성회 이자카야</span><span class="work-watch">영상 보기 ↗</span></div>
+          </div>
+        </a>
+      </div>
     </section>
 
     <!-- SECTION 2.5: PRODUCTION SYSTEM -->
