@@ -393,6 +393,85 @@
       color: var(--ink);
     }
 
+    /* No-Risk Guarantee Banner & FAQ */
+    .guarantee-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      background: var(--white);
+      border: 1px solid var(--dark-line);
+      border-left: 5px solid var(--accent);
+    }
+
+    .guarantee-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .guarantee-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .guarantee-desc {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
+    .guarantee-desc strong {
+      color: var(--ink);
+    }
+
+    .faq-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      padding: 15px 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sub);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 4px 16px;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
     /* Rate Card (Native Mobile-Friendly HTML) */
     .part-banner {
       background: var(--surface);
@@ -1057,14 +1136,14 @@
         </a>
       </div>
 
-      <!-- SUBSECTION: MINIS PIERCING BRAND REELS (13 REELS) -->
+      <!-- SUBSECTION: MINIS PIERCING BRAND REELS (12 REELS) -->
       <div id="minis-works" style="margin-top: 48px;">
         <div class="section-eyebrow">
           <span>BRAND WORKS · @guwall.minis</span>
-          <span>01 — 13 · 브랜드 자체 운영 릴스</span>
+          <span>01 — 12 · 브랜드 자체 운영 릴스</span>
         </div>
         <div class="section-title-row">
-          <h2 class="section-title">미니스피어싱 브랜드 릴스 (13편)</h2>
+          <h2 class="section-title">미니스피어싱 브랜드 릴스 (12편)</h2>
           <p class="section-sub">이벤트 홍보 · 관리 꿀팁 · 룩북 · VS 대결 등 <strong>정기 채널 운영 레퍼런스</strong></p>
         </div>
         <div class="works-grid">
@@ -1112,24 +1191,13 @@
             </div>
           </a>
 
-          <a href="https://www.instagram.com/reel/DgYtPNIhlDy/" target="_blank" rel="noopener noreferrer" class="work-card">
-            <div class="work-thumb">
-              <img src="./assets/works/minis_05.jpg" alt="12월 크리스마스 스페셜 이벤트 릴스" loading="lazy" />
-              <span class="play-badge">▶ REELS</span>
-            </div>
-            <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">05</span><span class="work-name">12월 크리스마스 이벤트</span></div>
-              <div class="work-sub"><span>연말 프로모션 홍보</span><span class="work-watch">영상 보기 ↗</span></div>
-            </div>
-          </a>
-
           <a href="https://www.instagram.com/reel/DgIi8pgBS2S/" target="_blank" rel="noopener noreferrer" class="work-card">
             <div class="work-thumb">
               <img src="./assets/works/minis_06.jpg" alt="겨울 니트 안 걸리는 실버 귀테리어 5종 릴스" loading="lazy" />
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">06</span><span class="work-name">겨울 니트 안 걸리는 조합</span></div>
+              <div class="work-title-line"><span class="work-num">05</span><span class="work-name">겨울 니트 안 걸리는 조합</span></div>
               <div class="work-sub"><span>겨울 실버 귀테리어 5종</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1140,7 +1208,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">07</span><span class="work-name">진주 이어큐레이팅 풀세팅</span></div>
+              <div class="work-title-line"><span class="work-num">06</span><span class="work-name">진주 이어큐레이팅 풀세팅</span></div>
               <div class="work-sub"><span>꾸안꾸 반전 룩북</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1151,7 +1219,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">08</span><span class="work-name">Y2K 핑크·라벤더 풀세팅</span></div>
+              <div class="work-title-line"><span class="work-num">07</span><span class="work-name">Y2K 핑크·라벤더 풀세팅</span></div>
               <div class="work-sub"><span>분위기 반전 룩북</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1162,7 +1230,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">09</span><span class="work-name">수험표 써지컬 볼 0원</span></div>
+              <div class="work-title-line"><span class="work-num">08</span><span class="work-name">수험표 써지컬 볼 0원</span></div>
               <div class="work-sub"><span>수능 이벤트 홍보</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1173,7 +1241,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">10</span><span class="work-name">5천 원 VS 5만 원 차이</span></div>
+              <div class="work-title-line"><span class="work-num">09</span><span class="work-name">5천 원 VS 5만 원 차이</span></div>
               <div class="work-sub"><span>소재·품질 비교 정보</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1184,7 +1252,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">11</span><span class="work-name">귓바퀴·이너컨츠 추천</span></div>
+              <div class="work-title-line"><span class="work-num">10</span><span class="work-name">귓바퀴·이너컨츠 추천</span></div>
               <div class="work-sub"><span>별 드롭 · 입체 나비</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1195,7 +1263,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">12</span><span class="work-name">부위별 통증 가이드</span></div>
+              <div class="work-title-line"><span class="work-num">11</span><span class="work-name">부위별 통증 가이드</span></div>
               <div class="work-sub"><span>정보형 숏폼</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1206,7 +1274,7 @@
               <span class="play-badge">▶ REELS</span>
             </div>
             <div class="work-meta">
-              <div class="work-title-line"><span class="work-num">13</span><span class="work-name">1:1 맞춤 귀테리어</span></div>
+              <div class="work-title-line"><span class="work-num">12</span><span class="work-name">1:1 맞춤 귀테리어</span></div>
               <div class="work-sub"><span>브랜드 소개 숏폼</span><span class="work-watch">영상 보기 ↗</span></div>
             </div>
           </a>
@@ -1228,24 +1296,37 @@
         <div class="method-row">
           <span class="method-idx">01</span>
           <div>
-            <h3>전속 AI 버추얼 크리에이터 결합 제작</h3>
-            <p>사장님이 보내주신 실제 매장 사진·영상·메뉴 자료(또는 현장 실사 촬영본)를 정밀 학습한 뒤, 전속 AI 버추얼 크리에이터 ‘정민서’가 매장을 소개하는 30초 숏폼으로 완성합니다. 별도 촬영 세팅이나 영업 방해 없이 <strong>2~3일 만에 합리적인 비용</strong>으로 제작할 수 있는 이유입니다.</p>
+            <h3>사전 기획안(MD 문서) 무료 검수 후 착수 — 불만족 시 0원</h3>
+            <p>영상을 바로 제작하지 않습니다. 먼저 매장 정보를 학습해 정리한 <strong>사전 기획·구성안 문서(MD 파일)</strong>를 전달드려 사장님의 의도와 일치하는지 1차 검수를 진행합니다. <strong>기획안이 마음에 들지 않으시면 영상 작업을 시작하지 않으며, 비용도 일절 발생하지 않습니다.</strong></p>
           </div>
         </div>
         <div class="method-row">
           <span class="method-idx">02</span>
           <div>
-            <h3>실제 매장 정보 100% 반영 · 프레임 시각 QA</h3>
-            <p>인테리어 분위기, 시그니처 메뉴, 가격·할인 혜택은 모두 실제 매장 자료만 반영합니다. 모든 장면은 1080p 고화질 출력 후 인물·손·소품의 자연스러움을 프레임 단위로 직접 검수(QA)하고, 전용 모션 자막과 사운드를 입혀 납품합니다.</p>
+            <h3>꼭 담고 싶은 자료는 인스타 @minseo.chemi DM으로 전달</h3>
+            <p>강조하고 싶은 시그니처 메뉴·이벤트 문구, 직접 찍어두신 매장 사진이나 짧은 영상 클립을 <strong>인스타그램 @minseo.chemi DM</strong>으로 보내주시면 학습 정확도와 영상 퀄리티가 훨씬 더 높아집니다.</p>
           </div>
         </div>
         <div class="method-row">
           <span class="method-idx">03</span>
           <div>
-            <h3>비대면 자료 학습 vs 직접 방문 실사 선택</h3>
-            <p>빠르고 부담 없는 제작을 원하시면 <strong>비대면 자료 학습(PART 01)</strong>을, 음식 질감·시술 디테일·공간 동선을 100% 실사 촬영으로 담고 싶으시면 <strong>직접 방문 촬영 + 편집(PART 02)</strong>을 선택하실 수 있습니다.</p>
+            <h3>숏폼 특성상 핵심 1~2가지에 집중 구성</h3>
+            <p>30~40초 숏폼 게시물의 제작 시간과 시청자 몰입도 특성상 한 편에 매장의 모든 내용을 다 담기는 어렵습니다. <strong>대표 메뉴·핵심 이벤트·분위기 1~2가지에 집중</strong>할수록 끝까지 보는 비율과 저장·방문 전환이 가장 높게 나옵니다.</p>
           </div>
         </div>
+        <div class="method-row">
+          <span class="method-idx">04</span>
+          <div>
+            <h3>전속 AI 버추얼 크리에이터 결합 · 초상권 만료 없는 2차 활용</h3>
+            <p>실제 매장 자료(비대면 PART 01) 또는 현장 실사 촬영본(방문 PART 02)에 전속 AI 크리에이터 ‘정민서’를 결합하고, 프레임 단위 시각 QA와 전용 모션 자막을 거쳐 납품합니다. 전속 버추얼 크리에이터이므로 <strong>모델 초상권 기간 만료 걱정 없이</strong> 납품받은 영상을 매장 채널에서 계속 활용하실 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guarantee-box">
+        <div class="guarantee-eyebrow">NO-RISK PREVIEW GUARANTEE</div>
+        <h3 class="guarantee-title">사전 기획안(MD) 검수 전까지 비용 0원</h3>
+        <p class="guarantee-desc">매장 학습 후 전달드리는 <strong>사전 기획안(대본·장면 구성 MD 문서)</strong>을 먼저 확인해 보세요. 방향이 마음에 들어 <strong>최종 확정하신 경우에만</strong> 결제 및 영상 제작을 시작합니다.</p>
       </div>
     </section>
 
@@ -1325,29 +1406,30 @@
       <div class="monthly-strip">
         <div class="monthly-top">
           <strong>MONTHLY · 월 3편 정기</strong>
-          <span>비대면 35~40만 원 / 방문 별도 협의 <small style="font-weight:500;color:var(--sub);">(VAT 별도)</small></span>
+          <span><strong style="color:var(--accent);font-size:20px;">300,000원</strong> <small style="font-weight:500;color:var(--sub);">(VAT 별도 · 부가세 포함 330,000원)</small></span>
         </div>
-        <p class="rate-note">신메뉴 · 시즌 이벤트 · 홍보 릴스 정기 제작 &nbsp;|&nbsp; 2편 단기 묶음(비대면 25만 원, VAT 별도) 가능</p>
+        <p class="rate-desc strong" style="margin-top:6px;">매장 이벤트 · 신메뉴 · 원하는 노출 시점에 맞춰 총 3편 제작 + 최종 완성본 원본 파일(MP4 · 고화질 커버) 3편 모두 제공</p>
+        <p class="rate-note">인스타 릴스(@minseo.chemi) + 네이버 클립 동시 배포 포함 &nbsp;|&nbsp; 매장 공식 채널 기간 제한 없이 자유 활용 (현장 방문 촬영 추가 시 별도 협의)</p>
       </div>
 
       <!-- PROCESS -->
       <div class="process-wrap">
         <div class="process-header">
           <strong>PROCESS</strong>
-          <span>평균 2~3일 완성 · 1080p 고화질 · 전용 자막 · 시각 QA</span>
+          <span>사전 기획안(MD) 무료 검수 후 착수 · 평균 2~3일 완성 · 시각 QA</span>
         </div>
         <div class="process-grid">
           <div class="process-step">
             <span class="num">01</span>
-            <span class="label">자료 전달 / 방문</span>
+            <span class="label">DM 자료 전달</span>
           </div>
           <div class="process-step">
             <span class="num">02</span>
-            <span class="label">기획 · 숏폼 제작</span>
+            <span class="label">기획안 무료 검수</span>
           </div>
           <div class="process-step">
             <span class="num">03</span>
-            <span class="label">시사 검수 · 수정</span>
+            <span class="label">확정 후 영상 제작</span>
           </div>
           <div class="process-step">
             <span class="num">04</span>
@@ -1359,10 +1441,31 @@
       <!-- VAT & POLICY NOTICE -->
       <div class="policy-box">
         <strong>제작 방식 · 결제 · 세금계산서 · 납품 기준 안내</strong>
-        • 본 숏폼 콘텐츠는 <strong>전속 AI 버추얼 크리에이터(정민서) 및 생성형 영상 제작 파이프라인</strong>을 활용하여 제작되며, 플랫폼 정책(AI 콘텐츠 표기 등)을 준수합니다.<br />
-        • 모든 견적 금액은 <strong>VAT(부가가치세 10%) 별도</strong> 기준이며, 일반과세자 <strong>전자세금계산서 및 현금영수증 발행</strong>이 가능합니다.<br />
-        • 납품 파일은 <strong>최종 완성본 MP4(1080×1920) 및 고화질 커버 썸네일</strong> 기준이며, 촬영 소스 원본(클립 조각·편집 프로젝트 파일)은 포함되지 않습니다.<br />
-        • 유료 스폰서드(메타/인스타) 광고 2차 집행은 사전 협의 후 진행 가능합니다.
+        • <strong>사전 기획안(MD) 무료 검수</strong>: 매장 자료 학습 후 전달드리는 기획·구성안이 마음에 들지 않으시면 작업을 시작하지 않으며, 비용은 일절 청구하지 않습니다. 결제 및 제작은 기획안 확정 후 진행됩니다.<br />
+        • <strong>AI 버추얼 크리에이터 고지</strong>: 본 숏폼 콘텐츠는 전속 AI 버추얼 크리에이터(정민서) 및 생성형 영상 제작 파이프라인을 활용하여 제작되며, 플랫폼 정책(AI 콘텐츠 표기 등)을 준수합니다.<br />
+        • <strong>분량 및 수정 기준</strong>: 숏폼(30~40초) 특성상 핵심 1~2가지 포인트 중심으로 구성되며, 자막·문구 수정 1회가 기본 포함됩니다.<br />
+        • <strong>부가세 · 증빙</strong>: 모든 견적 금액은 <strong>VAT(부가가치세 10%) 별도</strong> 기준이며, 일반과세자 <strong>전자세금계산서 및 현금영수증 발행</strong>이 가능합니다.<br />
+        • <strong>납품 파일 및 2차 활용</strong>: STANDARD · VISIT PRO · MONTHLY 상품은 <strong>최종 완성본 원본 파일(1080×1920 MP4) 및 고화질 커버</strong>를 제공하며, 매장 자체 SNS·플레이스 등에서 기간 제한 없이 활용 가능합니다. (편집 프로젝트·촬영 소스 조각 파일 제외 / 유료 스폰서드 광고 집행은 사전 협의)
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-list" aria-label="자주 묻는 질문">
+        <details class="faq-item">
+          <summary>Q. 사전 기획안(MD 문서)을 보고 마음에 안 들면 정말 비용이 안 드나요?</summary>
+          <p class="faq-answer">네, 맞습니다. 매장 정보를 학습해 작성한 사전 기획·구성안을 먼저 확인하시고, 방향이 마음에 들지 않으시면 영상 제작을 진행하지 않으며 비용도 0원입니다. 기획안 확정 후에만 제작과 결제가 시작됩니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 꼭 넣고 싶은 메뉴 사진이나 영상, 강조 문구는 어떻게 보내나요?</summary>
+          <p class="faq-answer">인스타그램 <strong>@minseo.chemi DM</strong>으로 사진·짧은 영상 파일과 꼭 들어가야 할 핵심 포인트(할인·이벤트·대표 메뉴)를 편하게 보내주시면 됩니다. 자료를 많이 주실수록 실제 매장과 싱크로율과 영상 퀄리티가 훨씬 높아집니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 매장의 모든 메뉴와 장점을 한 영상에 다 넣을 수 있나요?</summary>
+          <p class="faq-answer">30~40초 숏폼 특성상 제작 시간과 시청자 이탈률 때문에 많은 내용을 한꺼번에 담기는 어렵습니다. 가장 반응이 좋은 핵심 포인트 1~2가지에 집중해 제작하고, 여러 주제를 알리고 싶으시면 <strong>월 3편 정기(30만 원)</strong>로 나누어 노출하시는 것이 훨씬 효과적입니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Q. 납품받은 영상은 기간 제한 없이 매장 계정에 올려도 되나요?</summary>
+          <p class="faq-answer">네, 전속 AI 버추얼 크리에이터(정민서) 기반 제작이므로 일반 모델처럼 초상권 계약 기간 만료나 연장 비용 없이, 매장 공식 인스타·네이버 플레이스 클립·당근 등에 자유롭게 계속 활용하실 수 있습니다. (단, 유료 스폰서드 광고 집행만 사전 협의)</p>
+        </details>
       </div>
 
       <!-- IMAGE VERSION OF RATE CARD -->
