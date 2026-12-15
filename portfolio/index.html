@@ -207,6 +207,95 @@
       background: var(--surface);
     }
 
+    /* Creator & Production System Blocks */
+    .creator-card {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .creator-lead {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .creator-lead strong {
+      font-weight: 800;
+    }
+
+    .spec-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .spec-item {
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--line);
+    }
+
+    .spec-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .spec-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .spec-desc {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .method-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+
+    .method-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .method-idx {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      padding-top: 2px;
+    }
+
+    .method-row h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .method-row p {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
     /* Rate Card (Native Mobile-Friendly HTML) */
     .part-banner {
       background: var(--surface);
@@ -629,6 +718,14 @@
         font-size: 23px;
       }
 
+      .spec-3grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-row {
+        grid-template-columns: 42px 1fr;
+      }
+
       .hero-actions {
         grid-template-columns: 1fr;
       }
@@ -665,9 +762,10 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">MINSEO · CREATOR PROPOSAL</a>
       <nav class="nav-links" aria-label="포트폴리오 메뉴">
+        <a href="#creator" class="hide-sm">민서소개</a>
         <a href="#works" class="hide-sm">작업물</a>
+        <a href="#production" class="hide-sm">제작방식</a>
         <a href="#pricing">견적서</a>
-        <a href="#business" class="hide-sm">사업자정보</a>
         <a href="#inquiry" class="nav-cta">제작 문의</a>
       </nav>
     </div>
@@ -686,6 +784,40 @@
       </div>
     </section>
 
+    <!-- SECTION 1.5: CREATOR INTRO -->
+    <section id="creator" class="section" aria-label="전속 크리에이터 정민서 소개">
+      <div class="section-eyebrow">
+        <span>CREATOR PROFILE · VIRTUAL CREATOR</span>
+        <span>@minseo.chemi</span>
+      </div>
+      <div class="section-title-row">
+        <h2 class="section-title">전속 크리에이터 ‘정민서’</h2>
+        <p class="section-sub">인천·서울 로컬 맛집 · 카페 · 바 · 뷰티 전문 AI 버추얼 크리에이터</p>
+      </div>
+      <div class="creator-card">
+        <p class="creator-lead">
+          <strong>정민서</strong>는 인천(구월·부평·송도·연수·청라)과 서울 로컬 매장의 진짜 매력을 20대 여성의 친근한 시선으로 소개하는 <strong>에이아이케미 전속 AI 버추얼 크리에이터</strong>입니다. 광고 티가 나는 딱딱한 홍보 대신, 실제 손님이 추천하는 듯한 자연스러운 스토리텔링으로 저장·방문 전환을 이끌어냅니다.
+        </p>
+        <div class="spec-3grid">
+          <div class="spec-item">
+            <span class="spec-num">01</span>
+            <h3 class="spec-title">일관된 캐릭터 신뢰도</h3>
+            <p class="spec-desc">얼굴·목소리·말투가 고정된 전속 모델로, 매번 다른 섭외 모델보다 팔로워 인지도와 브랜드 친밀도가 높습니다.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">02</span>
+            <h3 class="spec-title">릴스 · 클립 2채널 동시 발행</h3>
+            <p class="spec-desc">인스타그램 릴스(@minseo.chemi)와 네이버 클립(@realbeer7) 장소 태그를 함께 연동해 지역 검색 노출을 극대화합니다.</p>
+          </div>
+          <div class="spec-item">
+            <span class="spec-num">03</span>
+            <h3 class="spec-title">실시간 댓글 · DM 매장 안내</h3>
+            <p class="spec-desc">업로드 후 달리는 위치·영업시간·예약·추천 메뉴 문의에 매장 실제 정보를 바탕으로 자연스럽게 응대합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: SELECTED WORKS -->
     <section id="works" class="section" aria-label="실제 제작 레퍼런스">
       <div class="section-eyebrow">
@@ -699,6 +831,41 @@
       <a href="./assets/02_portfolio_works_6grid.jpg" target="_blank" rel="noopener noreferrer" class="sheet-card" title="클릭하여 원본 크기로 보기">
         <img src="./assets/02_portfolio_works_6grid.jpg" alt="실제 제작 레퍼런스 6선 - 용감한슈가링, 노릿터 혼술바, 래쉬어필, 마가렛맨션, 남도뽀글이, 요미카야" loading="lazy" />
       </a>
+    </section>
+
+    <!-- SECTION 2.5: PRODUCTION SYSTEM -->
+    <section id="production" class="section" aria-label="제작 방식 안내">
+      <div class="section-eyebrow">
+        <span>PRODUCTION SYSTEM · HOW WE WORK</span>
+        <span>HYBRID AI PIPELINE</span>
+      </div>
+      <div class="section-title-row">
+        <h2 class="section-title">제작 방식 안내</h2>
+        <p class="section-sub">AI 버추얼 크리에이터 + 실제 매장 데이터 기반 하이브리드 프로덕션</p>
+      </div>
+      <div class="method-list">
+        <div class="method-row">
+          <span class="method-idx">01</span>
+          <div>
+            <h3>전속 AI 버추얼 크리에이터 결합 제작</h3>
+            <p>사장님이 보내주신 실제 매장 사진·영상·메뉴 자료(또는 현장 실사 촬영본)를 정밀 학습한 뒤, 전속 AI 버추얼 크리에이터 ‘정민서’가 매장을 소개하는 30초 숏폼으로 완성합니다. 별도 촬영 세팅이나 영업 방해 없이 <strong>2~3일 만에 합리적인 비용</strong>으로 제작할 수 있는 이유입니다.</p>
+          </div>
+        </div>
+        <div class="method-row">
+          <span class="method-idx">02</span>
+          <div>
+            <h3>실제 매장 정보 100% 반영 · 프레임 시각 QA</h3>
+            <p>인테리어 분위기, 시그니처 메뉴, 가격·할인 혜택은 모두 실제 매장 자료만 반영합니다. 모든 장면은 1080p 고화질 출력 후 인물·손·소품의 자연스러움을 프레임 단위로 직접 검수(QA)하고, 전용 모션 자막과 사운드를 입혀 납품합니다.</p>
+          </div>
+        </div>
+        <div class="method-row">
+          <span class="method-idx">03</span>
+          <div>
+            <h3>비대면 자료 학습 vs 직접 방문 실사 선택</h3>
+            <p>빠르고 부담 없는 제작을 원하시면 <strong>비대면 자료 학습(PART 01)</strong>을, 음식 질감·시술 디테일·공간 동선을 100% 실사 촬영으로 담고 싶으시면 <strong>직접 방문 촬영 + 편집(PART 02)</strong>을 선택하실 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SECTION 3: RATE CARD (FULL QUOTE) -->
@@ -810,7 +977,8 @@
 
       <!-- VAT & POLICY NOTICE -->
       <div class="policy-box">
-        <strong>결제 · 세금계산서 · 납품 기준 안내</strong>
+        <strong>제작 방식 · 결제 · 세금계산서 · 납품 기준 안내</strong>
+        • 본 숏폼 콘텐츠는 <strong>전속 AI 버추얼 크리에이터(정민서) 및 생성형 영상 제작 파이프라인</strong>을 활용하여 제작되며, 플랫폼 정책(AI 콘텐츠 표기 등)을 준수합니다.<br />
         • 모든 견적 금액은 <strong>VAT(부가가치세 10%) 별도</strong> 기준이며, 일반과세자 <strong>전자세금계산서 및 현금영수증 발행</strong>이 가능합니다.<br />
         • 납품 파일은 <strong>최종 완성본 MP4(1080×1920) 및 고화질 커버 썸네일</strong> 기준이며, 촬영 소스 원본(클립 조각·편집 프로젝트 파일)은 포함되지 않습니다.<br />
         • 유료 스폰서드(메타/인스타) 광고 2차 집행은 사전 협의 후 진행 가능합니다.
