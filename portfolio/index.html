@@ -472,6 +472,112 @@
       line-height: 1.7;
     }
 
+    /* Cost Comparison Section */
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .compare-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .compare-box-head {
+      background: var(--surface);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .compare-box-body {
+      padding: 14px;
+      font-size: 13px;
+    }
+
+    .compare-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      color: var(--sub);
+    }
+
+    .compare-line strong {
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .compare-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .compare-total strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table thead th {
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .compare-table thead th.hl {
+      background: var(--accent);
+    }
+
+    .compare-table td.hl {
+      background: #FCF6F4;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .compare-table td.row-k {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .compare-footnote {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Rate Card (Native Mobile-Friendly HTML) */
     .part-banner {
       background: var(--surface);
@@ -892,6 +998,10 @@
 
       .section-title {
         font-size: 23px;
+      }
+
+      .compare-cards {
+        grid-template-columns: 1fr;
       }
 
       .spec-3grid {
@@ -1330,6 +1440,87 @@
       </div>
     </section>
 
+    <!-- SECTION 2.8: COST COMPARISON -->
+    <section id="compare" class="section" aria-label="직접 제작·외주·정민서 비용 비교">
+      <div class="section-eyebrow">
+        <span>COST COMPARISON · WHY MINSEO STUDIO</span>
+        <span>1편(30~40초) 기준</span>
+      </div>
+      <div class="section-title-row">
+        <h2 class="section-title">직접 제작 · 외주 · 정민서 비용 비교</h2>
+        <p class="section-sub">AI 툴 구독료 · 상업용 음원 · 모션 자막 · 인건비를 모두 포함한 현실 비교</p>
+      </div>
+
+      <div class="compare-cards">
+        <div class="compare-box">
+          <div class="compare-box-head">01 &nbsp; 사장님 직접 제작 (초보 기준)</div>
+          <div class="compare-box-body">
+            <div class="compare-line"><span>AI 영상·이미지 유료 툴</span><strong>월 5~15만 원</strong></div>
+            <div class="compare-line"><span>상업용 음원(BGM)·효과음</span><strong>월 2~3만 원</strong></div>
+            <div class="compare-line"><span>영상 편집·모션 자막 툴</span><strong>월 1.5~3.5만 원</strong></div>
+            <div class="compare-line"><span>학습·시행착오 (15~25시간+)</span><strong>30~50만 원+</strong></div>
+            <div class="compare-total"><span>체감 총비용 (1편)</span><strong>약 40 ~ 70만 원+</strong></div>
+          </div>
+        </div>
+        <div class="compare-box">
+          <div class="compare-box-head">02 &nbsp; 일반 외주 · 마케팅 대행사</div>
+          <div class="compare-box-body">
+            <div class="compare-line"><span>기획·대본·장면 구성</span><strong>5~10만 원</strong></div>
+            <div class="compare-line"><span>출연 모델 섭외 (초상권 제한)</span><strong>15~30만 원</strong></div>
+            <div class="compare-line"><span>촬영·AI 생성 + 편집·모션 자막</span><strong>20~40만 원</strong></div>
+            <div class="compare-line"><span>커버 제작 + 채널 배포</span><strong>5~10만 원</strong></div>
+            <div class="compare-total"><span>시중 평균 총액 (1편)</span><strong>약 45 ~ 90만 원</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>사장님 직접 제작</th>
+              <th>일반 외주 · 대행사</th>
+              <th class="hl">에이아이케미 · 정민서</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-k">1편 비용</td>
+              <td>약 40~70만 원 상당</td>
+              <td>약 45~90만 원</td>
+              <td class="hl">15만 원 (월 3편 시 편당 10만)</td>
+            </tr>
+            <tr>
+              <td class="row-k">제작 기간</td>
+              <td>1~2주 (독학·수정 반복)</td>
+              <td>평균 1~2주</td>
+              <td class="hl">평균 2~3일 완성</td>
+            </tr>
+            <tr>
+              <td class="row-k">모델 초상권</td>
+              <td>직접 출연 부담</td>
+              <td>3~6개월 만료·연장비</td>
+              <td class="hl">만료 없음 · 영구 2차 활용</td>
+            </tr>
+            <tr>
+              <td class="row-k">실패 리스크</td>
+              <td>툴비·시간 전부 손실</td>
+              <td>계약금 환불 불가</td>
+              <td class="hl">사전 기획안 불만족 시 0원</td>
+            </tr>
+            <tr>
+              <td class="row-k">채널 노출</td>
+              <td>매장 계정 단독</td>
+              <td>제작만 (배포 별도)</td>
+              <td class="hl">인스타 릴스 + 네이버 클립 배포</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-footnote">* 직접 제작·일반 외주 비용은 국내 소상공인 숏폼 제작 시장 통상 추정치이며 업체·조건에 따라 달라질 수 있습니다. (당사 금액 VAT 별도)</p>
+    </section>
+
     <!-- SECTION 3: RATE CARD (FULL QUOTE) -->
     <section id="pricing" class="section" aria-label="제작 견적 안내">
       <div class="section-eyebrow">
@@ -1477,6 +1668,7 @@
             <a href="./assets/01_portfolio_cover.jpg" download="minseo_portfolio_01_cover.jpg" class="download-link">01 표지 저장</a>
             <a href="./assets/02_portfolio_works_6grid.jpg" download="minseo_portfolio_02_works.jpg" class="download-link">02 작업물 저장</a>
             <a href="./assets/03_portfolio_pricing_process.jpg" download="minseo_portfolio_03_pricing.jpg" class="download-link">03 견적서 저장</a>
+            <a href="./assets/04_portfolio_cost_comparison.jpg" download="minseo_portfolio_04_comparison.jpg" class="download-link">04 비용 비교표 저장</a>
           </div>
         </div>
       </details>
