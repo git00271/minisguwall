@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>사장님 목소리 녹음 · AI 음성 합성 동의 | 에이아이케미</title>
+  <meta name="description" content="매장 홍보 숏폼 제작을 위한 사장님 목소리 샘플 및 공식 동의 녹음 페이지 (스마트폰 바로 녹음 지원)." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://minisguwall.shop/voice/" />
+  <meta property="og:title" content="사장님 목소리 녹음 · 공식 동의 페이지 | 에이아이케미" />
+  <meta property="og:description" content="스마트폰에서 화면 지문을 그대로 읽고 1분 만에 목소리 녹음과 동의를 완료하세요." />
+  <meta property="og:locale" content="ko_KR" />
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --paper: #F7F5F0;
+      --surface: #EFECE5;
+      --white: #FFFFFF;
+      --ink: #161616;
+      --sub: #6C6862;
+      --muted: #928D86;
+      --line: #D6D2CA;
+      --dark-line: #202020;
+      --accent: #942A2A;
+      --ok: #1F6E43;
+      --ok-bg: #EDF7F1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-top {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      background: var(--white);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    .inapp-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      background: #FFF6E5;
+      border: 1px solid #E5C17B;
+      font-size: 13px;
+      color: #5C3D00;
+      line-height: 1.55;
+    }
+
+    .inapp-banner strong { display: block; margin-bottom: 3px; }
+
+    .hero {
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--dark-line);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--sub);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      background: var(--surface);
+      color: var(--sub);
+      white-space: nowrap;
+    }
+
+    .status-pill.done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field input[type="text"] {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input[type="text"]:focus {
+      border-color: var(--ink);
+      background: var(--white);
+    }
+
+    .script-box {
+      background: var(--paper);
+      border-left: 4px solid var(--ink);
+      padding: 16px 16px;
+      margin-bottom: 14px;
+    }
+
+    .script-box.accent {
+      border-left-color: var(--accent);
+    }
+
+    .script-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--sub);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .script-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .tip-text {
+      font-size: 12px;
+      color: var(--sub);
+      margin-bottom: 14px;
+    }
+
+    .rec-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-rec {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .btn-rec.recording {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 10px 14px;
+      background: var(--surface);
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .timer-box.live {
+      color: var(--accent);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .audio-preview {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .audio-preview audio {
+      width: 100%;
+      height: 40px;
+    }
+
+    .audio-meta {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .consent-check input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .msg-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .msg-box.err {
+      display: block;
+      background: #FDEEEE;
+      border: 1px solid #E2A3A3;
+      color: #821E1E;
+    }
+
+    .msg-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid #9BD1B0;
+      color: #144B2D;
+    }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">AICHEMI · VOICE STUDIO</span>
+      <span class="badge-top">24kHz WAV 자동 변환</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="inappBanner" class="inapp-banner">
+      <strong>마이크 권한이 열리지 않나요?</strong>
+      인스타그램·카카오톡 인앱 브라우저에서는 마이크 녹음이 제한될 수 있습니다. 우측 상단(또는 하단) <strong>⋯ 메뉴 → Safari / Chrome으로 열기</strong> 후 진행해 주세요.
+    </div>
+
+    <section class="hero">
+      <div class="hero-eyebrow">VOICE REPLICATION &amp; CONSENT</div>
+      <h1>사장님 목소리 녹음 · 공식 동의</h1>
+      <p>조용한 실내에서 스마트폰으로 아래 <strong>2단계 지문</strong>을 그대로 읽어주시면, 매장 홍보 숏폼에 사용할 사장님 목소리 녹음과 동의가 1분 만에 완료됩니다.</p>
+    </section>
+
+    <!-- INFO CARD -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="step-tag">INFO · 기본 정보</span>
+          <h2 class="card-title">매장 및 대표자 정보</h2>
+        </div>
+      </div>
+      <div class="field">
+        <label for="storeName">매장명 (필수)</label>
+        <input id="storeName" type="text" placeholder="예: 노릿터 혼술바" maxlength="60" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="ownerName">대표자 성함 (필수)</label>
+        <input id="ownerName" type="text" placeholder="예: 홍길동" maxlength="40" autocomplete="name" />
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="contact">연락처 또는 인스타 아이디 (선택)</label>
+        <input id="contact" type="text" placeholder="예: @store_official 또는 010-0000-0000" maxlength="60" />
+      </div>
+    </section>
+
+    <!-- STEP 1: OFFICIAL CONSENT PHRASE -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="step-tag">STEP 01 · 필수 공식 동의 음성</span>
+          <h2 class="card-title">동의 문구 녹음 (약 6~8초)</h2>
+        </div>
+        <span id="statusConsent" class="status-pill">녹음 대기</span>
+      </div>
+
+      <div class="script-box accent">
+        <span class="script-label">아래 문구를 토씨 하나 빠뜨리지 말고 또박또박 읽어주세요</span>
+        <p class="script-text">“나는 이 음성의 소유자이며 구글이 이 음성을 사용하여 음성 합성 모델을 생성할 것을 허용합니다.”</p>
+      </div>
+      <p class="tip-text">• Google Gemini 화자 검증용 필수 문구입니다. STEP 02와 같은 장소·같은 폰으로 녹음해 주세요.</p>
+
+      <div class="rec-controls">
+        <button id="btnRecConsent" type="button" class="btn btn-rec">🎙️ 동의 문구 녹음 시작</button>
+        <div id="timerConsent" class="timer-box">00:00</div>
+      </div>
+      <div id="previewConsent" class="audio-preview">
+        <audio id="audioConsent" controls playsinline></audio>
+        <div id="metaConsent" class="audio-meta"></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: VOICE SAMPLE SCRIPT -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="step-tag">STEP 02 · 목소리 샘플 음성</span>
+          <h2 class="card-title">읽기 지문 녹음 (15~25초 권장)</h2>
+        </div>
+        <span id="statusSource" class="status-pill">녹음 대기</span>
+      </div>
+
+      <div class="script-box">
+        <span class="script-label">평소 손님께 말씀하시듯 자연스럽고 따뜻한 톤으로 읽어주세요</span>
+        <p class="script-text">
+          “안녕하세요, 저희 매장을 찾아주셔서 정말 감사합니다.<br />
+          매일 아침 신선한 재료와 정성스러운 손길로, 한 분 한 분 기분 좋게 머물다 가실 수 있도록 꼼꼼하게 준비하고 있어요.<br />
+          처음 오시는 분들도 부담 없이 편하게 들러주시면, 가장 잘 어울리는 메뉴와 구성으로 친절하게 안내해 드릴게요.<br />
+          오늘도 기분 좋은 하루 보내세요!”
+        </p>
+      </div>
+      <p class="tip-text">• 최소 10초 ~ 최대 30초 사이가 가장 자연스럽게 복제됩니다. (배경 음악·TV 소리 없이 조용한 곳 권장)</p>
+
+      <div class="rec-controls">
+        <button id="btnRecSource" type="button" class="btn btn-rec">🎙️ 샘플 지문 녹음 시작</button>
+        <div id="timerSource" class="timer-box">00:00</div>
+      </div>
+      <div id="previewSource" class="audio-preview">
+        <audio id="audioSource" controls playsinline></audio>
+        <div id="metaSource" class="audio-meta"></div>
+      </div>
+    </section>
+
+    <!-- CONSENT CHECK & SUBMIT -->
+    <label class="consent-check">
+      <input id="consentCheck" type="checkbox" />
+      <span>
+        <strong>[필수] 음성 합성 및 개인정보 이용 동의</strong><br />
+        본인은 녹음된 음성의 본인(소유자)이며, 에이아이케미가 <strong>본 매장 홍보 영상 제작 목적</strong>에 한해 Google Gemini AI 음성 합성 모델을 생성·사용하는 것에 동의합니다. (목적 외 제3자 제공 금지 · 요청 시 음성 모델 즉시 삭제)
+      </span>
+    </label>
+
+    <button id="btnSubmit" type="button" class="btn-submit">녹음 및 동의서 제출하기</button>
+    <div id="msgBox" class="msg-box" role="alert"></div>
+
+    <footer class="footer">
+      <strong>에이아이케미 (AICHEMI)</strong> · 대표 황연섭 · 사업자등록번호 448-13-03214<br />
+      문의: Instagram @minseo.chemi DM · 070-8065-2370 · support@aichemi.cloud
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const UPLOAD_ENDPOINT = "https://161.33.208.191.sslip.io/api/voice-consent/upload";
+      const TARGET_SAMPLE_RATE = 24000;
+
+      // Detect Instagram / KakaoTalk in-app browsers
+      const ua = navigator.userAgent || "";
+      if (/KAKAOTALK|Instagram|FBAN|FBAV|NAVER/i.test(ua)) {
+        document.getElementById("inappBanner").style.display = "block";
+      }
+
+      const state = {
+        activeKey: null,
+        stream: null,
+        audioCtx: null,
+        processor: null,
+        sourceNode: null,
+        chunks: [],
+        sampleRate: 48000,
+        startTime: 0,
+        timerId: null,
+        recordings: {
+          consent: { blob: null, duration: 0 },
+          source: { blob: null, duration: 0 },
+        },
+      };
+
+      function fmtTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return mm + ":" + ss;
+      }
+
+      function downsampleBuffer(buffer, inRate, outRate) {
+        if (outRate === inRate) return buffer;
+        const ratio = inRate / outRate;
+        const newLen = Math.round(buffer.length / ratio);
+        const result = new Float32Array(newLen);
+        let offsetResult = 0;
+        let offsetBuffer = 0;
+        while (offsetResult < result.length) {
+          const nextOffsetBuffer = Math.round((offsetResult + 1) * ratio);
+          let accum = 0;
+          let count = 0;
+          for (let i = offsetBuffer; i < nextOffsetBuffer && i < buffer.length; i++) {
+            accum += buffer[i];
+            count++;
+          }
+          result[offsetResult] = count > 0 ? accum / count : 0;
+          offsetResult++;
+          offsetBuffer = nextOffsetBuffer;
+        }
+        return result;
+      }
+
+      function encodeWav24kMono(floatSamples, sampleRate) {
+        const down = downsampleBuffer(floatSamples, sampleRate, TARGET_SAMPLE_RATE);
+        const buffer = new ArrayBuffer(44 + down.length * 2);
+        const view = new DataView(buffer);
+
+        function writeStr(offset, str) {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        }
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + down.length * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, 1, true); // Mono
+        view.setUint32(24, TARGET_SAMPLE_RATE, true);
+        view.setUint32(28, TARGET_SAMPLE_RATE * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, down.length * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < down.length; i++) {
+          const s = Math.max(-1, Math.min(1, down[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+        return new Blob([view], { type: "audio/wav" });
+      }
+
+      function mergeFloat32(chunks) {
+        let total = 0;
+        for (const c of chunks) total += c.length;
+        const out = new Float32Array(total);
+        let pos = 0;
+        for (const c of chunks) {
+          out.set(c, pos);
+          pos += c.length;
+        }
+        return out;
+      }
+
+      function showMsg(type, htmlText) {
+        const box = document.getElementById("msgBox");
+        box.className = "msg-box " + type;
+        box.innerHTML = htmlText;
+      }
+
+      function clearMsg() {
+        const box = document.getElementById("msgBox");
+        box.className = "msg-box";
+        box.innerHTML = "";
+      }
+
+      async function startRecording(key) {
+        clearMsg();
+        if (state.activeKey) {
+          await stopRecording();
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showMsg("err", "이 브라우저에서는 마이크 녹음이 지원되지 않습니다. <strong>Safari 또는 Chrome</strong>에서 열어주세요.");
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              channelCount: 1,
+              echoCancellation: true,
+              noiseSuppression: true,
+              autoGainControl: true,
+            },
+          });
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const audioCtx = new AudioCtx();
+          const sourceNode = audioCtx.createMediaStreamSource(stream);
+          const processor = audioCtx.createScriptProcessor(4096, 1, 1);
+
+          state.activeKey = key;
+          state.stream = stream;
+          state.audioCtx = audioCtx;
+          state.sourceNode = sourceNode;
+          state.processor = processor;
+          state.chunks = [];
+          state.sampleRate = audioCtx.sampleRate || 48000;
+          state.startTime = Date.now();
+
+          processor.onaudioprocess = function (e) {
+            if (!state.activeKey) return;
+            const input = e.inputBuffer.getChannelData(0);
+            state.chunks.push(new Float32Array(input));
+          };
+
+          sourceNode.connect(processor);
+          processor.connect(audioCtx.destination);
+
+          const btn = document.getElementById(key === "consent" ? "btnRecConsent" : "btnRecSource");
+          const timerEl = document.getElementById(key === "consent" ? "timerConsent" : "timerSource");
+          btn.classList.add("recording");
+          btn.innerHTML = '<span class="dot"></span> 녹음 정지하기';
+          timerEl.classList.add("live");
+          timerEl.textContent = "00:00";
+
+          state.timerId = setInterval(() => {
+            const elapsed = (Date.now() - state.startTime) / 1000;
+            timerEl.textContent = fmtTime(elapsed);
+            if (elapsed >= 45) stopRecording();
+          }, 250);
+        } catch (err) {
+          showMsg("err", "마이크 권한이 거부되었거나 사용할 수 없습니다. 브라우저 설정에서 마이크를 허용하거나 <strong>Safari / Chrome</strong>으로 열어주세요.");
+        }
+      }
+
+      async function stopRecording() {
+        const key = state.activeKey;
+        if (!key) return;
+        state.activeKey = null;
+
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+
+        const duration = Math.max(0.5, (Date.now() - state.startTime) / 1000);
+        try {
+          if (state.processor) state.processor.disconnect();
+          if (state.sourceNode) state.sourceNode.disconnect();
+          if (state.stream) state.stream.getTracks().forEach((t) => t.stop());
+          if (state.audioCtx) await state.audioCtx.close();
+        } catch (_) {}
+
+        const samples = mergeFloat32(state.chunks);
+        const wavBlob = encodeWav24kMono(samples, state.sampleRate);
+        state.recordings[key] = { blob: wavBlob, duration: Number(duration.toFixed(1)) };
+
+        const isConsent = key === "consent";
+        const btn = document.getElementById(isConsent ? "btnRecConsent" : "btnRecSource");
+        const timerEl = document.getElementById(isConsent ? "timerConsent" : "timerSource");
+        const statusEl = document.getElementById(isConsent ? "statusConsent" : "statusSource");
+        const previewEl = document.getElementById(isConsent ? "previewConsent" : "previewSource");
+        const audioEl = document.getElementById(isConsent ? "audioConsent" : "audioSource");
+        const metaEl = document.getElementById(isConsent ? "metaConsent" : "metaSource");
+
+        btn.classList.remove("recording");
+        btn.textContent = isConsent ? "🎙️ 동의 문구 다시 녹음" : "🎙️ 샘플 지문 다시 녹음";
+        timerEl.classList.remove("live");
+        timerEl.textContent = fmtTime(duration);
+        statusEl.textContent = "녹음 완료 (" + duration.toFixed(1) + "초)";
+        statusEl.classList.add("done");
+
+        audioEl.src = URL.createObjectURL(wavBlob);
+        previewEl.style.display = "block";
+        const kb = Math.round(wavBlob.size / 1024);
+        let note = "✓ 24kHz 모노 WAV 준비 완료 (" + duration.toFixed(1) + "초 · " + kb + "KB)";
+        if (!isConsent && duration < 9) {
+          note += " — 10초 이상 녹음하시면 복제 품질이 더 좋아집니다.";
+        }
+        metaEl.textContent = note;
+      }
+
+      document.getElementById("btnRecConsent").addEventListener("click", () => {
+        if (state.activeKey === "consent") stopRecording();
+        else startRecording("consent");
+      });
+
+      document.getElementById("btnRecSource").addEventListener("click", () => {
+        if (state.activeKey === "source") stopRecording();
+        else startRecording("source");
+      });
+
+      document.getElementById("btnSubmit").addEventListener("click", async () => {
+        clearMsg();
+        if (state.activeKey) await stopRecording();
+
+        const storeName = document.getElementById("storeName").value.trim();
+        const ownerName = document.getElementById("ownerName").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+        const agreed = document.getElementById("consentCheck").checked;
+
+        if (!storeName || !ownerName) {
+          showMsg("err", "<strong>매장명</strong>과 <strong>대표자 성함</strong>을 모두 입력해 주세요.");
+          return;
+        }
+        if (!state.recordings.consent.blob) {
+          showMsg("err", "<strong>STEP 01 (동의 문구)</strong> 녹음을 완료해 주세요.");
+          return;
+        }
+        if (!state.recordings.source.blob) {
+          showMsg("err", "<strong>STEP 02 (샘플 지문)</strong> 녹음을 완료해 주세요.");
+          return;
+        }
+        if (!agreed) {
+          showMsg("err", "하단 <strong>음성 합성 및 개인정보 이용 동의</strong>에 체크해 주세요.");
+          return;
+        }
+
+        const btnSubmit = document.getElementById("btnSubmit");
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "업로드 중입니다...";
+
+        try {
+          const fd = new FormData();
+          fd.append("store_name", storeName);
+          fd.append("owner_name", ownerName);
+          fd.append("contact", contact);
+          fd.append("consent_agreed", "true");
+          fd.append("consent_duration_sec", String(state.recordings.consent.duration));
+          fd.append("source_duration_sec", String(state.recordings.source.duration));
+          fd.append("consent_audio", state.recordings.consent.blob, "consent_24k.wav");
+          fd.append("source_audio", state.recordings.source.blob, "source_24k.wav");
+
+          const resp = await fetch(UPLOAD_ENDPOINT, {
+            method: "POST",
+            body: fd,
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.detail || "업로드에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+          }
+
+          showMsg(
+            "ok",
+            "<strong>제출이 완료되었습니다! 감사합니다 😊</strong><br />" +
+            "• 매장 / 성함: " + storeName + " (" + ownerName + ")<br />" +
+            "• 접수번호: <code>" + data.submission_id + "</code><br />" +
+            "확인 후 사전 기획안과 함께 빠르게 안내해 드리겠습니다."
+          );
+          btnSubmit.textContent = "제출 완료 ✓";
+        } catch (err) {
+          showMsg("err", err.message || "네트워크 오류가 발생했습니다. 다시 시도해 주세요.");
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "녹음 및 동의서 제출하기";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
